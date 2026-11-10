@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.1.4 The this keyword and constructors | Programming and Object-Oriented Programming</title>
+<meta name="description" content="3.1.4 The this keyword and constructors. Unit 3 · OOP Concepts 3.1.4 The this keyword and constructors The this keyword this refers to the current object: the object whose method or construct">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-page="u03-1-4.html" data-root="../">
+<main class="content" id="content">
+<header class="page-head"><div class="eyebrow">Unit 3 · OOP Concepts</div><h1><span class="num">3.1.4</span>The this keyword and constructors</h1></header><article class="prose"><h2 id="the-this-keyword">The this keyword</h2>
+<p><code>this</code> refers to the current object: the object whose method or constructor is running. It is used to separate an attribute from a parameter with the same name, as shown in the constructor below.</p>
+<h2 id="constructors">Constructors</h2>
+<p>A <strong>constructor</strong> is a special method that runs automatically when an object is created. It initialises the attributes.</p>
+<p>Rules: the name equals the class name; it has no return type; it can take parameters.</p>
+<div class="code" id="code-1" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">public class Student {
+    String name;
+    int marks;
+
+    // parameterised constructor
+    Student(String name, int marks) {
+        this.name = name;
+        this.marks = marks;
+    }
+
+    // default (no-argument) constructor
+    Student() {
+        this.name = &quot;Unknown&quot;;
+        this.marks = 0;
+    }
+}</code></pre></div>
+<div class="code" id="code-2" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">Student a = new Student(&quot;Nimal&quot;, 80);
+Student b = new Student();            // Unknown, 0</code></pre></div>
+<p>If you write no constructor, Java supplies an empty default constructor. As soon as you write any constructor, Java no longer supplies the default one.</p>
+<div class="callout note"><p><strong>Copy constructor:</strong> a constructor that builds an object from another object of the same class.</p></div>
+<div class="code" id="code-3" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">Student(Student other) {
+    this.name = other.name;
+    this.marks = other.marks;
+}</code></pre></div></article>
+</main>
+<noscript><p class="noscript">This site needs JavaScript for its menu, search and quizzes. <a href="../index.html">Home page</a></p></noscript>
+<script src="../assets/site-data.js"></script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

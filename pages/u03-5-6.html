@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.5.6 Self-check and practice | Programming and Object-Oriented Programming</title>
+<meta name="description" content="3.5.6 Self-check and practice. Unit 3 · OOP Concepts 3.5.6 Self-check and practice Self-check questions Write your answers first, then open the answers to check them. What does &quot;is-">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-page="u03-5-6.html" data-root="../">
+<main class="content" id="content">
+<header class="page-head"><div class="eyebrow">Unit 3 · OOP Concepts</div><h1><span class="num">3.5.6</span>Self-check and practice</h1></header><article class="prose"><h2 id="self-check-questions">Self-check questions</h2>
+<p>Write your answers first, then open the answers to check them.</p><ol class="questions"><li>What does &quot;is-a&quot; mean? Give two examples.</li><li>Why does Java not allow a class to extend two classes? How is multiple inheritance achieved?</li><li>Difference between overloading and overriding (three points).</li><li>In what order do constructors run in a hierarchy?</li></ol><details class="answers"><summary>Show answers</summary><div class="answers-body"><ol class="ans-list"><li><p>&quot;Is-a&quot; means the subclass is a more specialised kind of the superclass, so it can be used anywhere the superclass is expected. Examples: a Dog <strong>is an</strong> Animal; a Car <strong>is a</strong> Vehicle; a Manager <strong>is an</strong> Employee.</p></li><li><p>Extending two classes can cause the <strong>diamond problem</strong>: if both parents have the same method with different code, it is unclear which one the child inherits. Java lets a class extend only one class but implement any number of <strong>interfaces</strong>, which gives multiple inheritance of type. (If two interfaces supply the same <code>default</code> method, the compiler makes the class override it and choose.)</p></li><li><div class="table-wrap"><table class="data"><thead><tr><th>Overloading</th><th>Overriding</th></tr></thead><tbody><tr><td>Same class: same name, different parameter lists</td><td>Subclass: same name and same parameter list</td></tr><tr><td>Chosen by the compiler (compile time)</td><td>Chosen by the JVM from the actual object (run time)</td></tr><tr><td>Return type may differ</td><td>Return type the same, or a subtype</td></tr></tbody></table></div></li><li><p>From the top down: the constructor of the most general class finishes first (<code>Object</code>, then each parent in turn) and the constructor of the class being created finishes last. This happens because each constructor calls <code>super(...)</code> before running its own body.</p></li></ol></div></details>
+<h2 id="practice-exercises">Practice exercises</h2>
+<ol class="tasks"><li>Create Vehicle (brand, speed), subclasses Car and Bike, and override <code>describe()</code> in each.</li><li>Create a hierarchy Employee with subclasses Manager and Developer. Each overrides <code>calculateSalary()</code>.</li><li>Draw a class hierarchy for a school: Person, Student, Teacher, Principal.</li><li>Write a class Smartphone that implements both Camera and Phone interfaces.</li><li>Print messages in each constructor of a three-level hierarchy and predict the order before running.<details class="hint"><summary>Hint</summary><div class="hint-body"><p>The parent constructor messages print first, then the child&#x27;s, going down the hierarchy.</p></div></details></li></ol></article>
+</main>
+<noscript><p class="noscript">This site needs JavaScript for its menu, search and quizzes. <a href="../index.html">Home page</a></p></noscript>
+<script src="../assets/site-data.js"></script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

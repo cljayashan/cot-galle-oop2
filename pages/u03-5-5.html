@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.5.5 Constructor order | Programming and Object-Oriented Programming</title>
+<meta name="description" content="3.5.5 Constructor order. Unit 3 · OOP Concepts 3.5.5 Constructor order When you create a Dog, the Dog constructor is called first, but its first action is super(...) , so the ">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-page="u03-5-5.html" data-root="../">
+<main class="content" id="content">
+<header class="page-head"><div class="eyebrow">Unit 3 · OOP Concepts</div><h1><span class="num">3.5.5</span>Constructor order</h1></header><article class="prose"><p>When you create a Dog, the Dog constructor is called first, but its first action is <code>super(...)</code>, so the Animal constructor (and before it, the <code>Object</code> constructor) finishes first. Parents are built before children.</p>
+<figure class="fig"><svg viewBox="0 0 760 200" role="img" aria-label="Constructor call order" xmlns="http://www.w3.org/2000/svg" style="max-width:760px"><rect x="10" y="60" width="150" height="54" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="2"/><text class="code-t" x="85.0" y="91.55" font-family="Consolas, 'Courier New', monospace" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700" xml:space="preserve">new Dog(&quot;Rex&quot;)</text><rect x="210" y="60" width="155" height="54" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="2"/><text class="code-t" x="287.5" y="84.0" font-family="Consolas, 'Courier New', monospace" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700" xml:space="preserve">Object()</text><text class="t" x="287.5" y="102.0" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#64748b" text-anchor="middle">java.lang.Object</text><circle cx="214" cy="62" r="13" fill="#64748b" stroke="#64748b" stroke-width="1"/><text class="t" x="214" y="67" font-family="'Segoe UI', Arial, sans-serif" font-size="13" fill="#fff" text-anchor="middle" font-weight="700">1</text><line x1="164.0" y1="87.0" x2="197.0" y2="87.0" stroke="#475569" stroke-width="2"/><polygon points="206.0,87.0 195.0,81.5 195.0,92.5" fill="#475569" stroke="#475569" stroke-width="1" stroke-linejoin="round"/><rect x="395" y="60" width="155" height="54" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text class="code-t" x="472.5" y="84.0" font-family="Consolas, 'Courier New', monospace" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700" xml:space="preserve">Animal(name)</text><text class="t" x="472.5" y="102.0" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#64748b" text-anchor="middle">sets name</text><circle cx="399" cy="62" r="13" fill="#2563eb" stroke="#2563eb" stroke-width="1"/><text class="t" x="399" y="67" font-family="'Segoe UI', Arial, sans-serif" font-size="13" fill="#fff" text-anchor="middle" font-weight="700">2</text><line x1="349.0" y1="87.0" x2="382.0" y2="87.0" stroke="#475569" stroke-width="2"/><polygon points="391.0,87.0 380.0,81.5 380.0,92.5" fill="#475569" stroke="#475569" stroke-width="1" stroke-linejoin="round"/><rect x="580" y="60" width="155" height="54" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text class="code-t" x="657.5" y="84.0" font-family="Consolas, 'Courier New', monospace" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700" xml:space="preserve">Dog(name)</text><text class="t" x="657.5" y="102.0" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#64748b" text-anchor="middle">rest of Dog&#x27;s body</text><circle cx="584" cy="62" r="13" fill="#7c3aed" stroke="#7c3aed" stroke-width="1"/><text class="t" x="584" y="67" font-family="'Segoe UI', Arial, sans-serif" font-size="13" fill="#fff" text-anchor="middle" font-weight="700">3</text><line x1="534.0" y1="87.0" x2="567.0" y2="87.0" stroke="#475569" stroke-width="2"/><polygon points="576.0,87.0 565.0,81.5 565.0,92.5" fill="#475569" stroke="#475569" stroke-width="1" stroke-linejoin="round"/><text class="t" x="380" y="30" font-family="'Segoe UI', Arial, sans-serif" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">constructor bodies finish in this order: parent first, child last</text><text class="t" x="380" y="160" font-family="'Segoe UI', Arial, sans-serif" font-size="12" fill="#64748b" text-anchor="middle" font-style="italic">Dog(name) calls super(name) as its first statement; Animal&#x27;s constructor</text><text class="t" x="380" y="180" font-family="'Segoe UI', Arial, sans-serif" font-size="12" fill="#64748b" text-anchor="middle" font-style="italic">implicitly calls Object(), so the most general part is built first</text></svg><figcaption>Constructor order: parents are built before children</figcaption></figure>
+<div class="code" id="code-1" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">class Animal {
+    Animal() { System.out.println(&quot;1. Animal constructor&quot;); }
+}
+class Dog extends Animal {
+    Dog() {
+        super();   // added by the compiler if you leave it out
+        System.out.println(&quot;2. Dog constructor&quot;);
+    }
+}
+class Puppy extends Dog {
+    Puppy() { System.out.println(&quot;3. Puppy constructor&quot;); }
+}
+
+new Puppy();
+// 1. Animal constructor
+// 2. Dog constructor
+// 3. Puppy constructor</code></pre></div></article>
+</main>
+<noscript><p class="noscript">This site needs JavaScript for its menu, search and quizzes. <a href="../index.html">Home page</a></p></noscript>
+<script src="../assets/site-data.js"></script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

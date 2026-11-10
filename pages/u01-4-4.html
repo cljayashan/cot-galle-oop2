@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1.4.4 Self-check and practice | Programming and Object-Oriented Programming</title>
+<meta name="description" content="1.4.4 Self-check and practice. Unit 1 · Basics of Computer Programming 1.4.4 Self-check and practice Self-check questions Write your answers first, then open the answers to check th">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-page="u01-4-4.html" data-root="../">
+<main class="content" id="content">
+<header class="page-head"><div class="eyebrow">Unit 1 · Basics of Computer Programming</div><h1><span class="num">1.4.4</span>Self-check and practice</h1></header><article class="prose"><h2 id="self-check-questions">Self-check questions</h2>
+<p>Write your answers first, then open the answers to check them.</p><ol class="questions"><li>Name the three types of error and give an example of each.</li><li>List the boundary values for the grade program and explain why they are tested.</li><li>What is a breakpoint, and how does stepping through code help you find a logic error?</li></ol><details class="answers"><summary>Show answers</summary><div class="answers-body"><ol class="ans-list"><li><div class="table-wrap"><table class="data"><thead><tr><th>Error</th><th>When it appears</th><th>Example</th></tr></thead><tbody><tr><td>Syntax error</td><td>The compiler rejects the code</td><td>A missing semicolon or a misspelt keyword</td></tr><tr><td>Runtime error</td><td>The program crashes while running</td><td>Integer division by zero; calling a method on <code>null</code></td></tr><tr><td>Logic error</td><td>The program runs but the answer is wrong</td><td><code>&lt;</code> instead of <code>&lt;=</code>, so the last value is missed</td></tr></tbody></table></div></li><li><p>Boundary values are on each edge of every range: <strong>0, 49, 50, 64, 65, 74, 75 and 100</strong> (and just outside the valid range: −1 and 101). Mistakes such as writing <code>&gt;</code> instead of <code>&gt;=</code> only show up at these edges, so testing the values on both sides of each edge catches them.</p></li><li><p>A <strong>breakpoint</strong> is a marker on a line where the debugger pauses the program. You can then <strong>step</strong> one line at a time while the variables panel shows every value. Compare the real values with your trace table: the first line where they differ is where the logic error is.</p></li></ol></div></details>
+<h2 id="practice-exercises">Practice exercises</h2>
+<ol class="tasks"><li>Trace the algorithm for the largest of three numbers with inputs (4, 9, 7) and (5, 5, 2).</li><li>Write the Java version of the grade program and test it with every case in the test table in <a class="xref" href="u01-4-2.html">1.4.2</a>.</li><li>Introduce one syntax error, one runtime error and one logic error on purpose and note how the IDE reports each.</li></ol><div class="callout viva"><p><strong>End of Unit 1.</strong> Test yourself with the Unit 1 questions in the <a class="xref" href="revision-mcq.html">multiple-choice</a> and <a class="xref" href="revision-structured.html">structured</a> question banks, tick the outcomes in the <a class="xref" href="revision-checklist.html">topic checklist</a>, then go on to the <a class="xref" href="u02.html">next unit</a>.</p></div></article>
+</main>
+<noscript><p class="noscript">This site needs JavaScript for its menu, search and quizzes. <a href="../index.html">Home page</a></p></noscript>
+<script src="../assets/site-data.js"></script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

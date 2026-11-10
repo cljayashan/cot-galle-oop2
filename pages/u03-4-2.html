@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.4.2 Self-check and practice | Programming and Object-Oriented Programming</title>
+<meta name="description" content="3.4.2 Self-check and practice. Unit 3 · OOP Concepts 3.4.2 Self-check and practice Self-check questions Write your answers first, then open the answers to check them. Define encapsu">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-page="u03-4-2.html" data-root="../">
+<main class="content" id="content">
+<header class="page-head"><div class="eyebrow">Unit 3 · OOP Concepts</div><h1><span class="num">3.4.2</span>Self-check and practice</h1></header><article class="prose"><h2 id="self-check-questions">Self-check questions</h2>
+<p>Write your answers first, then open the answers to check them.</p><ol class="questions"><li>Define encapsulation in one sentence.</li><li>What is the purpose of a setter if the attribute could be public?</li><li>How do you make an attribute read-only?</li></ol><details class="answers"><summary>Show answers</summary><div class="answers-body"><ol class="ans-list"><li><p>Encapsulation is bundling an object&#x27;s data with the methods that use it, and hiding the data so that it can only be read or changed through controlled public methods.</p></li><li><p>A setter can <strong>check</strong> the new value and reject invalid ones (for example a negative balance), and it is the one place to change if the rule changes. A public attribute can be set to anything, by any code.</p></li><li><p>Make it <code>private</code>, set it in the constructor, and provide a getter but <strong>no setter</strong>. Marking it <code>final</code> as well makes the compiler enforce it.</p></li></ol></div></details>
+<h2 id="practice-exercises">Practice exercises</h2>
+<ol class="tasks"><li>Encapsulate a Student class: private name and marks, a setter that rejects marks outside 0 to 100.<details class="hint"><summary>Hint</summary><div class="hint-body"><div class="code" id="code-1" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">public void setMarks(int marks) {
+    if (marks &gt;= 0 &amp;&amp; marks &lt;= 100) {
+        this.marks = marks;
+    } else {
+        System.out.println(&quot;Marks must be 0 to 100&quot;);
+    }
+}</code></pre></div></div></details></li><li>Create an Employee class with salary that cannot be set to a negative value and can only be increased by a <code>giveRaise(percent)</code> method.</li><li>Write tests (normal, boundary, invalid) for your setters.</li></ol></article>
+</main>
+<noscript><p class="noscript">This site needs JavaScript for its menu, search and quizzes. <a href="../index.html">Home page</a></p></noscript>
+<script src="../assets/site-data.js"></script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

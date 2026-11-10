@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4.4.3 Self-check and practice | Programming and Object-Oriented Programming</title>
+<meta name="description" content="4.4.3 Self-check and practice. Unit 4 · Association, Aggregation and Composition 4.4.3 Self-check and practice Self-check questions Write your answers first, then open the answers t">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-page="u04-4-3.html" data-root="../">
+<main class="content" id="content">
+<header class="page-head"><div class="eyebrow">Unit 4 · Association, Aggregation and Composition</div><h1><span class="num">4.4.3</span>Self-check and practice</h1></header><article class="prose"><h2 id="self-check-questions">Self-check questions</h2>
+<p>Write your answers first, then open the answers to check them.</p><ol class="questions"><li>What is the difference between inheritance (is-a) and composition (has-a)? Give an example of each.</li><li>Why is Library–Book an aggregation but Book–Chapter a composition?</li><li>In code, how can you tell composition from aggregation?</li><li>What do the hollow and filled diamonds mean?</li></ol><details class="answers"><summary>Show answers</summary><div class="answers-body"><ol class="ans-list"><li><p><strong>Inheritance</strong> (is-a) means a class is a special kind of another class and inherits its members: <code>Car extends Vehicle</code>. <strong>Composition</strong> (has-a, part-of) means a class contains another object as a part that it creates and owns: a Car has an Engine. Test with the sentences &quot;X is a Y&quot; and &quot;X has a Y&quot;.</p></li><li><p>A Book exists on its own: it is created outside the library and can move to another library or outlive it, so Library–Book is <strong>aggregation</strong>. A Chapter belongs to exactly one Book and means nothing without it; it is created and destroyed with the book, so Book–Chapter is <strong>composition</strong>.</p></li><li><ul><li><strong>Composition:</strong> the whole creates the part <strong>inside</strong> itself, usually with <code>new</code> in its constructor, keeps it in a <code>private</code> (often <code>final</code>) attribute and never shares it.</li><li><strong>Aggregation:</strong> the part is created <strong>outside</strong> and passed in (through a constructor parameter or an <code>add</code> method). It may be shared and survives when the whole is gone.</li></ul></li><li><p>Both diamonds are drawn at the <strong>whole</strong> end of the line. A <strong>hollow</strong> diamond means aggregation: the parts can exist without the whole. A <strong>filled</strong> diamond means composition: the whole owns the parts and they are destroyed with it.</p></li></ol></div></details>
+<h2 id="practice-exercises">Practice exercises</h2>
+<ol class="tasks"><li>Classify each pair and justify: (a) Customer–Order, (b) University–Faculty, (c) Human–Heart, (d) Playlist–Song, (e) Invoice–InvoiceLine, (f) Teacher–Course.<details class="hint"><summary>Hint</summary><div class="hint-body"><p>(a) association, (b) aggregation, (c) composition, (d) aggregation, (e) composition, (f) association.</p></div></details></li><li>Implement an Order class composed of OrderLine objects. Order calculates the total from its lines.</li><li>Implement Team and Player as an aggregation. Show a player moving from one team to another.</li><li>Draw class diagrams for exercises 2 and 3.</li><li>A computer has a CPU, RAM and a keyboard. Decide which relationships are composition and which are aggregation, and write code.<details class="hint"><summary>Hint</summary><div class="hint-body"><p>The CPU and RAM are built in and created with the computer in this model, so composition; the keyboard is plugged in and can move to another computer, so aggregation.</p></div></details></li></ol></article>
+</main>
+<noscript><p class="noscript">This site needs JavaScript for its menu, search and quizzes. <a href="../index.html">Home page</a></p></noscript>
+<script src="../assets/site-data.js"></script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

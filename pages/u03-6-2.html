@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.6.2 Run-time polymorphism in action | Programming and Object-Oriented Programming</title>
+<meta name="description" content="3.6.2 Run-time polymorphism in action. Unit 3 · OOP Concepts 3.6.2 Run-time polymorphism in action Run-time polymorphism in action A superclass reference can refer to a subclass object . Wh">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-page="u03-6-2.html" data-root="../">
+<main class="content" id="content">
+<header class="page-head"><div class="eyebrow">Unit 3 · OOP Concepts</div><h1><span class="num">3.6.2</span>Run-time polymorphism in action</h1></header><article class="prose"><h2 id="run-time-polymorphism-in-action">Run-time polymorphism in action</h2>
+<p>A <strong>superclass reference</strong> can refer to a <strong>subclass object</strong>. When an overridden method is called, Java runs the version belonging to the <strong>actual object</strong>, not the reference type.</p>
+<div class="code" id="code-1" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">class Shape {
+    double area() { return 0; }
+}
+class Circle extends Shape {
+    double r;
+    Circle(double r) { this.r = r; }
+    @Override double area() { return Math.PI * r * r; }
+}
+class Rectangle extends Shape {
+    double w, h;
+    Rectangle(double w, double h) { this.w = w; this.h = h; }
+    @Override double area() { return w * h; }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Shape[] shapes = { new Circle(3), new Rectangle(4, 5), new Circle(1) };
+        for (Shape s : shapes) {
+            System.out.println(s.area());   // correct version each time
+        }
+    }
+}</code></pre></div>
+<figure class="fig"><svg viewBox="0 0 780 310" role="img" aria-label="Polymorphic area() calls" xmlns="http://www.w3.org/2000/svg" style="max-width:780px"><text class="code-t" x="130" y="28" font-family="Consolas, 'Courier New', monospace" font-size="13" fill="#64748b" text-anchor="middle" font-weight="700" xml:space="preserve">Shape[] shapes</text><rect x="30" y="44" width="200" height="52" rx="10" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/><text class="code-t" x="130.0" y="74.9" font-family="Consolas, 'Courier New', monospace" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700" xml:space="preserve">Circle(3)</text><text class="code-t" x="14" y="76" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#64748b" text-anchor="middle" xml:space="preserve">0</text><line x1="232.0" y1="70.0" x2="507.0" y2="95.2" stroke="#0d9488" stroke-width="2"/><polygon points="516.0,96.0 505.5,89.5 504.5,100.5" fill="#0d9488" stroke="#0d9488" stroke-width="1" stroke-linejoin="round"/><rect x="693.0" y="58" width="54.0" height="21.6" rx="10.8" fill="#0d9488" stroke="#0d9488" stroke-width="1.5"/><text class="code-t" x="720.0" y="73.6" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#fff" text-anchor="middle" font-weight="700" xml:space="preserve">28.27</text><rect x="30" y="124" width="200" height="52" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/><text class="code-t" x="130.0" y="154.9" font-family="Consolas, 'Courier New', monospace" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700" xml:space="preserve">Rectangle(4, 5)</text><text class="code-t" x="14" y="156" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#64748b" text-anchor="middle" xml:space="preserve">1</text><line x1="232.0" y1="150.0" x2="507.2" y2="208.1" stroke="#ea580c" stroke-width="2"/><polygon points="516.0,210.0 506.4,202.3 504.1,213.1" fill="#ea580c" stroke="#ea580c" stroke-width="1" stroke-linejoin="round"/><rect x="696.6" y="138" width="46.8" height="21.6" rx="10.8" fill="#ea580c" stroke="#ea580c" stroke-width="1.5"/><text class="code-t" x="720.0" y="153.6" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#fff" text-anchor="middle" font-weight="700" xml:space="preserve">20.0</text><rect x="30" y="204" width="200" height="52" rx="10" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/><text class="code-t" x="130.0" y="234.9" font-family="Consolas, 'Courier New', monospace" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700" xml:space="preserve">Circle(1)</text><text class="code-t" x="14" y="236" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#64748b" text-anchor="middle" xml:space="preserve">2</text><line x1="232.0" y1="230.0" x2="507.9" y2="99.8" stroke="#0d9488" stroke-width="2"/><polygon points="516.0,96.0 503.7,95.7 508.4,105.7" fill="#0d9488" stroke="#0d9488" stroke-width="1" stroke-linejoin="round"/><rect x="696.6" y="218" width="46.8" height="21.6" rx="10.8" fill="#0d9488" stroke="#0d9488" stroke-width="1.5"/><text class="code-t" x="720.0" y="233.6" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#fff" text-anchor="middle" font-weight="700" xml:space="preserve">3.14</text><rect x="334.8" y="53.0" width="70.4" height="18.8" rx="3" fill="#fff"/><text class="code-t" x="370" y="66" font-family="Consolas, 'Courier New', monospace" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700" xml:space="preserve">s.area()</text><rect x="334.8" y="141.0" width="70.4" height="18.8" rx="3" fill="#fff"/><text class="code-t" x="370" y="154" font-family="Consolas, 'Courier New', monospace" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700" xml:space="preserve">s.area()</text><rect x="520" y="54" width="170" height="59" rx="6" fill="#fff" stroke="#0d9488" stroke-width="2"/><rect x="520" y="54" width="170" height="30" rx="6" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/><text class="t" x="605.0" y="74" font-family="'Segoe UI', Arial, sans-serif" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700">Circle</text><text class="code-t" x="530" y="102" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#1e293b" text-anchor="start" xml:space="preserve">area(): π r²</text><rect x="520" y="176" width="170" height="59" rx="6" fill="#fff" stroke="#ea580c" stroke-width="2"/><rect x="520" y="176" width="170" height="30" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/><text class="t" x="605.0" y="196" font-family="'Segoe UI', Arial, sans-serif" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700">Rectangle</text><text class="code-t" x="530" y="224" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#1e293b" text-anchor="start" xml:space="preserve">area(): w × h</text><text class="t" x="720" y="28" font-family="'Segoe UI', Arial, sans-serif" font-size="13" fill="#64748b" text-anchor="middle" font-weight="700">printed</text><text class="t" x="390" y="300" font-family="'Segoe UI', Arial, sans-serif" font-size="12" fill="#64748b" text-anchor="middle" font-style="italic">the loop is written once against Shape; new subclasses need no change to it</text></svg><figcaption>Run-time polymorphism: the same call s.area() runs the version that belongs to each actual object</figcaption></figure>
+<p>One loop handles every shape, including shapes added in the future. This is the main power of polymorphism: <strong>code that works with the general type and does not need to change when new subclasses are added</strong>.</p>
+<h2 id="real-world-analogy">Real-world analogy</h2>
+<p>Pressing &quot;play&quot; on a phone, a TV remote and a music player: same action, different result in each device.</p></article>
+</main>
+<noscript><p class="noscript">This site needs JavaScript for its menu, search and quizzes. <a href="../index.html">Home page</a></p></noscript>
+<script src="../assets/site-data.js"></script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

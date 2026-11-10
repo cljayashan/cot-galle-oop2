@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.5.1 The extends and super keywords | Programming and Object-Oriented Programming</title>
+<meta name="description" content="3.5.1 The extends and super keywords. Unit 3 · OOP Concepts 3.5.1 The extends and super keywords Java Copy class Animal { protected String name; Animal(String name) { this.name = name; } v">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-page="u03-5-1.html" data-root="../">
+<main class="content" id="content">
+<header class="page-head"><div class="eyebrow">Unit 3 · OOP Concepts</div><h1><span class="num">3.5.1</span>The extends and super keywords</h1></header><article class="prose"><div class="code" id="code-1" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">class Animal {
+    protected String name;
+
+    Animal(String name) { this.name = name; }
+
+    void eat() { System.out.println(name + &quot; is eating&quot;); }
+}
+
+class Dog extends Animal {
+    Dog(String name) {
+        super(name);          // call the parent constructor
+    }
+    void bark() { System.out.println(name + &quot; says Woof&quot;); }
+}
+
+Dog d = new Dog(&quot;Rex&quot;);
+d.eat();    // inherited from Animal
+d.bark();   // defined in Dog</code></pre></div>
+<figure class="fig"><svg viewBox="0 0 740 320" role="img" aria-label="Animal and Dog inheritance" xmlns="http://www.w3.org/2000/svg" style="max-width:740px"><rect x="40" y="20" width="240" height="107" rx="6" fill="#fff" stroke="#2563eb" stroke-width="2"/><rect x="40" y="20" width="240" height="30" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text class="t" x="160.0" y="40" font-family="'Segoe UI', Arial, sans-serif" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700">Animal</text><text class="code-t" x="50" y="68" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#1e293b" text-anchor="start" xml:space="preserve"># name: String</text><line x1="40" y1="79" x2="280" y2="79" stroke="#2563eb" stroke-width="1.5"/><text class="code-t" x="50" y="97" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#1e293b" text-anchor="start" xml:space="preserve">+ Animal(String)</text><text class="code-t" x="50" y="116" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#1e293b" text-anchor="start" xml:space="preserve">+ eat()</text><rect x="40" y="200" width="240" height="78" rx="6" fill="#fff" stroke="#7c3aed" stroke-width="2"/><rect x="40" y="200" width="240" height="30" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text class="t" x="160.0" y="220" font-family="'Segoe UI', Arial, sans-serif" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700">Dog</text><text class="code-t" x="50" y="248" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#1e293b" text-anchor="start" xml:space="preserve">+ Dog(String)</text><text class="code-t" x="50" y="267" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#1e293b" text-anchor="start" xml:space="preserve">+ bark()</text><line x1="160.0" y1="200.0" x2="160.0" y2="141.0" stroke="#7c3aed" stroke-width="2"/><polygon points="160.0,127.0 151.8,141.3 168.2,141.3" fill="#fff" stroke="#7c3aed" stroke-width="2" stroke-linejoin="round"/><rect x="168.3" y="168.0" width="103.4" height="17.4" rx="3" fill="#fff"/><text class="t" x="220" y="180" font-family="'Segoe UI', Arial, sans-serif" font-size="12" fill="#7c3aed" text-anchor="middle" font-weight="700">Dog is-a Animal</text><text class="t" x="560" y="40" font-family="'Segoe UI', Arial, sans-serif" font-size="13" fill="#64748b" text-anchor="middle" font-weight="700">a Dog object contains</text><rect x="420" y="56" width="280" height="210" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><rect x="436" y="72" width="248" height="100" rx="8" fill="#fff" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="6 4"/><text class="t" x="560" y="92" font-family="'Segoe UI', Arial, sans-serif" font-size="12" fill="#2563eb" text-anchor="middle" font-weight="700">from Animal</text><text class="code-t" x="560" y="120" font-family="Consolas, 'Courier New', monospace" font-size="13" fill="#1e293b" text-anchor="middle" xml:space="preserve">name = &quot;Rex&quot;</text><text class="code-t" x="560" y="146" font-family="Consolas, 'Courier New', monospace" font-size="13" fill="#1e293b" text-anchor="middle" xml:space="preserve">eat()</text><rect x="436" y="184" width="248" height="66" rx="8" fill="#fff" stroke="#7c3aed" stroke-width="1.5"/><text class="t" x="560" y="206" font-family="'Segoe UI', Arial, sans-serif" font-size="12" fill="#7c3aed" text-anchor="middle" font-weight="700">from Dog</text><text class="code-t" x="560" y="232" font-family="Consolas, 'Courier New', monospace" font-size="13" fill="#1e293b" text-anchor="middle" xml:space="preserve">bark()</text><text class="t" x="370" y="310" font-family="'Segoe UI', Arial, sans-serif" font-size="12" fill="#64748b" text-anchor="middle" font-style="italic">UML: a hollow triangle points from the subclass to the superclass</text></svg><figcaption>Dog extends Animal: a Dog object has the inherited name and eat() plus its own bark()</figcaption></figure>
+<p><code>super(...)</code> must be the first statement in a subclass constructor. If it is omitted, Java inserts a call to the parent&#x27;s no-argument constructor, and compilation fails if the parent does not have one.</p>
+<p>A subclass cannot use the superclass&#x27;s <code>private</code> members directly (they still exist inside the object); make them <code>protected</code> or use getters.</p></article>
+</main>
+<noscript><p class="noscript">This site needs JavaScript for its menu, search and quizzes. <a href="../index.html">Home page</a></p></noscript>
+<script src="../assets/site-data.js"></script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

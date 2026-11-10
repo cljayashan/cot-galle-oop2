@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.3.3 Self-check and practice | Programming and Object-Oriented Programming</title>
+<meta name="description" content="3.3.3 Self-check and practice. Unit 3 · OOP Concepts 3.3.3 Self-check and practice Self-check questions Write your answers first, then open the answers to check them. List the four ">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-page="u03-3-3.html" data-root="../">
+<main class="content" id="content">
+<header class="page-head"><div class="eyebrow">Unit 3 · OOP Concepts</div><h1><span class="num">3.3.3</span>Self-check and practice</h1></header><article class="prose"><h2 id="self-check-questions">Self-check questions</h2>
+<p>Write your answers first, then open the answers to check them.</p><ol class="questions"><li>List the four access levels in Java from most to least restrictive.</li><li>Why should attributes usually be private?</li><li>What is the difference between a static and a non-static attribute?</li><li>What are the three uses of <code>final</code>?</li></ol><details class="answers"><summary>Show answers</summary><div class="answers-body"><ol class="ans-list"><li><p><code>private</code>, default (no keyword, also called package-private), <code>protected</code>, <code>public</code>.</p></li><li><p>So that other classes cannot put an object into an invalid state: every change goes through methods that can validate it. It also lets you change how the data is stored later without breaking other code.</p></li><li><p>A <code>static</code> attribute belongs to the <strong>class</strong>: there is one copy, shared by all objects, used as <code>ClassName.attribute</code>. A non-static (instance) attribute belongs to <strong>each object</strong>: every object has its own copy.</p></li><li><ul><li><code>final</code> variable or attribute: its value can be assigned only once (a constant).</li><li><code>final</code> method: it cannot be overridden.</li><li><code>final</code> class: it cannot be extended.</li></ul></li></ol></div></details>
+<h2 id="practice-exercises">Practice exercises</h2>
+<ol class="tasks"><li>Create a class in one package and try to access its private, default, protected and public members from another class. Record which lines fail to compile.</li><li>Add a static counter to a Car class that counts how many cars were created.</li><li>Define a constant <code>MAX_SPEED</code> with <code>static final</code> and use it to limit a car&#x27;s speed.</li></ol></article>
+</main>
+<noscript><p class="noscript">This site needs JavaScript for its menu, search and quizzes. <a href="../index.html">Home page</a></p></noscript>
+<script src="../assets/site-data.js"></script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

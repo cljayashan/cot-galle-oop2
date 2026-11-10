@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.8.4 Self-check and practice | Programming and Object-Oriented Programming</title>
+<meta name="description" content="3.8.4 Self-check and practice. Unit 3 · OOP Concepts 3.8.4 Self-check and practice Self-check questions Write your answers first, then open the answers to check them. Why can an abs">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-page="u03-8-4.html" data-root="../">
+<main class="content" id="content">
+<header class="page-head"><div class="eyebrow">Unit 3 · OOP Concepts</div><h1><span class="num">3.8.4</span>Self-check and practice</h1></header><article class="prose"><h2 id="self-check-questions">Self-check questions</h2>
+<p>Write your answers first, then open the answers to check them.</p><ol class="questions"><li>Why can an abstract class not be instantiated?</li><li>Can an abstract class have a constructor? Why would it need one?</li><li>Give two differences between an abstract class and an interface.</li><li>When would you choose an interface rather than an abstract class?</li></ol><details class="answers"><summary>Show answers</summary><div class="answers-body"><ol class="ans-list"><li><p>It is incomplete: it may contain abstract methods with no body, so an object of it could not run them. The <code>abstract</code> keyword makes the compiler forbid <code>new</code> on the class; only its concrete subclasses can be instantiated.</p></li><li><p><strong>Yes.</strong> You cannot call it with <code>new</code> directly, but each subclass constructor calls it with <code>super(...)</code> to initialise the attributes declared in the abstract class (for example <code>name</code> in <code>Employee</code>).</p></li><li><p>Any two:</p><ul><li>An abstract class can have instance attributes and constructors; an interface has only constants and no constructors.</li><li>A class can extend only <strong>one</strong> abstract class but implement <strong>many</strong> interfaces.</li><li>An abstract class suits closely related classes that share code (is-a); an interface suits unrelated classes that share a capability (can-do).</li></ul></li><li><p>When unrelated classes need the same capability (Bird, Aeroplane and Drone are all <code>Flyable</code>), when a class needs more than one type (a Duck is <code>Flyable</code> and <code>Swimmable</code>), or when you only want to define a contract with no shared code or state.</p></li></ol></div></details>
+<h2 id="practice-exercises">Practice exercises</h2>
+<ol class="tasks"><li>Create an abstract class Shape with abstract <code>area()</code> and <code>perimeter()</code>. Implement for Circle, Rectangle and Triangle.</li><li>Create an interface Drawable with <code>draw()</code>, and Resizable with <code>resize(double factor)</code>. Implement both in a Square class.</li><li>Build a notification system: interface Notifier with <code>send(String message)</code>; classes EmailNotifier, SmsNotifier. Write a method that sends a message through any Notifier.</li><li>Explain with an example why abstraction and polymorphism are used together here.</li></ol></article>
+</main>
+<noscript><p class="noscript">This site needs JavaScript for its menu, search and quizzes. <a href="../index.html">Home page</a></p></noscript>
+<script src="../assets/site-data.js"></script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

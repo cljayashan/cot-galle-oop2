@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.8.2 Interfaces | Programming and Object-Oriented Programming</title>
+<meta name="description" content="3.8.2 Interfaces. Unit 3 · OOP Concepts 3.8.2 Interfaces An interface is a pure contract: it lists methods that implementing classes must provide. It says what a class ">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-page="u03-8-2.html" data-root="../">
+<main class="content" id="content">
+<header class="page-head"><div class="eyebrow">Unit 3 · OOP Concepts</div><h1><span class="num">3.8.2</span>Interfaces</h1></header><article class="prose"><p>An <strong>interface</strong> is a pure contract: it lists methods that implementing classes must provide. It says <strong>what</strong> a class can do, not how. A class <strong>implements</strong> an interface.</p>
+<div class="code" id="code-1" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">interface Payable {
+    double MAX_LIMIT = 100000;       // constant (public static final)
+    void pay(double amount);         // abstract by default
+
+    default void receipt() {         // default method (Java 8+)
+        System.out.println(&quot;Payment received&quot;);
+    }
+}
+
+class CardPayment implements Payable {
+    public void pay(double amount) {
+        System.out.println(&quot;Paid &quot; + amount + &quot; by card&quot;);
+    }
+}</code></pre></div>
+<p>Interface methods are <code>public</code> unless declared <code>private</code> (allowed from Java 9), so a class must declare the methods it implements as <code>public</code>. A class can implement <strong>many</strong> interfaces (this is how Java supports multiple inheritance of type). Interfaces can extend other interfaces.</p></article>
+</main>
+<noscript><p class="noscript">This site needs JavaScript for its menu, search and quizzes. <a href="../index.html">Home page</a></p></noscript>
+<script src="../assets/site-data.js"></script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

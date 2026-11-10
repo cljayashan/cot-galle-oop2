@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.2.3 Self-check and practice | Programming and Object-Oriented Programming</title>
+<meta name="description" content="3.2.3 Self-check and practice. Unit 3 · OOP Concepts 3.2.3 Self-check and practice Self-check questions Write your answers first, then open the answers to check them. Where are obje">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-page="u03-2-3.html" data-root="../">
+<main class="content" id="content">
+<header class="page-head"><div class="eyebrow">Unit 3 · OOP Concepts</div><h1><span class="num">3.2.3</span>Self-check and practice</h1></header><article class="prose"><h2 id="self-check-questions">Self-check questions</h2>
+<p>Write your answers first, then open the answers to check them.</p><ol class="questions"><li>Where are objects stored and where are reference variables stored?</li><li>What is a memory leak in C++? Why is it less common in Java?</li><li>When does an object become eligible for garbage collection?</li><li>What happens when you call a method on a <code>null</code> reference?</li></ol><details class="answers"><summary>Show answers</summary><div class="answers-body"><ol class="ans-list"><li><p>Objects, with their attributes, are stored on the <strong>heap</strong>. Local variables, including local reference variables, are stored on the <strong>stack</strong>, in the frame of the method that declares them. (A reference that is an attribute lives inside its object on the heap.)</p></li><li><p>In C++ a <strong>memory leak</strong> happens when memory allocated with <code>new</code> is never released with <code>delete</code>, so the program uses more and more memory. It is less common in Java because the garbage collector frees unreachable objects automatically. (Java programs can still leak if they keep references they no longer need, for example in a list that only grows.)</p></li><li><p>When no live reference can reach it: for example after its last reference is set to <code>null</code>, is pointed at another object, or goes out of scope when a method ends.</p></li><li><p>A <code>NullPointerException</code> is thrown at run time, and the program stops unless the exception is handled. Prevent it by making sure the reference points to an object, or by checking <code>if (s != null)</code> before using it.</p></li></ol></div></details>
+<h2 id="practice-exercises">Practice exercises</h2>
+<ol class="tasks"><li>Draw stack and heap diagrams for the code in the garbage collection example in <a class="xref" href="u03-2-2.html">3.2.2</a>, after each line.</li><li>Create 1000 Student objects in a loop, then set the array reference to null. Explain which objects become eligible for GC.</li><li>Write a short program that triggers a <code>NullPointerException</code>, then fix it with a null check.</li></ol></article>
+</main>
+<noscript><p class="noscript">This site needs JavaScript for its menu, search and quizzes. <a href="../index.html">Home page</a></p></noscript>
+<script src="../assets/site-data.js"></script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

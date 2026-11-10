@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4.2 Aggregation | Programming and Object-Oriented Programming</title>
+<meta name="description" content="4.2 Aggregation. Unit 4 · Association, Aggregation and Composition 4.2 Aggregation Aggregation is a special, weaker form of &quot;has-a&quot;: a whole contains parts , but the p">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-page="u04-2.html" data-root="../">
+<main class="content" id="content">
+<header class="page-head"><div class="eyebrow">Unit 4 · Association, Aggregation and Composition</div><h1><span class="num">4.2</span>Aggregation</h1></header><article class="prose"><p><strong>Aggregation</strong> is a special, <strong>weaker</strong> form of &quot;has-a&quot;: a <strong>whole</strong> contains <strong>parts</strong>, but the parts <strong>can exist independently</strong> of the whole. It is called a <strong>&quot;has-a, but not owned&quot;</strong> relationship.</p>
+<p>Examples: a Department has Teachers (the teachers still exist if the department closes); a Team has Players; a Library has Books.</p>
+<div class="code" id="code-1" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">class Department {
+    private String name;
+    private java.util.List&lt;Teacher&gt; teachers = new java.util.ArrayList&lt;&gt;();
+
+    Department(String name) { this.name = name; }
+
+    void addTeacher(Teacher t) { teachers.add(t); }   // teacher created OUTSIDE
+
+    void showStaff() {
+        for (Teacher t : teachers) System.out.println(t.getName());
+    }
+}
+
+Teacher t1 = new Teacher(&quot;Ms. Perera&quot;);     // exists independently
+Department d = new Department(&quot;Computing&quot;);
+d.addTeacher(t1);
+d = null;                                    // department gone
+System.out.println(t1.getName());            // teacher still exists</code></pre></div>
+<p>Key code pattern: the part is <strong>created outside</strong> and <strong>passed in</strong> to the whole.</p>
+<figure class="fig"><svg viewBox="0 0 640 170" role="img" aria-label="Aggregation between Department and Teacher" xmlns="http://www.w3.org/2000/svg" style="max-width:640px"><rect x="30" y="46" width="160" height="48" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text class="t" x="110.0" y="75.25" font-family="'Segoe UI', Arial, sans-serif" font-size="15" fill="#1e293b" text-anchor="middle" font-weight="700">Department</text><rect x="450" y="46" width="160" height="48" rx="10" fill="#d1fae5" stroke="#059669" stroke-width="2"/><text class="t" x="530.0" y="75.25" font-family="'Segoe UI', Arial, sans-serif" font-size="15" fill="#1e293b" text-anchor="middle" font-weight="700">Teacher</text><line x1="210.0" y1="70.0" x2="450.0" y2="70.0" stroke="#1e293b" stroke-width="2"/><polygon points="190.0,70.0 201.0,76.6 212.0,70.0 201.0,63.4" fill="#fff" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/><text class="code-t" x="218" y="60" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#64748b" text-anchor="start" xml:space="preserve">1</text><text class="code-t" x="440" y="60" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#64748b" text-anchor="end" xml:space="preserve">0..*</text><rect x="306.5" y="80.0" width="27.1" height="17.4" rx="3" fill="#fff"/><text class="t" x="320.0" y="92" font-family="'Segoe UI', Arial, sans-serif" font-size="12" fill="#64748b" text-anchor="middle" font-style="italic">has</text><text class="t" x="320" y="150" font-family="'Segoe UI', Arial, sans-serif" font-size="13" fill="#64748b" text-anchor="middle" font-style="italic">parts are passed in and can outlive the whole</text></svg><figcaption>Aggregation (hollow diamond at the whole): the Teacher is created outside and survives if the Department is removed</figcaption></figure></article>
+</main>
+<noscript><p class="noscript">This site needs JavaScript for its menu, search and quizzes. <a href="../index.html">Home page</a></p></noscript>
+<script src="../assets/site-data.js"></script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

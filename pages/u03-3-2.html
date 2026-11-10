@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.3.2 Non-access modifiers | Programming and Object-Oriented Programming</title>
+<meta name="description" content="3.3.2 Non-access modifiers. Unit 3 · OOP Concepts 3.3.2 Non-access modifiers They describe other behaviour of a member or class. Modifier Applies to Meaning static attributes, me">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-page="u03-3-2.html" data-root="../">
+<main class="content" id="content">
+<header class="page-head"><div class="eyebrow">Unit 3 · OOP Concepts</div><h1><span class="num">3.3.2</span>Non-access modifiers</h1></header><article class="prose"><p>They describe <strong>other behaviour</strong> of a member or class.</p>
+<div class="table-wrap"><table class="data"><thead><tr><th>Modifier</th><th>Applies to</th><th>Meaning</th></tr></thead><tbody><tr><td><code>static</code></td><td>attributes, methods, nested classes</td><td>Belongs to the class, not to objects; shared by all</td></tr><tr><td><code>final</code></td><td>attributes, methods, classes</td><td>Attribute: constant. Method: cannot be overridden. Class: cannot be inherited</td></tr><tr><td><code>abstract</code></td><td>classes, methods</td><td>Class: cannot be instantiated. Method: no body, subclasses must supply one (see <a class="xref" href="u03-8.html">3.8</a>)</td></tr><tr><td><code>synchronized</code></td><td>methods</td><td>Only one thread may run it at a time</td></tr><tr><td><code>transient</code>, <code>volatile</code></td><td>attributes</td><td>Used in serialization and multithreading (advanced)</td></tr></tbody></table></div>
+<h3 class="sub-head">Static example: counting objects</h3>
+<div class="code" id="code-1" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">class Student {
+    static int count = 0;          // one copy shared by all objects
+    final int id;                  // set once, never changed
+    String name;
+
+    Student(String name) {
+        this.name = name;
+        count++;
+        this.id = count;
+    }
+
+    static int getCount() {        // called on the class
+        return count;
+    }
+}
+
+new Student(&quot;Nimal&quot;);
+new Student(&quot;Kamala&quot;);
+System.out.println(Student.getCount());   // 2</code></pre></div>
+<figure class="fig"><svg viewBox="0 0 720 300" role="img" aria-label="Static and instance members" xmlns="http://www.w3.org/2000/svg" style="max-width:720px"><rect x="230" y="14" width="260" height="92" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text class="code-t" x="360" y="40" font-family="Consolas, 'Courier New', monospace" font-size="15" fill="#7c3aed" text-anchor="middle" font-weight="700" xml:space="preserve">class Student</text><rect x="270" y="54" width="180" height="38" rx="8" fill="#fff" stroke="#7c3aed" stroke-width="2"/><text class="code-t" x="360" y="79" font-family="Consolas, 'Courier New', monospace" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700" xml:space="preserve">static count = 2</text><rect x="60" y="170" width="240" height="86" rx="10" fill="#d1fae5" stroke="#059669" stroke-width="2"/><text class="code-t" x="180.0" y="192" font-family="Consolas, 'Courier New', monospace" font-size="13" fill="#059669" text-anchor="middle" font-weight="700" xml:space="preserve">Student object 1</text><text class="code-t" x="72" y="220" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#1e293b" text-anchor="start" xml:space="preserve">id</text><text class="code-t" x="288" y="220" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#1e293b" text-anchor="end" xml:space="preserve">1</text><text class="code-t" x="72" y="242" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#1e293b" text-anchor="start" xml:space="preserve">name</text><text class="code-t" x="288" y="242" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#1e293b" text-anchor="end" xml:space="preserve">&quot;Nimal&quot;</text><rect x="420" y="170" width="240" height="86" rx="10" fill="#d1fae5" stroke="#059669" stroke-width="2"/><text class="code-t" x="540.0" y="192" font-family="Consolas, 'Courier New', monospace" font-size="13" fill="#059669" text-anchor="middle" font-weight="700" xml:space="preserve">Student object 2</text><text class="code-t" x="432" y="220" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#1e293b" text-anchor="start" xml:space="preserve">id</text><text class="code-t" x="648" y="220" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#1e293b" text-anchor="end" xml:space="preserve">2</text><text class="code-t" x="432" y="242" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#1e293b" text-anchor="start" xml:space="preserve">name</text><text class="code-t" x="648" y="242" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#1e293b" text-anchor="end" xml:space="preserve">&quot;Kamala&quot;</text><line x1="180.0" y1="168.0" x2="292.3" y2="98.7" stroke="#7c3aed" stroke-width="2" stroke-dasharray="7 5"/><polygon points="300.0,94.0 287.8,95.1 293.5,104.5" fill="#7c3aed" stroke="#7c3aed" stroke-width="1" stroke-linejoin="round"/><line x1="540.0" y1="168.0" x2="427.7" y2="98.7" stroke="#7c3aed" stroke-width="2" stroke-dasharray="7 5"/><polygon points="420.0,94.0 426.5,104.5 432.2,95.1" fill="#7c3aed" stroke="#7c3aed" stroke-width="1" stroke-linejoin="round"/><rect x="208.9" y="124.0" width="46.2" height="17.4" rx="3" fill="#fff"/><text class="t" x="232" y="136" font-family="'Segoe UI', Arial, sans-serif" font-size="12" fill="#7c3aed" text-anchor="middle" font-weight="700">shared</text><rect x="464.9" y="124.0" width="46.2" height="17.4" rx="3" fill="#fff"/><text class="t" x="488" y="136" font-family="'Segoe UI', Arial, sans-serif" font-size="12" fill="#7c3aed" text-anchor="middle" font-weight="700">shared</text><text class="t" x="360" y="290" font-family="'Segoe UI', Arial, sans-serif" font-size="13" fill="#64748b" text-anchor="middle" font-style="italic">Student.getCount() is called on the class, not on an object</text></svg><figcaption>A static attribute has one copy shared by the whole class; instance attributes are separate for each object</figcaption></figure>
+<p>A <code>static</code> method cannot use <code>this</code> or instance attributes directly, because it does not belong to any object.</p>
+<h3 class="sub-head">Final examples</h3>
+<div class="code" id="code-2" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">final double PI = 3.14159;       // constant
+final class Utility { }          // cannot be extended
+class A { final void show() { } }  // cannot be overridden</code></pre></div></article>
+</main>
+<noscript><p class="noscript">This site needs JavaScript for its menu, search and quizzes. <a href="../index.html">Home page</a></p></noscript>
+<script src="../assets/site-data.js"></script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

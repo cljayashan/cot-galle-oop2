@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.1.6 Overloading | Programming and Object-Oriented Programming</title>
+<meta name="description" content="3.1.6 Overloading. Unit 3 · OOP Concepts 3.1.6 Overloading Overloading means having several methods (or constructors) with the same name but different parameter lists in">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-page="u03-1-6.html" data-root="../">
+<main class="content" id="content">
+<header class="page-head"><div class="eyebrow">Unit 3 · OOP Concepts</div><h1><span class="num">3.1.6</span>Overloading</h1></header><article class="prose"><p><strong>Overloading</strong> means having several methods (or constructors) with the <strong>same name but different parameter lists</strong> in one class. The compiler chooses the correct one from the arguments. This is <strong>compile-time polymorphism</strong>.</p>
+<p>The parameter lists must differ in number, type or order of parameters. Changing only the return type is <strong>not</strong> overloading.</p>
+<figure class="fig"><svg viewBox="0 0 780 230" role="img" aria-label="Overloaded add methods" xmlns="http://www.w3.org/2000/svg" style="max-width:780px"><text class="t" x="140" y="26" font-family="'Segoe UI', Arial, sans-serif" font-size="13" fill="#64748b" text-anchor="middle" font-weight="700">calls</text><text class="t" x="560" y="26" font-family="'Segoe UI', Arial, sans-serif" font-size="13" fill="#64748b" text-anchor="middle" font-weight="700">methods in Calculator</text><rect x="40" y="50" width="200" height="40" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text class="code-t" x="140.0" y="74.55" font-family="Consolas, 'Courier New', monospace" font-size="13" fill="#1e293b" text-anchor="middle" xml:space="preserve">c.add(2, 3)</text><rect x="400" y="50" width="320" height="40" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text class="code-t" x="560.0" y="74.55" font-family="Consolas, 'Courier New', monospace" font-size="13" fill="#1e293b" text-anchor="middle" xml:space="preserve">int add(int a, int b)</text><line x1="242.0" y1="70.0" x2="387.0" y2="70.0" stroke="#2563eb" stroke-width="2"/><polygon points="396.0,70.0 385.0,64.5 385.0,75.5" fill="#2563eb" stroke="#2563eb" stroke-width="1" stroke-linejoin="round"/><rect x="40" y="110" width="200" height="40" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text class="code-t" x="140.0" y="134.55" font-family="Consolas, 'Courier New', monospace" font-size="13" fill="#1e293b" text-anchor="middle" xml:space="preserve">c.add(2, 3, 4)</text><rect x="400" y="110" width="320" height="40" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text class="code-t" x="560.0" y="134.55" font-family="Consolas, 'Courier New', monospace" font-size="13" fill="#1e293b" text-anchor="middle" xml:space="preserve">int add(int a, int b, int c)</text><line x1="242.0" y1="130.0" x2="387.0" y2="130.0" stroke="#7c3aed" stroke-width="2"/><polygon points="396.0,130.0 385.0,124.5 385.0,135.5" fill="#7c3aed" stroke="#7c3aed" stroke-width="1" stroke-linejoin="round"/><rect x="40" y="170" width="200" height="40" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/><text class="code-t" x="140.0" y="194.55" font-family="Consolas, 'Courier New', monospace" font-size="13" fill="#1e293b" text-anchor="middle" xml:space="preserve">c.add(2.5, 1.5)</text><rect x="400" y="170" width="320" height="40" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/><text class="code-t" x="560.0" y="194.55" font-family="Consolas, 'Courier New', monospace" font-size="13" fill="#1e293b" text-anchor="middle" xml:space="preserve">double add(double a, double b)</text><line x1="242.0" y1="190.0" x2="387.0" y2="190.0" stroke="#ea580c" stroke-width="2"/><polygon points="396.0,190.0 385.0,184.5 385.0,195.5" fill="#ea580c" stroke="#ea580c" stroke-width="1" stroke-linejoin="round"/><text class="t" x="390" y="222" font-family="'Segoe UI', Arial, sans-serif" font-size="13" fill="#64748b" text-anchor="middle" font-style="italic">same name, different parameter lists: chosen at compile time</text></svg><figcaption>Overloading: the compiler picks the method whose parameter list matches the arguments</figcaption></figure>
+<div class="code" id="code-1" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">class Calculator {
+    int add(int a, int b)             { return a + b; }
+    int add(int a, int b, int c)      { return a + b + c; }
+    double add(double a, double b)    { return a + b; }
+}
+
+Calculator c = new Calculator();
+c.add(2, 3);          // 5      (int, int)
+c.add(2, 3, 4);       // 9      (three ints)
+c.add(2.5, 1.5);      // 4.0    (double, double)</code></pre></div>
+<p>Constructor overloading has already been used in the Student class (see <a class="xref" href="u03-1-4.html">3.1.4</a>): it has three constructors with different parameter lists.</p>
+<p><em>Some languages (C++, C#, Python) also allow</em> <strong>operator overloading</strong>, <em>where operators such as + are redefined for objects. Java does not allow it, except the built-in use of <code>+</code> to join strings.</em></p></article>
+</main>
+<noscript><p class="noscript">This site needs JavaScript for its menu, search and quizzes. <a href="../index.html">Home page</a></p></noscript>
+<script src="../assets/site-data.js"></script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

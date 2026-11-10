@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.1.2 Attributes and methods | Programming and Object-Oriented Programming</title>
+<meta name="description" content="3.1.2 Attributes and methods. Unit 3 · OOP Concepts 3.1.2 Attributes and methods Attributes (also called fields, properties or instance variables) store the state of an object. Met">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-page="u03-1-2.html" data-root="../">
+<main class="content" id="content">
+<header class="page-head"><div class="eyebrow">Unit 3 · OOP Concepts</div><h1><span class="num">3.1.2</span>Attributes and methods</h1></header><article class="prose"><ul><li><strong>Attributes</strong> (also called fields, properties or instance variables) store the <strong>state</strong> of an object.</li><li><strong>Methods</strong> define the <strong>behaviour</strong> of an object.</li></ul>
+<div class="code" id="code-1" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">public class Student {
+    // attributes
+    String name;
+    int marks;
+
+    // methods
+    void display() {
+        System.out.println(name + &quot; scored &quot; + marks);
+    }
+
+    String getGrade() {
+        if (marks &gt;= 75) return &quot;A&quot;;
+        else if (marks &gt;= 65) return &quot;B&quot;;
+        else if (marks &gt;= 50) return &quot;C&quot;;
+        else return &quot;F&quot;;
+    }
+}</code></pre></div>
+<p>A method has a <strong>return type</strong> (<code>void</code> means it returns nothing), a <strong>name</strong>, a <strong>parameter list</strong> and a <strong>body</strong>.</p></article>
+</main>
+<noscript><p class="noscript">This site needs JavaScript for its menu, search and quizzes. <a href="../index.html">Home page</a></p></noscript>
+<script src="../assets/site-data.js"></script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

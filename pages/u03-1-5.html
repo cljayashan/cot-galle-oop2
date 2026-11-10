@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.1.5 Destructors and releasing resources | Programming and Object-Oriented Programming</title>
+<meta name="description" content="3.1.5 Destructors and releasing resources. Unit 3 · OOP Concepts 3.1.5 Destructors and releasing resources A destructor is a method that runs when an object is destroyed, to release resources (">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-page="u03-1-5.html" data-root="../">
+<main class="content" id="content">
+<header class="page-head"><div class="eyebrow">Unit 3 · OOP Concepts</div><h1><span class="num">3.1.5</span>Destructors and releasing resources</h1></header><article class="prose"><p>A <strong>destructor</strong> is a method that runs when an object is destroyed, to release resources (files, network connections, memory).</p>
+<ul><li><strong>C++</strong> has destructors written as <code>~ClassName()</code>, and they run when the object goes out of scope or is deleted.</li><li><strong>Java and Python</strong> have no destructors in the C++ sense. Memory is reclaimed automatically by the garbage collector (see <a class="xref" href="u03-2-2.html">3.2.2</a>). To release resources such as files, Java uses try-with-resources and the <code>AutoCloseable</code> interface, or an explicit <code>close()</code> method. The old <code>finalize()</code> method is deprecated and must not be used.</li></ul>
+<div class="code" id="code-1" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">class Report implements AutoCloseable {
+    Report() { System.out.println(&quot;Report opened&quot;); }
+
+    @Override
+    public void close() { System.out.println(&quot;Report closed&quot;); }
+}
+
+try (Report r = new Report()) {
+    System.out.println(&quot;Working...&quot;);
+}   // close() is called automatically here</code></pre></div>
+<p>Output: Report opened, Working..., Report closed.</p>
+<div class="callout note"><p>For comparison, here is the same idea in C++. The destructor runs automatically, at a predictable moment, when the object goes out of scope:</p></div>
+<div class="code" id="code-2" data-lang="cpp"><div class="code-head"><span class="lang lang-cpp">C++</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+class Report {
+public:
+    Report()  { cout &lt;&lt; &quot;Report opened&quot; &lt;&lt; endl; }
+    ~Report() { cout &lt;&lt; &quot;Report closed&quot; &lt;&lt; endl; }   // destructor
+};
+
+int main() {
+    Report r;                          // constructor runs
+    cout &lt;&lt; &quot;Working...&quot; &lt;&lt; endl;
+    return 0;
+}                                      // r goes out of scope: destructor runs</code></pre></div></article>
+</main>
+<noscript><p class="noscript">This site needs JavaScript for its menu, search and quizzes. <a href="../index.html">Home page</a></p></noscript>
+<script src="../assets/site-data.js"></script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

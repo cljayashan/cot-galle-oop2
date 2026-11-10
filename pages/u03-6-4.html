@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.6.4 Self-check and practice | Programming and Object-Oriented Programming</title>
+<meta name="description" content="3.6.4 Self-check and practice. Unit 3 · OOP Concepts 3.6.4 Self-check and practice Self-check questions Write your answers first, then open the answers to check them. What are the t">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-page="u03-6-4.html" data-root="../">
+<main class="content" id="content">
+<header class="page-head"><div class="eyebrow">Unit 3 · OOP Concepts</div><h1><span class="num">3.6.4</span>Self-check and practice</h1></header><article class="prose"><h2 id="self-check-questions">Self-check questions</h2>
+<p>Write your answers first, then open the answers to check them.</p><ol class="questions"><li>What are the two types of polymorphism and how is each achieved?</li><li>In <code>Shape s = new Circle(3); s.area();</code> which <code>area()</code> runs and why?</li><li>Why does polymorphism make programs easier to extend?</li></ol><details class="answers"><summary>Show answers</summary><div class="answers-body"><ol class="ans-list"><li><ul><li><strong>Compile-time</strong> polymorphism (static binding) is achieved by <strong>overloading</strong>: the compiler picks the method from the argument types.</li><li><strong>Run-time</strong> polymorphism (dynamic binding) is achieved by <strong>overriding</strong>: the JVM picks the version that belongs to the actual object.</li></ul></li><li><p><strong>Circle&#x27;s</strong> <code>area()</code> runs. The reference type is <code>Shape</code>, but the object is a <code>Circle</code>, and for an overridden method Java uses the class of the actual object at run time (dynamic binding).</p></li><li><p>Code written for the general type, such as a loop that calls <code>area()</code> on every <code>Shape</code>, works for any subclass, including ones added later. To add a new kind of shape you write one new class with its own override; the existing code does not change.</p></li></ol></div></details>
+<h2 id="practice-exercises">Practice exercises</h2>
+<ol class="tasks"><li>Create Employee, Manager, Developer with overridden <code>calculateSalary()</code>. Store all in one array and print the total payroll.<details class="hint"><summary>Hint</summary><div class="hint-body"><div class="code" id="code-1" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">Employee[] staff = { new Manager(&quot;Ama&quot;, 150000), new Developer(&quot;Kasun&quot;, 120000) };
+double total = 0;
+for (Employee e : staff) {
+    total += e.calculateSalary();   // the right version runs for each object
+}</code></pre></div></div></details></li><li>Create Payment with subclasses CardPayment, CashPayment, MobilePayment that override <code>pay(double)</code>. Write a method <code>process(Payment p, double amount)</code>.</li><li>Add a new subclass to exercise 1 without changing the existing loop. Explain why this works.</li></ol></article>
+</main>
+<noscript><p class="noscript">This site needs JavaScript for its menu, search and quizzes. <a href="../index.html">Home page</a></p></noscript>
+<script src="../assets/site-data.js"></script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

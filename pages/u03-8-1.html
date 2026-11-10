@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.8.1 Abstract classes | Programming and Object-Oriented Programming</title>
+<meta name="description" content="3.8.1 Abstract classes. Unit 3 · OOP Concepts 3.8.1 Abstract classes An abstract class is declared with the abstract keyword. It cannot be instantiated. It may contain: abstr">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-page="u03-8-1.html" data-root="../">
+<main class="content" id="content">
+<header class="page-head"><div class="eyebrow">Unit 3 · OOP Concepts</div><h1><span class="num">3.8.1</span>Abstract classes</h1></header><article class="prose"><p>An <strong>abstract class</strong> is declared with the <code>abstract</code> keyword. It cannot be instantiated. It may contain:</p>
+<ul><li><strong>abstract methods</strong>: declared without a body; every concrete subclass must implement them;</li><li><strong>concrete methods</strong>, attributes and constructors.</li></ul>
+<div class="code" id="code-1" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">abstract class Employee {
+    protected String name;
+    Employee(String name) { this.name = name; }
+
+    abstract double calculateSalary();      // no body
+
+    void display() {                        // concrete method
+        System.out.println(name + &quot; earns &quot; + calculateSalary());
+    }
+}
+
+class FullTime extends Employee {
+    double monthly;
+    FullTime(String name, double monthly) { super(name); this.monthly = monthly; }
+    @Override double calculateSalary() { return monthly; }
+}
+
+class PartTime extends Employee {
+    int hours; double rate;
+    PartTime(String name, int hours, double rate) { super(name); this.hours = hours; this.rate = rate; }
+    @Override double calculateSalary() { return hours * rate; }
+}
+
+// Employee e = new Employee(&quot;x&quot;);   // ERROR: abstract class
+Employee e = new PartTime(&quot;Sunil&quot;, 40, 500);
+e.display();</code></pre></div>
+<p>Use an abstract class when subclasses are <strong>closely related</strong> and share some code (a common base) but must each fill in specific behaviour.</p></article>
+</main>
+<noscript><p class="noscript">This site needs JavaScript for its menu, search and quizzes. <a href="../index.html">Home page</a></p></noscript>
+<script src="../assets/site-data.js"></script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

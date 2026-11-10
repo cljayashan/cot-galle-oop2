@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1.3.3 Self-check and practice | Programming and Object-Oriented Programming</title>
+<meta name="description" content="1.3.3 Self-check and practice. Unit 1 · Basics of Computer Programming 1.3.3 Self-check and practice Self-check questions Write your answers first, then open the answers to check th">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-page="u01-3-3.html" data-root="../">
+<main class="content" id="content">
+<header class="page-head"><div class="eyebrow">Unit 1 · Basics of Computer Programming</div><h1><span class="num">1.3.3</span>Self-check and practice</h1></header><article class="prose"><h2 id="self-check-questions">Self-check questions</h2>
+<p>Write your answers first, then open the answers to check them.</p><ol class="questions"><li>Why can pseudocode not be run on a computer, and why is it still useful?</li><li>What is the difference between a WHILE loop and a REPEAT ... UNTIL loop?</li><li>In Example 4, what is the sentinel value, and why is the first READ placed before the loop?</li></ol><details class="answers"><summary>Show answers</summary><div class="answers-body"><ol class="ans-list"><li><p>It is not a real programming language: it has no strict syntax and no compiler or interpreter, so a computer cannot run it. It is still useful because you can plan the logic quickly in English-like steps that anyone can read, and then translate it into any programming language.</p></li><li><ul><li><code>WHILE</code> tests the condition <strong>before</strong> each pass (pre-test). The body may run <strong>zero</strong> times, and it repeats <em>while</em> the condition is true.</li><li><code>REPEAT ... UNTIL</code> tests the condition <strong>after</strong> each pass (post-test). The body always runs <strong>at least once</strong>, and it repeats <em>until</em> the condition becomes true.</li></ul></li><li><p>The sentinel is <strong>0</strong>: a special value that means &quot;stop&quot; and is not part of the data. The first <code>READ</code> before the loop gives <code>x</code> a value to test. The <code>READ</code> at the end of the body fetches the next value before the condition is tested again. If the first value is 0, the body never runs and the total is 0.</p></li></ol></div></details>
+<h2 id="practice-exercises">Practice exercises</h2>
+<ol class="tasks"><li>Write pseudocode to compute the factorial of N.<details class="hint"><summary>Hint</summary><div class="hint-body"><div class="code" id="code-1" data-lang="pseudo"><div class="code-head"><span class="lang lang-pseudo">Pseudocode</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-pseudo">READ n
+fact = 1
+FOR i = 1 TO n DO
+  fact = fact * i
+END FOR
+PRINT fact</code></pre></div></div></details></li><li>Write pseudocode to print the first N Fibonacci numbers.</li><li>Write pseudocode to count how many vowels are in a word.</li><li>Write pseudocode to find the largest value in a list of N numbers.<details class="hint"><summary>Hint</summary><div class="hint-body"><p>READ the first value into <code>largest</code>. Loop through the remaining N − 1 values; if a value is greater than <code>largest</code>, replace it.</p></div></details></li><li>Convert your flowchart from exercise 1.2 (question 5) into pseudocode.</li></ol></article>
+</main>
+<noscript><p class="noscript">This site needs JavaScript for its menu, search and quizzes. <a href="../index.html">Home page</a></p></noscript>
+<script src="../assets/site-data.js"></script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

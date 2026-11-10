@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.1.7 Static members and a complete program | Programming and Object-Oriented Programming</title>
+<meta name="description" content="3.1.7 Static members and a complete program. Unit 3 · OOP Concepts 3.1.7 Static members and a complete program Static vs instance members (brief preview) An instance member belongs to each object">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-page="u03-1-7.html" data-root="../">
+<main class="content" id="content">
+<header class="page-head"><div class="eyebrow">Unit 3 · OOP Concepts</div><h1><span class="num">3.1.7</span>Static members and a complete program</h1></header><article class="prose"><h2 id="static-vs-instance-members-brief-preview">Static vs instance members (brief preview)</h2>
+<p>An <strong>instance</strong> member belongs to each object. A <strong>static</strong> member belongs to the class and is shared by all objects (covered fully in <a class="xref" href="u03-3-2.html">3.3.2</a>).</p>
+<h2 id="worked-example-complete-program">Worked example: Complete program</h2>
+<div class="code" id="code-1" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">class Book {
+    String title;
+    double price;
+
+    Book(String title, double price) {
+        this.title = title;
+        this.price = price;
+    }
+
+    double priceWithDiscount(double percent) {
+        return price - (price * percent / 100);
+    }
+
+    void show() {
+        System.out.println(title + &quot; : Rs. &quot; + price);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Book b1 = new Book(&quot;Java Basics&quot;, 2000);
+        Book b2 = new Book(&quot;OOP in Practice&quot;, 3500);
+        b1.show();
+        System.out.println(b2.priceWithDiscount(10));  // 3150.0
+    }
+}</code></pre></div></article>
+</main>
+<noscript><p class="noscript">This site needs JavaScript for its menu, search and quizzes. <a href="../index.html">Home page</a></p></noscript>
+<script src="../assets/site-data.js"></script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

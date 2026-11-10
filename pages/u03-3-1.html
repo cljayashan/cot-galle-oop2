@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.3.1 Access modifiers | Programming and Object-Oriented Programming</title>
+<meta name="description" content="3.3.1 Access modifiers. Unit 3 · OOP Concepts 3.3.1 Access modifiers They control where a member can be accessed from. Modifier Same class Same package Subclass (other packag">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-page="u03-3-1.html" data-root="../">
+<main class="content" id="content">
+<header class="page-head"><div class="eyebrow">Unit 3 · OOP Concepts</div><h1><span class="num">3.3.1</span>Access modifiers</h1></header><article class="prose"><p>They control <strong>where</strong> a member can be accessed from.</p>
+<div class="table-wrap"><table class="data"><thead><tr><th>Modifier</th><th>Same class</th><th>Same package</th><th>Subclass (other package)</th><th>Anywhere</th></tr></thead><tbody><tr><td><code>private</code></td><td>Yes</td><td>No</td><td>No</td><td>No</td></tr><tr><td>default (no keyword)</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr><tr><td><code>protected</code></td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td></tr><tr><td><code>public</code></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr></tbody></table></div>
+<figure class="fig"><svg viewBox="0 0 720 360" role="img" aria-label="Java access levels" xmlns="http://www.w3.org/2000/svg" style="max-width:720px"><rect x="20" y="20" width="680" height="320" rx="16" fill="#d1fae5" stroke="#059669" stroke-width="2"/><text class="code-t" x="36" y="46" font-family="Consolas, 'Courier New', monospace" font-size="15" fill="#059669" text-anchor="start" font-weight="700" xml:space="preserve">public</text><text class="t" x="684" y="46" font-family="'Segoe UI', Arial, sans-serif" font-size="13" fill="#1e293b" text-anchor="end">anywhere</text><rect x="70" y="65" width="580" height="230" rx="16" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text class="code-t" x="86" y="91" font-family="Consolas, 'Courier New', monospace" font-size="15" fill="#2563eb" text-anchor="start" font-weight="700" xml:space="preserve">protected</text><text class="t" x="634" y="91" font-family="'Segoe UI', Arial, sans-serif" font-size="13" fill="#1e293b" text-anchor="end">+ subclasses in other packages</text><rect x="120" y="110" width="480" height="140" rx="16" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text class="t" x="136" y="136" font-family="'Segoe UI', Arial, sans-serif" font-size="15" fill="#d97706" text-anchor="start" font-weight="700">default (no keyword)</text><text class="t" x="584" y="136" font-family="'Segoe UI', Arial, sans-serif" font-size="13" fill="#1e293b" text-anchor="end">same package</text><rect x="170" y="155" width="380" height="50" rx="16" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/><text class="code-t" x="186" y="181" font-family="Consolas, 'Courier New', monospace" font-size="15" fill="#dc2626" text-anchor="start" font-weight="700" xml:space="preserve">private</text><text class="t" x="534" y="181" font-family="'Segoe UI', Arial, sans-serif" font-size="13" fill="#1e293b" text-anchor="end">same class only</text></svg><figcaption>Access levels from most restrictive (private) to least restrictive (public)</figcaption></figure>
+<p>Guideline: make attributes private, make the methods that other classes need public, and use protected for members that subclasses need.</p>
+<div class="code" id="code-1" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">public class Account {
+    private double balance;        // hidden
+    public void deposit(double a)  // visible to all
+    { balance += a; }
+}
+
+Account acc = new Account();
+// acc.balance = 5000;   // ERROR: balance has private access in Account
+acc.deposit(5000);       // correct</code></pre></div>
+<p>In C++ the same ideas exist as <code>private:</code>, <code>protected:</code> and <code>public:</code> sections. Python uses naming conventions (<code>_name</code>, <code>__name</code>) instead.</p>
+<div class="lab" id="access-lab"></div></article>
+</main>
+<noscript><p class="noscript">This site needs JavaScript for its menu, search and quizzes. <a href="../index.html">Home page</a></p></noscript>
+<script src="../assets/site-data.js"></script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

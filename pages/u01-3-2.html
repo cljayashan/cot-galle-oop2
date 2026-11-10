@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1.3.2 Worked examples | Programming and Object-Oriented Programming</title>
+<meta name="description" content="1.3.2 Worked examples. Unit 1 · Basics of Computer Programming 1.3.2 Worked examples On this page Example 1: Largest of two numbers Example 2: Sum of 1 to N Example 3: Grade">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-page="u01-3-2.html" data-root="../">
+<main class="content" id="content">
+<header class="page-head"><div class="eyebrow">Unit 1 · Basics of Computer Programming</div><h1><span class="num">1.3.2</span>Worked examples</h1></header><details class="mini-toc" open><summary>On this page</summary><ol><li><a href="#example-1-largest-of-two-numbers">Example 1: Largest of two numbers</a></li><li><a href="#example-2-sum-of-1-to-n">Example 2: Sum of 1 to N</a></li><li><a href="#example-3-grade-classification-nested-selection">Example 3: Grade classification (nested selection)</a></li><li><a href="#example-4-reading-until-a-sentinel-value">Example 4: Reading until a sentinel value</a></li><li><a href="#example-5-using-a-procedure">Example 5: Using a procedure</a></li></ol></details><article class="prose"><h2 id="example-1-largest-of-two-numbers">Example 1: Largest of two numbers</h2>
+<div class="code" id="code-1" data-lang="pseudo"><div class="code-head"><span class="lang lang-pseudo">Pseudocode</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-pseudo">BEGIN
+  READ a, b
+  IF a &gt; b THEN
+    largest = a
+  ELSE
+    largest = b
+  END IF
+  PRINT largest
+END</code></pre></div>
+<h2 id="example-2-sum-of-1-to-n">Example 2: Sum of 1 to N</h2>
+<div class="code" id="code-2" data-lang="pseudo"><div class="code-head"><span class="lang lang-pseudo">Pseudocode</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-pseudo">BEGIN
+  READ n
+  total = 0
+  FOR i = 1 TO n DO
+    total = total + i
+  END FOR
+  PRINT total
+END</code></pre></div>
+<h2 id="example-3-grade-classification-nested-selection">Example 3: Grade classification (nested selection)</h2>
+<div class="code" id="code-3" data-lang="pseudo"><div class="code-head"><span class="lang lang-pseudo">Pseudocode</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-pseudo">BEGIN
+  READ marks
+  IF marks &gt;= 75 THEN
+    PRINT &quot;A&quot;
+  ELSE IF marks &gt;= 65 THEN
+    PRINT &quot;B&quot;
+  ELSE IF marks &gt;= 50 THEN
+    PRINT &quot;C&quot;
+  ELSE
+    PRINT &quot;F&quot;
+  END IF
+END</code></pre></div>
+<h2 id="example-4-reading-until-a-sentinel-value">Example 4: Reading until a sentinel value</h2>
+<div class="code" id="code-4" data-lang="pseudo"><div class="code-head"><span class="lang lang-pseudo">Pseudocode</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-pseudo">BEGIN
+  total = 0
+  READ x
+  WHILE x != 0 DO
+    total = total + x
+    READ x
+  END WHILE
+  PRINT total
+END</code></pre></div>
+<h2 id="example-5-using-a-procedure">Example 5: Using a procedure</h2>
+<div class="code" id="code-5" data-lang="pseudo"><div class="code-head"><span class="lang lang-pseudo">Pseudocode</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-pseudo">PROCEDURE isPrime(n)
+  IF n &lt; 2 THEN RETURN false
+  FOR d = 2 TO n - 1 DO
+    IF n MOD d = 0 THEN RETURN false
+  END FOR
+  RETURN true
+END PROCEDURE</code></pre></div>
+<div class="callout tip"><p><strong>Tip:</strong> <code>isPrime</code> only needs to test divisors up to the square root of n: if n has a divisor larger than √n it also has one smaller than √n. Writing the loop as <code>WHILE d * d &lt;= n</code> gives the same answers with far fewer steps for large numbers.</p></div></article>
+</main>
+<noscript><p class="noscript">This site needs JavaScript for its menu, search and quizzes. <a href="../index.html">Home page</a></p></noscript>
+<script src="../assets/site-data.js"></script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

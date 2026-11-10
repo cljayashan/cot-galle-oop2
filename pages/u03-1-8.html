@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.1.8 Self-check and practice | Programming and Object-Oriented Programming</title>
+<meta name="description" content="3.1.8 Self-check and practice. Unit 3 · OOP Concepts 3.1.8 Self-check and practice Self-check questions Write your answers first, then open the answers to check them. Explain the di">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-page="u03-1-8.html" data-root="../">
+<main class="content" id="content">
+<header class="page-head"><div class="eyebrow">Unit 3 · OOP Concepts</div><h1><span class="num">3.1.8</span>Self-check and practice</h1></header><article class="prose"><h2 id="self-check-questions">Self-check questions</h2>
+<p>Write your answers first, then open the answers to check them.</p><ol class="questions"><li>Explain the difference between a class and an object using your own example.</li><li>What is the difference between an attribute and a method?</li><li>What does the <code>new</code> keyword do?</li><li>List three rules for constructors.</li><li>Why does Java not have destructors like C++? What is used instead?</li><li>Is <code>int add(int a)</code> and <code>double add(int a)</code> valid overloading? Why?</li></ol><details class="answers"><summary>Show answers</summary><div class="answers-body"><ol class="ans-list"><li><p>A <strong>class</strong> is a blueprint; an <strong>object</strong> is one actual thing built from it. Example: the class <code>Phone</code> describes a brand, a model and a battery level, and the methods <code>call()</code> and <code>charge()</code>. My phone and your phone are two objects of that class, each with its own values.</p></li><li><p>An <strong>attribute</strong> stores data, the <em>state</em> of an object (for example <code>marks</code>). A <strong>method</strong> is code that defines <em>behaviour</em> (for example <code>getGrade()</code>); it can read and change the attributes.</p></li><li><p><code>new</code> allocates memory for a new object on the heap, runs the constructor to initialise it, and returns a reference to the object, which is usually stored in a variable.</p></li><li><p>Any three:</p><ul><li>The name is exactly the class name.</li><li>It has <strong>no return type</strong>, not even <code>void</code>.</li><li>It runs automatically when an object is created with <code>new</code>.</li><li>It can take parameters and can be overloaded.</li><li>If you write no constructor, Java supplies a default no-argument one; once you write any constructor, it does not.</li></ul></li><li><p>Java frees memory automatically with the garbage collector, so programmers never destroy objects themselves, and the moment of collection cannot be predicted. Resources such as files and connections are released with a <code>close()</code> method instead, usually called automatically by <strong>try-with-resources</strong> (<code>AutoCloseable</code>). The old <code>finalize()</code> method is deprecated.</p></li><li><p><strong>No.</strong> Overloaded methods must have different parameter lists. Both have <code>(int a)</code>; only the return type differs, so the compiler reports that the method is already defined.</p></li></ol></div></details>
+<h2 id="practice-exercises">Practice exercises</h2>
+<ol class="tasks"><li>Create a Rectangle class with width and height, a constructor, and methods <code>area()</code> and <code>perimeter()</code>. Create three objects and print their results.<details class="hint"><summary>Hint</summary><div class="hint-body"><div class="code" id="code-1" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">class Rectangle {
+    double width, height;
+    Rectangle(double w, double h) { width = w; height = h; }
+    Rectangle(double side)        { this(side, side); }   // square (exercise 3)
+    double area()      { return width * height; }
+    double perimeter() { return 2 * (width + height); }
+}</code></pre></div></div></details></li><li>Create a Car class with model, speed, and methods <code>accelerate(int amount)</code> and <code>brake(int amount)</code> so that speed never becomes negative. Test with a trace table.<details class="hint"><summary>Hint</summary><div class="hint-body"><p>In <code>brake(int amount)</code>, subtract the amount, then set <code>speed = 0</code> if the result is below zero (or use <code>Math.max(0, speed - amount)</code>).</p></div></details></li><li>Add an overloaded constructor to Rectangle that creates a square from one value.</li><li>Write a class Printer with overloaded <code>print()</code> methods for an int, a String and a double.</li><li>Create a Student copy constructor. Show with a test that changing the copy does not change the original.</li><li>Write a lab report that lists three test cases for your Car class (normal, boundary, invalid) with expected and actual outputs.</li></ol></article>
+</main>
+<noscript><p class="noscript">This site needs JavaScript for its menu, search and quizzes. <a href="../index.html">Home page</a></p></noscript>
+<script src="../assets/site-data.js"></script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

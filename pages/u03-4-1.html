@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.4.1 Getters, setters and validation | Programming and Object-Oriented Programming</title>
+<meta name="description" content="3.4.1 Getters, setters and validation. Unit 3 · OOP Concepts 3.4.1 Getters, setters and validation How to encapsulate a class Make all attributes private. Provide getters (accessors) to rea">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-page="u03-4-1.html" data-root="../">
+<main class="content" id="content">
+<header class="page-head"><div class="eyebrow">Unit 3 · OOP Concepts</div><h1><span class="num">3.4.1</span>Getters, setters and validation</h1></header><article class="prose"><h2 id="how-to-encapsulate-a-class">How to encapsulate a class</h2>
+<ol><li>Make all attributes private.</li><li>Provide <strong>getters</strong> (accessors) to read values.</li><li>Provide <strong>setters</strong> (mutators) to change values, with <strong>validation</strong>.</li></ol>
+<div class="code" id="code-1" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">public class BankAccount {
+    private String accountNo;
+    private double balance;
+
+    public BankAccount(String accountNo, double openingBalance) {
+        this.accountNo = accountNo;
+        setBalance(openingBalance);
+    }
+
+    // getters
+    public String getAccountNo() { return accountNo; }
+    public double getBalance()   { return balance; }
+
+    // setter with validation
+    public void setBalance(double balance) {
+        if (balance &gt;= 0) {
+            this.balance = balance;
+        } else {
+            System.out.println(&quot;Balance cannot be negative&quot;);
+        }
+    }
+
+    public void withdraw(double amount) {
+        if (amount &gt; 0 &amp;&amp; amount &lt;= balance) {
+            balance -= amount;
+        } else {
+            System.out.println(&quot;Invalid or insufficient&quot;);
+        }
+    }
+}</code></pre></div>
+<p>Naming: <code>getX()</code> and <code>setX()</code>; for boolean values, <code>isX()</code>.</p>
+<p>No <code>setAccountNo()</code> method is provided, so the account number is <strong>read-only</strong>. Encapsulation lets you make an attribute read-only, write-only or validated.</p>
+<h2 id="benefits">Benefits</h2>
+<ul><li><strong>Data protection</strong>: invalid values are rejected.</li><li><strong>Flexibility</strong>: the internal storage can change without breaking other code.</li><li><strong>Maintainability</strong>: rules are written in one place.</li><li><strong>Control</strong>: you decide what is read-only.</li></ul></article>
+</main>
+<noscript><p class="noscript">This site needs JavaScript for its menu, search and quizzes. <a href="../index.html">Home page</a></p></noscript>
+<script src="../assets/site-data.js"></script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1.1.4 Self-check and practice | Programming and Object-Oriented Programming</title>
+<meta name="description" content="1.1.4 Self-check and practice. Unit 1 · Basics of Computer Programming 1.1.4 Self-check and practice Self-check questions Write your answers first, then open the answers to check th">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-page="u01-1-4.html" data-root="../">
+<main class="content" id="content">
+<header class="page-head"><div class="eyebrow">Unit 1 · Basics of Computer Programming</div><h1><span class="num">1.1.4</span>Self-check and practice</h1></header><article class="prose"><h2 id="self-check-questions">Self-check questions</h2>
+<p>Write your answers first, then open the answers to check them.</p><ol class="questions"><li>List four properties of an algorithm.</li><li>Why must an algorithm be finite? Give an example of a step list that is not finite.</li><li>Which control structure is used when a program must repeat steps?</li></ol><details class="answers"><summary>Show answers</summary><div class="answers-body"><ol class="ans-list"><li><p>Any four of:</p><ul><li><strong>Input:</strong> zero or more values are supplied.</li><li><strong>Output:</strong> at least one result is produced.</li><li><strong>Definiteness:</strong> every step is clear and unambiguous.</li><li><strong>Finiteness:</strong> it ends after a limited number of steps.</li><li><strong>Effectiveness:</strong> every step is simple enough to carry out.</li><li><strong>Correctness:</strong> it gives the right answer for every valid input.</li></ul></li><li><p>An algorithm must produce a result, and steps that never end never produce one. Example of a step list that is not finite:</p><ol><li>Set x to 1.</li><li>Add 1 to x.</li><li>Go back to step 2.</li></ol><p>There is no stopping condition, so it runs for ever.</p></li><li><p><strong>Iteration</strong> (a loop), for example <code>WHILE</code> or <code>FOR</code>.</p></li></ol></div></details>
+<h2 id="practice-exercises">Practice exercises</h2>
+<ol class="tasks"><li>Write an algorithm to convert a temperature from Celsius to Fahrenheit (F = C × 9/5 + 32).<details class="hint"><summary>Hint</summary><div class="hint-body"><p><code>READ c</code> then <code>f = c * 9 / 5 + 32</code> then <code>PRINT f</code>.</p></div></details></li><li>Write an algorithm to decide whether a number is even or odd.<details class="hint"><summary>Hint</summary><div class="hint-body"><p>Use the remainder: if <code>n MOD 2 = 0</code> the number is even, otherwise it is odd.</p></div></details></li><li>Write an algorithm to find the sum of all even numbers from 1 to 100.<details class="hint"><summary>Hint</summary><div class="hint-body"><div class="code" id="code-1" data-lang="pseudo"><div class="code-head"><span class="lang lang-pseudo">Pseudocode</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-pseudo">total = 0
+FOR i = 2 TO 100 STEP 2 DO
+  total = total + i
+END FOR
+PRINT total</code></pre></div><p>The answer is 2550.</p></div></details></li><li>Write an algorithm for withdrawing cash from an ATM, including the case of insufficient balance.<details class="hint"><summary>Hint</summary><div class="hint-body"><p>Read the PIN and the amount. Use a selection: if the amount is greater than the balance, display &quot;Insufficient balance&quot;; otherwise subtract it and dispense the cash.</p></div></details></li></ol></article>
+</main>
+<noscript><p class="noscript">This site needs JavaScript for its menu, search and quizzes. <a href="../index.html">Home page</a></p></noscript>
+<script src="../assets/site-data.js"></script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

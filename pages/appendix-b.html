@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appendix B Java and Pseudocode Quick Reference | Programming and Object-Oriented Programming</title>
+<meta name="description" content="Appendix B Java and Pseudocode Quick Reference. Appendices B Java and Pseudocode Quick Reference On this page Class template Inheritance, abstract classes and interfaces Modifiers at a glance Overlo">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-page="appendix-b.html" data-root="../">
+<main class="content" id="content">
+<header class="page-head"><div class="eyebrow">Appendices</div><h1><span class="num">B</span>Java and Pseudocode Quick Reference</h1></header><details class="mini-toc" open><summary>On this page</summary><ol><li><a href="#class">Class template</a></li><li><a href="#oop">Inheritance, abstract classes and interfaces</a></li><li><a href="#modifiers">Modifiers at a glance</a></li><li><a href="#compare">Overloading vs overriding</a></li><li><a href="#relationships">Relationships</a></li><li><a href="#pseudocode">Pseudocode keywords</a></li><li><a href="#symbols">Flowchart symbols</a></li></ol></details><article class="prose"><h2 id="class">Class template</h2><div class="code" id="code-1" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">public class Student {                       // class name: PascalCase
+    private static int count = 0;            // shared by all objects
+    private final String id;                 // set once
+    private String name;                     // attributes: private
+    private int marks;
+
+    public Student(String name, int marks) { // constructor: no return type
+        this.id = &quot;S&quot; + (++count);
+        this.name = name;
+        setMarks(marks);
+    }
+
+    public String getName() { return name; } // getter
+    public void setMarks(int marks) {        // setter with validation
+        if (marks &gt;= 0 &amp;&amp; marks &lt;= 100) this.marks = marks;
+    }
+
+    @Override
+    public String toString() { return id + &quot; &quot; + name + &quot; &quot; + marks; }
+}
+
+Student s = new Student(&quot;Nimal&quot;, 80);         // create an object
+System.out.println(s.getName());              // call a method</code></pre></div><h2 id="oop">Inheritance, abstract classes and interfaces</h2><div class="code" id="code-2" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">abstract class Shape {                     // cannot be instantiated
+    abstract double area();                 // no body: subclasses must implement
+}
+
+interface Drawable {                        // a contract
+    void draw();
+}
+
+class Circle extends Shape implements Drawable {   // one superclass, many interfaces
+    private final double r;
+    Circle(double r) { this.r = r; }
+
+    @Override double area() { return Math.PI * r * r; }
+    @Override public void draw() { System.out.println(&quot;Drawing a circle&quot;); }
+}
+
+Shape s = new Circle(2);                    // upcasting
+if (s instanceof Circle c) c.draw();        // downcast after a check (Java 16+ pattern)</code></pre></div><h2 id="modifiers">Modifiers at a glance</h2><div class="table-wrap"><table class="data"><thead><tr><th>Modifier</th><th>On a class</th><th>On an attribute</th><th>On a method</th></tr></thead><tbody><tr><td><code>public</code></td><td>Visible everywhere</td><td>Visible everywhere</td><td>Callable everywhere</td></tr><tr><td><code>protected</code></td><td>(nested classes only)</td><td>Package and subclasses</td><td>Package and subclasses</td></tr><tr><td>default (none)</td><td>Package only</td><td>Package only</td><td>Package only</td></tr><tr><td><code>private</code></td><td>(nested classes only)</td><td>Own class only</td><td>Own class only</td></tr><tr><td><code>static</code></td><td>(nested classes only)</td><td>One copy for the class</td><td>Called on the class; no <code>this</code></td></tr><tr><td><code>final</code></td><td>Cannot be extended</td><td>Assigned once (constant)</td><td>Cannot be overridden</td></tr><tr><td><code>abstract</code></td><td>Cannot be instantiated</td><td>-</td><td>No body; subclass must implement</td></tr></tbody></table></div><h2 id="compare">Overloading vs overriding</h2><div class="table-wrap"><table class="data"><thead><tr><th></th><th>Overloading</th><th>Overriding</th></tr></thead><tbody><tr><td>Where</td><td>Same class</td><td>Subclass</td></tr><tr><td>Parameters</td><td>Must differ</td><td>Must be the same</td></tr><tr><td>Return type</td><td>May differ</td><td>Same, or a subtype</td></tr><tr><td>Decided</td><td>Compile time</td><td>Run time</td></tr><tr><td>Polymorphism</td><td>Compile-time (static)</td><td>Run-time (dynamic)</td></tr></tbody></table></div><h2 id="relationships">Relationships</h2><div class="table-wrap"><table class="data"><thead><tr><th>Relationship</th><th>Test sentence</th><th>Lifetime</th><th>UML</th><th>Example</th></tr></thead><tbody><tr><td>Inheritance</td><td>X <strong>is a</strong> Y</td><td>-</td><td>Hollow triangle at the parent</td><td>Dog → Animal</td></tr><tr><td>Association</td><td>X <strong>uses</strong> Y</td><td>Independent</td><td>Plain line</td><td>Teacher – Student</td></tr><tr><td>Aggregation</td><td>X <strong>has</strong> Y (shared)</td><td>Parts outlive the whole</td><td>Hollow diamond at the whole</td><td>Department – Teacher</td></tr><tr><td>Composition</td><td>Y is <strong>part of</strong> X</td><td>Parts die with the whole</td><td>Filled diamond at the whole</td><td>House – Room</td></tr></tbody></table></div><h2 id="pseudocode">Pseudocode keywords</h2><div class="table-wrap"><table class="data"><thead><tr><th>Purpose</th><th>Form</th></tr></thead><tbody><tr><td>Start and end</td><td><code>BEGIN ... END</code></td></tr><tr><td>Input and output</td><td><code>READ x</code>, <code>PRINT x</code></td></tr><tr><td>Selection</td><td><code>IF ... THEN ... ELSE ... END IF</code></td></tr><tr><td>Pre-test loop</td><td><code>WHILE condition DO ... END WHILE</code></td></tr><tr><td>Counted loop</td><td><code>FOR i = 1 TO n DO ... END FOR</code></td></tr><tr><td>Post-test loop</td><td><code>REPEAT ... UNTIL condition</code></td></tr><tr><td>Procedure</td><td><code>PROCEDURE name(params) ... END PROCEDURE</code></td></tr></tbody></table></div><h2 id="symbols">Flowchart symbols</h2><figure class="fig"><svg viewBox="0 0 780 300" role="img" aria-label="Flowchart symbols" xmlns="http://www.w3.org/2000/svg" style="max-width:780px"><rect x="75.0" y="41.0" width="120" height="42" rx="21.0" fill="#d1fae5" stroke="#059669" stroke-width="2"/><text class="t" x="135" y="67" font-family="'Segoe UI', Arial, sans-serif" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700">Start</text><text class="t" x="135" y="118" font-family="'Segoe UI', Arial, sans-serif" font-size="15" fill="#059669" text-anchor="middle" font-weight="700">Terminator</text><text class="t" x="135" y="138" font-family="'Segoe UI', Arial, sans-serif" font-size="13" fill="#64748b" text-anchor="middle">Start and Stop</text><rect x="305.0" y="41.0" width="170" height="42" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text class="code-t" x="390" y="67" font-family="Consolas, 'Courier New', monospace" font-size="13" fill="#1e293b" text-anchor="middle" xml:space="preserve">total = total + i</text><text class="t" x="390" y="118" font-family="'Segoe UI', Arial, sans-serif" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="700">Process</text><text class="t" x="390" y="138" font-family="'Segoe UI', Arial, sans-serif" font-size="13" fill="#64748b" text-anchor="middle">calculation or assignment</text><polygon points="589.0,41.0 729.0,41.0 701.0,83.0 561.0,83.0" fill="#ede9fe" stroke="#7c3aed" stroke-width="2" stroke-linejoin="round"/><text class="code-t" x="645" y="67" font-family="Consolas, 'Courier New', monospace" font-size="13" fill="#1e293b" text-anchor="middle" xml:space="preserve">READ a, b</text><text class="t" x="645" y="118" font-family="'Segoe UI', Arial, sans-serif" font-size="15" fill="#7c3aed" text-anchor="middle" font-weight="700">Input / Output</text><text class="t" x="645" y="138" font-family="'Segoe UI', Arial, sans-serif" font-size="13" fill="#64748b" text-anchor="middle">read or display</text><polygon points="135.0,174.0 200.0,207.0 135.0,240.0 70.0,207.0" fill="#fef3c7" stroke="#d97706" stroke-width="2" stroke-linejoin="round"/><text class="code-t" x="135" y="212" font-family="Consolas, 'Courier New', monospace" font-size="13" fill="#1e293b" text-anchor="middle" xml:space="preserve">a &gt; b ?</text><text class="t" x="135" y="263" font-family="'Segoe UI', Arial, sans-serif" font-size="15" fill="#d97706" text-anchor="middle" font-weight="700">Decision</text><text class="t" x="135" y="283" font-family="'Segoe UI', Arial, sans-serif" font-size="13" fill="#64748b" text-anchor="middle">yes/no question, two exits</text><line x1="320.0" y1="207.0" x2="451.0" y2="207.0" stroke="#475569" stroke-width="2.5"/><polygon points="460.0,207.0 449.0,201.5 449.0,212.5" fill="#475569" stroke="#475569" stroke-width="1" stroke-linejoin="round"/><text class="t" x="390" y="263" font-family="'Segoe UI', Arial, sans-serif" font-size="15" fill="#475569" text-anchor="middle" font-weight="700">Flow line</text><text class="t" x="390" y="283" font-family="'Segoe UI', Arial, sans-serif" font-size="13" fill="#64748b" text-anchor="middle">direction of flow</text><circle cx="645" cy="207" r="18" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/><text class="t" x="645" y="212" font-family="'Segoe UI', Arial, sans-serif" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700">A</text><text class="t" x="645" y="263" font-family="'Segoe UI', Arial, sans-serif" font-size="15" fill="#0d9488" text-anchor="middle" font-weight="700">Connector</text><text class="t" x="645" y="283" font-family="'Segoe UI', Arial, sans-serif" font-size="13" fill="#64748b" text-anchor="middle">joins parts of a chart</text></svg><figcaption>The standard flowchart symbols</figcaption></figure></article>
+</main>
+<noscript><p class="noscript">This site needs JavaScript for its menu, search and quizzes. <a href="../index.html">Home page</a></p></noscript>
+<script src="../assets/site-data.js"></script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.5.4 Method overriding | Programming and Object-Oriented Programming</title>
+<meta name="description" content="3.5.4 Method overriding. Unit 3 · OOP Concepts 3.5.4 Method overriding Overriding means a subclass provides its own version of a method already defined in the superclass, with">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-page="u03-5-4.html" data-root="../">
+<main class="content" id="content">
+<header class="page-head"><div class="eyebrow">Unit 3 · OOP Concepts</div><h1><span class="num">3.5.4</span>Method overriding</h1></header><article class="prose"><p><strong>Overriding</strong> means a subclass provides its <strong>own version</strong> of a method already defined in the superclass, with the <strong>same name and parameter list</strong>. The return type must be the same, or a subtype of the original (a <em>covariant return type</em>), and the method cannot be made less visible (a <code>public</code> method must stay <code>public</code>). Overriding gives <strong>run-time polymorphism</strong>.</p>
+<div class="code" id="code-1" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">class Animal {
+    void sound() { System.out.println(&quot;Some sound&quot;); }
+}
+class Dog extends Animal {
+    @Override
+    void sound() { System.out.println(&quot;Woof&quot;); }
+}
+class Cat extends Animal {
+    @Override
+    void sound() { System.out.println(&quot;Meow&quot;); }
+}</code></pre></div>
+<p>Use <code>@Override</code> so the compiler checks that you really are overriding a parent method. Use <code>super.sound()</code> to call the parent&#x27;s version from inside the overriding method. Methods marked <code>final</code>, <code>static</code> or <code>private</code> cannot be overridden (a <code>static</code> method with the same signature only <em>hides</em> the parent&#x27;s).</p>
+<div class="table-wrap"><table class="data"><thead><tr><th>Overloading</th><th>Overriding</th></tr></thead><tbody><tr><td>Same class</td><td>Subclass and superclass</td></tr><tr><td>Same name, different parameters</td><td>Same name, same parameters</td></tr><tr><td>Decided at compile time</td><td>Decided at run time</td></tr><tr><td>Return type may differ</td><td>Same return type, or a subtype (covariant)</td></tr><tr><td>Any access modifier</td><td>Cannot be more restrictive than the parent&#x27;s method</td></tr></tbody></table></div></article>
+</main>
+<noscript><p class="noscript">This site needs JavaScript for its menu, search and quizzes. <a href="../index.html">Home page</a></p></noscript>
+<script src="../assets/site-data.js"></script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>
