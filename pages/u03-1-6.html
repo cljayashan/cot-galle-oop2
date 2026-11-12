@@ -23,7 +23,20 @@ c.add(2, 3);          // 5      (int, int)
 c.add(2, 3, 4);       // 9      (three ints)
 c.add(2.5, 1.5);      // 4.0    (double, double)</code></pre></div>
 <p>Constructor overloading has already been used in the Student class (see <a class="xref" href="u03-1-4.html">3.1.4</a>): it has three constructors with different parameter lists.</p>
-<p><em>Some languages (C++, C#, Python) also allow</em> <strong>operator overloading</strong>, <em>where operators such as + are redefined for objects. Java does not allow it, except the built-in use of <code>+</code> to join strings.</em></p></article>
+<p><em>Some languages (C++, C#, Python) also allow</em> <strong>operator overloading</strong>, <em>where operators such as + are redefined for objects. Java does not allow it, except the built-in use of <code>+</code> to join strings.</em></p>
+<h2 id="why-overloading-is-useful">Why overloading is useful</h2>
+<p>Without overloading you would need a different name for every version: <code>addTwoInts</code>, <code>addThreeInts</code>, <code>addDoubles</code>. With overloading, there is one easy-to-remember name for one idea, "add", and the compiler works out which version you mean. You already use overloading every day: <code>System.out.println</code> has separate versions for <code>int</code>, <code>double</code>, <code>char</code>, <code>boolean</code>, <code>String</code> and objects, which is why <code>println(5)</code> and <code>println("Hi")</code> both work.</p>
+<h2 id="how-the-compiler-chooses">How the compiler chooses</h2>
+<p>The compiler looks at the number, types and order of the arguments and picks the method whose parameter list matches best:</p>
+<ol><li>First it looks for an <strong>exact match</strong>: <code>c.add(2, 3)</code> matches <code>add(int, int)</code>.</li><li>If there is none, it tries <strong>widening</strong> conversions, such as <code>int</code> to <code>long</code> or <code>int</code> to <code>double</code>. If only <code>add(double, double)</code> existed, <code>c.add(2, 3)</code> would still compile and return 5.0.</li><li>If no method matches, or two methods match equally well, it is a compile error.</li></ol>
+<p>Because this choice is made when the code is compiled, not while it runs, overloading is called <strong>compile-time</strong> (static) polymorphism.</p>
+<h3 class="sub-head">Valid and invalid overloads</h3>
+<div class="table-wrap"><table class="data"><thead><tr><th>Methods</th><th>Valid?</th><th>Why</th></tr></thead><tbody><tr><td><code>print(int x)</code> and <code>print(String s)</code></td><td>Yes</td><td>Different parameter types</td></tr><tr><td><code>area(double r)</code> and <code>area(double w, double h)</code></td><td>Yes</td><td>Different number of parameters</td></tr><tr><td><code>show(int a, String b)</code> and <code>show(String b, int a)</code></td><td>Yes</td><td>Different order of types</td></tr><tr><td><code>int total(int a)</code> and <code>double total(int a)</code></td><td>No</td><td>Only the return type differs</td></tr><tr><td><code>sum(int a, int b)</code> and <code>sum(int x, int y)</code></td><td>No</td><td>Only the parameter names differ</td></tr></tbody></table></div>
+<p>The last two rows fail because, when the code says <code>total(5)</code>, the compiler has no way to tell which one you mean. Only the parameter <strong>types</strong> count, not their names.</p>
+<div class="callout warn"><p><strong>Ambiguous calls:</strong> with the methods <code>f(int a, double b)</code> and <code>f(double a, int b)</code>, the call <code>f(1, 2)</code> does not compile. Both methods need one widening conversion, so neither is a better match.</p></div>
+<div class="callout concepts"><p><strong>Remember</strong></p>
+<ul><li>Overloaded methods share a name but differ in the number, type or order of their parameters.</li><li>The return type and parameter names do not count.</li><li>The compiler picks the version, so overloading is compile-time polymorphism.</li></ul></div>
+</article>
 </main>
 <noscript><p class="noscript">This site needs JavaScript for its menu, search and quizzes. <a href="../index.html">Home page</a></p></noscript>
 <script src="../assets/site-data.js"></script>

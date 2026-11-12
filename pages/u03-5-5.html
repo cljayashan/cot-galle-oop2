@@ -27,7 +27,29 @@ class Puppy extends Dog {
 new Puppy();
 // 1. Animal constructor
 // 2. Dog constructor
-// 3. Puppy constructor</code></pre></div></article>
+// 3. Puppy constructor</code></pre></div>
+<h2 id="step-by-step-what-happens-in-new-puppy">Step by step: what happens in new Puppy()</h2>
+<ol><li>Memory for the whole Puppy object is set aside. It includes space for any attributes declared in Animal, Dog and Puppy.</li><li>The Puppy constructor starts. Its first line is an <em>invisible</em> <code>super();</code>, added by the compiler, so it calls the Dog constructor straight away.</li><li>The Dog constructor's first line is <code>super();</code>, so it calls the Animal constructor.</li><li>The Animal constructor calls <code>Object()</code>, which finishes at once. Then Animal's body runs and prints <strong>1</strong>.</li><li>Control returns to Dog, whose body prints <strong>2</strong>.</li><li>Control returns to Puppy, whose body prints <strong>3</strong>.</li></ol>
+<p>The <em>calls</em> go from the bottom up (Puppy, Dog, Animal), but the constructor <em>bodies</em> finish from the top down (Animal, Dog, Puppy). This makes sense: a Dog's constructor may need the Animal part to be ready already, just as a house's walls need the foundation to be built first.</p>
+<h2 id="passing-values-up-the-chain">Passing values up the chain</h2>
+<p>Usually each level needs its own values. Each constructor passes the parent's values up with <code>super(...)</code> and keeps its own:</p>
+<div class="code" id="code-2" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">class Animal {
+    protected String name;
+    Animal(String name) { this.name = name; }
+}
+class Dog extends Animal {
+    protected String breed;
+    Dog(String name, String breed) {
+        super(name);          // Animal sets name
+        this.breed = breed;   // Dog sets breed
+    }
+}</code></pre></div>
+<h2 id="this-and-super">this(...) and super(...)</h2>
+<p>Both must be the <strong>first</strong> statement of a constructor, so a constructor can contain one of them, but not both. If a constructor starts with <code>this(...)</code>, the call to <code>super(...)</code> happens in the other constructor that it calls. If it starts with neither, the compiler inserts <code>super();</code>.</p>
+<div class="callout warn"><p><strong>Do not call overridable methods from a constructor.</strong> If Animal's constructor calls a method that Dog overrides, Dog's version runs <em>before</em> Dog's own constructor body has set Dog's attributes, so it sees default values (<code>null</code> or <code>0</code>). Keep constructors simple: set the attributes and nothing more.</p></div>
+<div class="callout concepts"><p><strong>Remember</strong></p>
+<ul><li>Every constructor starts by calling its parent's constructor, whether you write <code>super(...)</code> or not.</li><li>Parents are built before children: constructor bodies finish from the top of the hierarchy down.</li></ul></div>
+</article>
 </main>
 <noscript><p class="noscript">This site needs JavaScript for its menu, search and quizzes. <a href="../index.html">Home page</a></p></noscript>
 <script src="../assets/site-data.js"></script>

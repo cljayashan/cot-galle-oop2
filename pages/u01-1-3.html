@@ -11,11 +11,22 @@
 <main class="content" id="content">
 <header class="page-head"><div class="eyebrow">Unit 1 · Basics of Computer Programming</div><h1><span class="num">1.1.3</span>Worked examples</h1></header><details class="mini-toc" open><summary>On this page</summary><ol><li><a href="#worked-example-1-average-of-three-numbers-sequen">Worked example 1: Average of three numbers (sequence)</a></li><li><a href="#worked-example-2-largest-of-two-numbers-selectio">Worked example 2: Largest of two numbers (selection)</a></li><li><a href="#worked-example-3-sum-of-1-to-n-iteration">Worked example 3: Sum of 1 to N (iteration)</a></li></ol></details><article class="prose"><h2 id="worked-example-1-average-of-three-numbers-sequen">Worked example 1: Average of three numbers (sequence)</h2>
 <ol><li>Start.</li><li>Read the numbers a, b and c.</li><li>Add them and divide the sum by 3.</li><li>Display the average.</li><li>Stop.</li></ol>
+
+<p><strong>Why it works:</strong> this is pure sequence: every step runs once, in order. Try it with 70, 80 and 90: the sum is 240 and 240 ÷ 3 = 80. Note that the steps must stay in this order: you cannot add the numbers before you have read them.</p>
 <h2 id="worked-example-2-largest-of-two-numbers-selectio">Worked example 2: Largest of two numbers (selection)</h2>
 <ol><li>Start.</li><li>Read a and b.</li><li>If a is greater than b, the largest is a; otherwise the largest is b.</li><li>Display the largest.</li><li>Stop.</li></ol>
+
+<p><strong>Why it works:</strong> the condition "a is greater than b" has two answers, so there are two paths, and exactly one of them runs. Test both paths: with a = 9 and b = 4 the Yes path gives 9; with a = 3 and b = 7 the No path gives 7. What if a and b are equal, say 5 and 5? The condition is false, so the largest is b, which is 5. That is still correct, so the algorithm handles equal values too. Always ask yourself what happens at the edges like this.</p>
 <h2 id="worked-example-3-sum-of-1-to-n-iteration">Worked example 3: Sum of 1 to N (iteration)</h2>
 <ol><li>Start.</li><li>Read N.</li><li>Set total to 0 and i to 1.</li><li>While i is less than or equal to N: add i to total, then add 1 to i.</li><li>Display total.</li><li>Stop.</li></ol>
-<div class="callout note"><p>These algorithms appear again as flowcharts in <a class="xref" href="u01-2-2.html">1.2.2</a> and as pseudocode in <a class="xref" href="u01-3-2.html">1.3.2</a>, so you can compare the three ways of writing the same steps.</p></div></article>
+<div class="callout note"><p>These algorithms appear again as flowcharts in <a class="xref" href="u01-2-2.html">1.2.2</a> and as pseudocode in <a class="xref" href="u01-3-2.html">1.3.2</a>, so you can compare the three ways of writing the same steps.</p></div>
+<p><strong>Why it works:</strong> <code>total</code> collects (accumulates) the running sum and <code>i</code> counts from 1 up to N. Each pass adds the current <code>i</code> and then moves <code>i</code> one step on, so the loop is sure to stop once <code>i</code> passes N. With N = 3: the total goes 0, 1, 3, 6, and then <code>i</code> becomes 4, the condition is false and 6 is displayed.</p>
+<p>A variable such as <code>total</code> that starts at 0 and has values added to it in a loop is called an <strong>accumulator</strong>. A variable such as <code>i</code> that goes up by 1 each pass is called a <strong>counter</strong>. You will use these two patterns in almost every program.</p>
+<h2 id="worked-example-4-count-the-passes-iteration-with">Worked example 4: Count the passes (iteration with selection)</h2>
+<p>Problem: read the marks of 5 students and count how many passed (50 or more).</p>
+<ol><li>Start.</li><li>Set <code>count</code> to 0 and <code>i</code> to 1.</li><li>While <code>i</code> is less than or equal to 5: read <code>marks</code>; if <code>marks</code> is 50 or more, add 1 to <code>count</code>; add 1 to <code>i</code>.</li><li>Display <code>count</code>.</li><li>Stop.</li></ol>
+<p>This example nests a selection inside an iteration. With the marks 45, 72, 50, 30 and 88 the count goes 0, 1, 2, 2, 3, so the output is 3. The mark 50 is counted because the rule is "50 or more".</p>
+</article>
 </main>
 <noscript><p class="noscript">This site needs JavaScript for its menu, search and quizzes. <a href="../index.html">Home page</a></p></noscript>
 <script src="../assets/site-data.js"></script>

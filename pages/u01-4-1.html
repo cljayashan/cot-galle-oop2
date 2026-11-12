@@ -13,6 +13,27 @@
 <p>Trace of the Sum of 1 to N algorithm with N = 4:</p>
 <div class="table-wrap"><table class="data"><thead><tr><th>Step</th><th>i</th><th>total</th><th>Condition i &lt;= 4</th></tr></thead><tbody><tr><td>Start</td><td>1</td><td>0</td><td>true</td></tr><tr><td>After pass 1</td><td>2</td><td>1</td><td>true</td></tr><tr><td>After pass 2</td><td>3</td><td>3</td><td>true</td></tr><tr><td>After pass 3</td><td>4</td><td>6</td><td>true</td></tr><tr><td>After pass 4</td><td>5</td><td>10</td><td>false, loop ends</td></tr></tbody></table></div>
 <p>The output is 10, which is correct (1 + 2 + 3 + 4).</p>
+
+<h2 id="why-trace">Why trace?</h2>
+<p>When you read an algorithm, your brain fills in what you <em>meant</em> to write. A trace table makes you follow what is <em>actually</em> written, one step at a time, just as the computer will. Errors that you would never spot by reading become obvious when a value in the table is not the one you expected.</p>
+<h2 id="how-to-build-a-trace-table">How to build a trace table</h2>
+<ol><li>Make one column for each variable, one for each condition that is tested, and one for output.</li><li>Fill in the first row with the starting values (after the variables are first set).</li><li>Follow the algorithm one step at a time. Each time a variable changes, write its new value in a new row. Never skip a step "because it is obvious".</li><li>When a condition is tested, write true or false; this tells you which way the program goes.</li><li>When the algorithm ends, compare the output with the answer you worked out by hand.</li></ol>
+<h2 id="finding-a-logic-error-with-a-trace">Finding a logic error with a trace</h2>
+<p>Suppose the loop condition was written as <code>i &lt; N</code> instead of <code>i &lt;= N</code>. Trace it with N = 4:</p>
+<div class="table-wrap"><table class="data"><thead><tr><th>Step</th><th>i</th><th>total</th><th>Condition i &lt; 4</th></tr></thead><tbody><tr><td>Start</td><td>1</td><td>0</td><td>true</td></tr><tr><td>After pass 1</td><td>2</td><td>1</td><td>true</td></tr><tr><td>After pass 2</td><td>3</td><td>3</td><td>true</td></tr><tr><td>After pass 3</td><td>4</td><td>6</td><td>false, loop ends</td></tr></tbody></table></div>
+<p>The output is 6, but the correct answer is 10. The table shows exactly what went wrong: the loop stopped when <code>i</code> was 4, so 4 was never added. A single wrong character, <code>&lt;</code> instead of <code>&lt;=</code>, caused it. This is called an <strong>off-by-one error</strong>, and it is one of the most common logic errors in programming.</p>
+<h2 id="a-trace-with-a-decision">A trace with a decision</h2>
+<p>Algorithm: read three numbers and find the largest.</p>
+<div class="code" id="code-1" data-lang="pseudo"><div class="code-head"><span class="lang lang-pseudo">Pseudocode</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-pseudo">READ a, b, c
+largest = a
+IF b &gt; largest THEN largest = b
+IF c &gt; largest THEN largest = c
+PRINT largest</code></pre></div>
+<p>Trace with a = 4, b = 9, c = 7:</p>
+<div class="table-wrap"><table class="data"><thead><tr><th>Step</th><th>a</th><th>b</th><th>c</th><th>largest</th><th>Condition</th></tr></thead><tbody><tr><td>After READ</td><td>4</td><td>9</td><td>7</td><td></td><td></td></tr><tr><td>largest = a</td><td>4</td><td>9</td><td>7</td><td>4</td><td></td></tr><tr><td>IF b &gt; largest</td><td></td><td></td><td></td><td>9</td><td>9 &gt; 4 is true</td></tr><tr><td>IF c &gt; largest</td><td></td><td></td><td></td><td>9</td><td>7 &gt; 9 is false</td></tr><tr><td>PRINT</td><td></td><td></td><td></td><td>9</td><td>Output: 9</td></tr></tbody></table></div>
+<p>Now try (5, 5, 2) yourself: the answer should be 5. Equal values are a good test, because they check whether <code>&gt;</code> or <code>&gt;=</code> was the right choice.</p>
+<div class="callout tip"><p><strong>Tip:</strong> use small, simple test values when you trace. You want to check the logic, not your arithmetic.</p></div>
+<p>Use the stepper below to watch a trace table being filled in, one pass at a time.</p>
 <div class="lab" id="trace-lab"></div></article>
 </main>
 <noscript><p class="noscript">This site needs JavaScript for its menu, search and quizzes. <a href="../index.html">Home page</a></p></noscript>

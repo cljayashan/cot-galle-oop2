@@ -36,7 +36,30 @@ System.out.println(Student.getCount());   // 2</code></pre></div>
 <h3 class="sub-head">Final examples</h3>
 <div class="code" id="code-2" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">final double PI = 3.14159;       // constant
 final class Utility { }          // cannot be extended
-class A { final void show() { } }  // cannot be overridden</code></pre></div></article>
+class A { final void show() { } }  // cannot be overridden</code></pre></div>
+<h2 id="static-in-more-depth">Static in more depth</h2>
+<p><strong>Static attributes</strong> are created once, when the class is first loaded, and are shared by every object. They are used for:</p>
+<ul><li>values shared by all objects, such as a counter or the next ID number;</li><li>constants, together with <code>final</code>: <code>static final double VAT_RATE = 0.18;</code>.</li></ul>
+<p><strong>Static methods</strong> belong to the class, so you call them on the class name without creating an object: <code>Math.sqrt(25)</code>, <code>Integer.parseInt("42")</code>, <code>Student.getCount()</code>. They are the right choice for "utility" work that needs only its parameters, not an object's state:</p>
+<div class="code" id="code-3" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">class MathUtil {
+    static int square(int x) { return x * x; }
+}
+
+int r = MathUtil.square(7);   // 49, no object needed</code></pre></div>
+<p>A static method cannot use instance attributes or <code>this</code> directly, because when it is called there may be no object at all. It <em>can</em> use other static members, and it can use an object's members if it receives that object as a parameter.</p>
+<div class="callout warn"><p><strong>Overusing static:</strong> making everything static so you never have to create objects turns a Java program back into a procedural one, with global data that anything can change. Use <code>static</code> only for things that really belong to the class as a whole.</p></div>
+<h2 id="final-in-more-depth">Final in more depth</h2>
+<ul><li><strong>Final variable:</strong> it can be given a value only once. A final attribute must be set where it is declared or in <strong>every</strong> constructor, and the compiler checks this. In the example above, <code>id</code> is final and is set in the constructor, so it can never change afterwards.</li><li><strong>Final method:</strong> subclasses cannot override it. Use this when a method's behaviour must stay the same in the whole family, for example a security check.</li><li><strong>Final class:</strong> no class can extend it. <code>String</code> is a final class, so nobody can create a modified String that behaves differently.</li></ul>
+<h3 class="sub-head">A final reference does not make the object constant</h3>
+<div class="code" id="code-4" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">final Student s = new Student(&quot;Nimal&quot;);
+s.name = &quot;Kamal&quot;;             // allowed: the object can still change
+// s = new Student(&quot;Sunil&quot;);  // ERROR: s cannot point to a different object</code></pre></div>
+<p><code>final</code> fixes the <strong>reference</strong> (which object <code>s</code> points to), not the contents of the object.</p>
+<h3 class="sub-head">Naming constants</h3>
+<p>By convention, a <code>static final</code> constant is written in capitals with underscores: <code>MAX_SPEED</code>, <code>PASS_MARK</code>, <code>VAT_RATE</code>. A named constant is clearer than a "magic number". <code>if (marks &gt;= PASS_MARK)</code> explains itself, while <code>if (marks &gt;= 50)</code> does not. If the pass mark changes, you only change one line.</p>
+<div class="callout concepts"><p><strong>Remember</strong></p>
+<ul><li><code>static</code> means one copy for the class; call static methods on the class name.</li><li>A static method cannot use <code>this</code> or instance attributes directly.</li><li><code>final</code> means it cannot change: a constant value, a method that cannot be overridden, or a class that cannot be extended.</li></ul></div>
+</article>
 </main>
 <noscript><p class="noscript">This site needs JavaScript for its menu, search and quizzes. <a href="../index.html">Home page</a></p></noscript>
 <script src="../assets/site-data.js"></script>

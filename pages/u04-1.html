@@ -9,7 +9,9 @@
 </head>
 <body data-page="u04-1.html" data-root="../">
 <main class="content" id="content">
-<header class="page-head"><div class="eyebrow">Unit 4 · Association, Aggregation and Composition</div><h1><span class="num">4.1</span>Association</h1></header><article class="prose"><p><strong>Association</strong> is a general relationship where one object <strong>uses or knows about</strong> another. Both objects have <strong>independent lifetimes</strong>; neither owns the other.</p>
+<header class="page-head"><div class="eyebrow">Unit 4 · Association, Aggregation and Composition</div><h1><span class="num">4.1</span>Association</h1></header><article class="prose">
+<p class="lead">Objects rarely work alone. A program is a group of objects that know about each other and work together. Unit 4 is about the different strengths of these links, starting with the loosest: association.</p>
+<p><strong>Association</strong> is a general relationship where one object <strong>uses or knows about</strong> another. Both objects have <strong>independent lifetimes</strong>; neither owns the other.</p>
 <p>Examples: a Teacher teaches Students; a Doctor treats Patients; a Customer places Orders.</p>
 <p><strong>Multiplicity (cardinality):</strong> one-to-one (1:1), one-to-many (1:N), many-to-many (M:N).</p>
 <div class="code" id="code-1" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">class Teacher {
@@ -33,7 +35,31 @@ Teacher t = new Teacher(&quot;Ms. Perera&quot;);
 Student s = new Student(&quot;Nimal&quot;);
 s.attend(t);</code></pre></div>
 <figure class="fig"><svg viewBox="0 0 640 170" role="img" aria-label="Association between Student and Teacher" xmlns="http://www.w3.org/2000/svg" style="max-width:640px"><rect x="30" y="46" width="160" height="48" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text class="t" x="110.0" y="75.25" font-family="'Segoe UI', Arial, sans-serif" font-size="15" fill="#1e293b" text-anchor="middle" font-weight="700">Student</text><rect x="450" y="46" width="160" height="48" rx="10" fill="#d1fae5" stroke="#059669" stroke-width="2"/><text class="t" x="530.0" y="75.25" font-family="'Segoe UI', Arial, sans-serif" font-size="15" fill="#1e293b" text-anchor="middle" font-weight="700">Teacher</text><line x1="190.0" y1="70.0" x2="450.0" y2="70.0" stroke="#1e293b" stroke-width="2"/><polyline points="439.0,64.0 450.0,70.0 439.0,76.0" fill="none" stroke="#1e293b" stroke-width="2"/><text class="code-t" x="200" y="60" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#64748b" text-anchor="start" xml:space="preserve">1..*</text><text class="code-t" x="440" y="60" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#64748b" text-anchor="end" xml:space="preserve">1</text><rect x="265.1" y="80.0" width="109.8" height="17.4" rx="3" fill="#fff"/><text class="t" x="320.0" y="92" font-family="'Segoe UI', Arial, sans-serif" font-size="12" fill="#64748b" text-anchor="middle" font-style="italic">attends class of</text><text class="t" x="320" y="150" font-family="'Segoe UI', Arial, sans-serif" font-size="13" fill="#64748b" text-anchor="middle" font-style="italic">delete either object and the other still exists</text></svg><figcaption>Association: a Student uses a Teacher; both objects live independently</figcaption></figure>
-<p>If the student object disappears, the teacher object continues to exist, and the other way round.</p></article>
+<p>If the student object disappears, the teacher object continues to exist, and the other way round.</p>
+<h2 id="association-in-code-keeping-a-reference">Association in code: keeping a reference</h2>
+<p>The example above passes the Teacher into one method call. Strictly, UML calls such a short, temporary link a <strong>dependency</strong> (Student <em>uses</em> a Teacher for a moment). A full association is usually shown in code by one object <strong>keeping a reference</strong> to the other in an attribute, so that the link lasts:</p>
+<div class="code" id="code-2" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">class Student {
+    private String name;
+    private Teacher classTeacher;        // association: a lasting link
+
+    Student(String name) { this.name = name; }
+
+    void setClassTeacher(Teacher t) { this.classTeacher = t; }
+
+    void showTeacher() {
+        System.out.println(name + &quot;&#x27;s class teacher is &quot; + classTeacher.getName());
+    }
+}</code></pre></div>
+<p>The Teacher is still created <strong>outside</strong> the Student and can be shared by many students. Setting a student's teacher does not create or destroy anybody.</p>
+<h2 id="direction">Direction</h2>
+<ul><li><strong>One-way (unidirectional):</strong> only one side knows about the other. A Student knows its Teacher, but the Teacher class has no list of students. In UML, draw an arrow head pointing at the class that is known.</li><li><strong>Two-way (bidirectional):</strong> each side keeps a reference to the other: a Teacher has a list of Students <em>and</em> each Student knows its Teacher. Drawn as a plain line. Two-way links are more work, because both sides must be kept in step.</li></ul>
+<p>Use one-way links unless the program really needs to navigate both ways.</p>
+<h2 id="multiplicity-in-code">Multiplicity in code</h2>
+<div class="table-wrap"><table class="data"><thead><tr><th>Multiplicity</th><th>Meaning</th><th>Typical Java</th></tr></thead><tbody><tr><td>1 to 1</td><td>A Person has one Passport</td><td><code>private Passport passport;</code></td></tr><tr><td>1 to many</td><td>A Teacher teaches many Students</td><td><code>private List&lt;Student&gt; students = new ArrayList&lt;&gt;();</code></td></tr><tr><td>Many to many</td><td>Students take many Courses; Courses have many Students</td><td>A list on each side, or a separate <code>Enrolment</code> class</td></tr></tbody></table></div>
+<p>For many-to-many links, a separate class is often the cleanest design, because the link itself usually has data: an Enrolment can record the date and the grade for one student on one course.</p>
+<div class="callout concepts"><p><strong>Remember</strong></p>
+<ul><li>Association: objects know about or use each other, but neither owns the other.</li><li>Both objects are created separately and have independent lifetimes.</li><li>Multiplicity says how many objects are on each end: 1:1, 1:N or M:N.</li></ul></div>
+</article>
 </main>
 <noscript><p class="noscript">This site needs JavaScript for its menu, search and quizzes. <a href="../index.html">Home page</a></p></noscript>
 <script src="../assets/site-data.js"></script>

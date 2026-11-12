@@ -9,7 +9,9 @@
 </head>
 <body data-page="u03-5-3.html" data-root="../">
 <main class="content" id="content">
-<header class="page-head"><div class="eyebrow">Unit 3 · OOP Concepts</div><h1><span class="num">3.5.3</span>Multiple inheritance and the diamond problem</h1></header><article class="prose"><p>If class D inherits from both B and C, and both inherit a method <code>show()</code> from A and override it differently, then D does not know which <code>show()</code> to use. This is the <strong>diamond problem</strong>. Java avoids it by allowing a class to extend only one class but implement many interfaces.</p>
+<header class="page-head"><div class="eyebrow">Unit 3 · OOP Concepts</div><h1><span class="num">3.5.3</span>Multiple inheritance and the diamond problem</h1></header><article class="prose">
+<h2 id="the-problem">The problem</h2>
+<p>If class D inherits from both B and C, and both inherit a method <code>show()</code> from A and override it differently, then D does not know which <code>show()</code> to use. This is the <strong>diamond problem</strong>. Java avoids it by allowing a class to extend only one class but implement many interfaces.</p>
 <figure class="fig"><svg viewBox="0 0 620 330" role="img" aria-label="The diamond problem" xmlns="http://www.w3.org/2000/svg" style="max-width:620px"><rect x="230" y="14" width="160" height="59" rx="6" fill="#fff" stroke="#2563eb" stroke-width="2"/><rect x="230" y="14" width="160" height="30" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text class="t" x="310.0" y="34" font-family="'Segoe UI', Arial, sans-serif" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700">A</text><text class="code-t" x="240" y="62" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#1e293b" text-anchor="start" xml:space="preserve">show()</text><rect x="60" y="120" width="160" height="59" rx="6" fill="#fff" stroke="#7c3aed" stroke-width="2"/><rect x="60" y="120" width="160" height="30" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text class="t" x="140.0" y="140" font-family="'Segoe UI', Arial, sans-serif" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700">B</text><text class="code-t" x="70" y="168" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#1e293b" text-anchor="start" xml:space="preserve">show() { &quot;B&quot; }</text><rect x="400" y="120" width="160" height="59" rx="6" fill="#fff" stroke="#7c3aed" stroke-width="2"/><rect x="400" y="120" width="160" height="30" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text class="t" x="480.0" y="140" font-family="'Segoe UI', Arial, sans-serif" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700">C</text><text class="code-t" x="410" y="168" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#1e293b" text-anchor="start" xml:space="preserve">show() { &quot;C&quot; }</text><rect x="230" y="236" width="160" height="59" rx="6" fill="#fff" stroke="#dc2626" stroke-width="2"/><rect x="230" y="236" width="160" height="30" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/><text class="t" x="310.0" y="256" font-family="'Segoe UI', Arial, sans-serif" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700">D</text><text class="code-t" x="240" y="284" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#1e293b" text-anchor="start" xml:space="preserve">d.show() ?</text><line x1="140.0" y1="120.0" x2="246.9" y2="80.8" stroke="#475569" stroke-width="2"/><polygon points="260.0,76.0 243.7,73.2 249.4,88.7" fill="#fff" stroke="#475569" stroke-width="2" stroke-linejoin="round"/><line x1="480.0" y1="120.0" x2="373.1" y2="80.8" stroke="#475569" stroke-width="2"/><polygon points="360.0,76.0 370.6,88.7 376.3,73.2" fill="#fff" stroke="#475569" stroke-width="2" stroke-linejoin="round"/><line x1="280.0" y1="236.0" x2="172.8" y2="187.7" stroke="#475569" stroke-width="2"/><polygon points="160.0,182.0 169.7,195.4 176.4,180.3" fill="#fff" stroke="#475569" stroke-width="2" stroke-linejoin="round"/><line x1="340.0" y1="236.0" x2="447.2" y2="187.7" stroke="#475569" stroke-width="2"/><polygon points="460.0,182.0 443.6,180.3 450.3,195.4" fill="#fff" stroke="#475569" stroke-width="2" stroke-linejoin="round"/><text class="t" x="310" y="322" font-family="'Segoe UI', Arial, sans-serif" font-size="12" fill="#64748b" text-anchor="middle" font-style="italic">Java forbids extending two classes; a class may implement many interfaces</text></svg><figcaption>The diamond problem: if B and C override show() differently, which version does D inherit?</figcaption></figure>
 <div class="code" id="code-1" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">interface Flyable { void fly(); }
 interface Swimmable { void swim(); }
@@ -18,7 +20,31 @@ class Duck extends Animal implements Flyable, Swimmable {
     Duck(String name) { super(name); }
     public void fly()  { System.out.println(name + &quot; flies&quot;); }
     public void swim() { System.out.println(name + &quot; swims&quot;); }
-}</code></pre></div></article>
+}</code></pre></div>
+<h2 id="how-the-duck-example-avoids-the-problem">How the Duck example avoids the problem</h2>
+<p><code>Duck</code> extends only <strong>one</strong> class, Animal, so it inherits code (the <code>name</code> attribute and the constructor) from exactly one place. From the two interfaces it inherits only <strong>promises</strong>: Flyable promises a <code>fly()</code> method and Swimmable promises a <code>swim()</code> method. Duck writes the bodies itself, so there is never any doubt about which code runs. A Duck can be used wherever an Animal, a Flyable or a Swimmable is expected:</p>
+<div class="code" id="code-2" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">Duck d = new Duck(&quot;Donald&quot;);
+Flyable f = d;      // a Duck is Flyable
+Swimmable s = d;    // and Swimmable
+f.fly();            // Donald flies
+s.swim();           // Donald swims</code></pre></div>
+<h2 id="what-if-two-interfaces-have-the-same-default-met">What if two interfaces have the same default method?</h2>
+<p>Since Java 8, interfaces can contain <code>default</code> methods, with a body. If a class implements two interfaces that both supply the same default method, the diamond problem could come back. Java refuses to guess: the class <strong>must</strong> override the method, and can choose a version with <code>InterfaceName.super.method()</code>:</p>
+<div class="code" id="code-3" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">interface Camera { default String info() { return &quot;Camera&quot;; } }
+interface Phone  { default String info() { return &quot;Phone&quot;; } }
+
+class SmartPhone implements Camera, Phone {
+    @Override
+    public String info() {
+        return Phone.super.info() + &quot; with &quot; + Camera.super.info();
+    }
+}
+// new SmartPhone().info() returns &quot;Phone with Camera&quot;</code></pre></div>
+<h2 id="how-other-languages-handle-it">How other languages handle it</h2>
+<ul><li><strong>C++</strong> allows a class to have several parent classes. The programmer must resolve clashes by naming the parent (<code>B::show()</code>), and uses <em>virtual inheritance</em> to keep only one copy of the shared grandparent A.</li><li><strong>Python</strong> allows multiple inheritance and uses a fixed rule, the <em>method resolution order</em> (MRO), which searches the parents from left to right.</li><li><strong>Java and C#</strong> allow only single inheritance of classes, plus any number of interfaces. This rule is simpler and safer.</li></ul>
+<div class="callout concepts"><p><strong>Remember</strong></p>
+<ul><li>The diamond problem: two parents provide different versions of the same method, and it is unclear which one the child inherits.</li><li>Java: extend one class, implement many interfaces.</li><li>If two interfaces provide the same default method, the class must override it.</li></ul></div>
+</article>
 </main>
 <noscript><p class="noscript">This site needs JavaScript for its menu, search and quizzes. <a href="../index.html">Home page</a></p></noscript>
 <script src="../assets/site-data.js"></script>

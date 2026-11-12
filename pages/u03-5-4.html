@@ -22,7 +22,51 @@ class Cat extends Animal {
     void sound() { System.out.println(&quot;Meow&quot;); }
 }</code></pre></div>
 <p>Use <code>@Override</code> so the compiler checks that you really are overriding a parent method. Use <code>super.sound()</code> to call the parent&#x27;s version from inside the overriding method. Methods marked <code>final</code>, <code>static</code> or <code>private</code> cannot be overridden (a <code>static</code> method with the same signature only <em>hides</em> the parent&#x27;s).</p>
-<div class="table-wrap"><table class="data"><thead><tr><th>Overloading</th><th>Overriding</th></tr></thead><tbody><tr><td>Same class</td><td>Subclass and superclass</td></tr><tr><td>Same name, different parameters</td><td>Same name, same parameters</td></tr><tr><td>Decided at compile time</td><td>Decided at run time</td></tr><tr><td>Return type may differ</td><td>Same return type, or a subtype (covariant)</td></tr><tr><td>Any access modifier</td><td>Cannot be more restrictive than the parent&#x27;s method</td></tr></tbody></table></div></article>
+<div class="table-wrap"><table class="data"><thead><tr><th>Overloading</th><th>Overriding</th></tr></thead><tbody><tr><td>Same class</td><td>Subclass and superclass</td></tr><tr><td>Same name, different parameters</td><td>Same name, same parameters</td></tr><tr><td>Decided at compile time</td><td>Decided at run time</td></tr><tr><td>Return type may differ</td><td>Same return type, or a subtype (covariant)</td></tr><tr><td>Any access modifier</td><td>Cannot be more restrictive than the parent&#x27;s method</td></tr></tbody></table></div>
+<h2 id="how-java-decides-which-version-runs">How Java decides which version runs</h2>
+<p>When you call a method on an object, the JVM looks at the object's <strong>actual class</strong> at run time and starts searching there. If that class has its own version of the method, that version runs. If not, the search moves up to the parent, then the grandparent, and so on up to <code>Object</code>.</p>
+<div class="code" id="code-2" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">Animal a = new Dog();
+a.sound();    // Woof: the object is a Dog, so Dog&#x27;s sound() runs
+Animal b = new Animal();
+b.sound();    // Some sound</code></pre></div>
+<p>The variable type (<code>Animal</code>) only decides whether the call is <em>allowed</em>. The object type (<code>Dog</code>) decides <em>which code runs</em>. This is called <strong>dynamic binding</strong>, and it is how run-time polymorphism works (see <a class="xref" href="u03-6.html">3.6</a>).</p>
+<h2 id="why-override-matters">Why @Override matters</h2>
+<p><code>@Override</code> is optional, but you should always use it. Without it, a small typing mistake silently creates a <strong>new</strong> method instead of overriding:</p>
+<div class="code" id="code-3" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">class Dog extends Animal {
+    void Sound() { System.out.println(&quot;Woof&quot;); }   // capital S: a new method!
+}
+new Dog().sound();    // prints &quot;Some sound&quot;, not &quot;Woof&quot;</code></pre></div>
+<p>With <code>@Override</code> on that method, the compiler reports <code>Sound() in Dog does not override or implement a method from a supertype</code>, and you find the mistake at once.</p>
+<h2 id="overriding-tostring-and-equals">Overriding toString() and equals()</h2>
+<p>Two methods from <code>Object</code> are overridden in almost every real class:</p>
+<div class="code" id="code-4" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">class Student {
+    private String id;
+    private String name;
+
+    Student(String id, String name) { this.id = id; this.name = name; }
+
+    @Override
+    public String toString() {                 // used by println
+        return &quot;Student &quot; + id + &quot;: &quot; + name;
+    }
+
+    @Override
+    public boolean equals(Object o) {          // same values, not same object
+        if (this == o) return true;
+        if (!(o instanceof Student)) return false;
+        Student other = (Student) o;
+        return id.equals(other.id);
+    }
+
+    @Override
+    public int hashCode() { return id.hashCode(); }   // always override with equals
+}
+
+System.out.println(new Student(&quot;S01&quot;, &quot;Nimal&quot;));   // Student S01: Nimal</code></pre></div>
+<p>Both methods are <code>public</code> in <code>Object</code>, so the overriding versions must also be <code>public</code>. Remember the rule: an override cannot be less visible than the original.</p>
+<div class="callout concepts"><p><strong>Remember</strong></p>
+<ul><li>Overriding: the same signature in a subclass; the actual object's version runs.</li><li>Always write <code>@Override</code>.</li><li>Use <code>super.method()</code> to reuse the parent's version inside an override.</li></ul></div>
+</article>
 </main>
 <noscript><p class="noscript">This site needs JavaScript for its menu, search and quizzes. <a href="../index.html">Home page</a></p></noscript>
 <script src="../assets/site-data.js"></script>

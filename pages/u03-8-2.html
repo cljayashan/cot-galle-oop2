@@ -24,7 +24,33 @@ class CardPayment implements Payable {
         System.out.println(&quot;Paid &quot; + amount + &quot; by card&quot;);
     }
 }</code></pre></div>
-<p>Interface methods are <code>public</code> unless declared <code>private</code> (allowed from Java 9), so a class must declare the methods it implements as <code>public</code>. A class can implement <strong>many</strong> interfaces (this is how Java supports multiple inheritance of type). Interfaces can extend other interfaces.</p></article>
+<p>Interface methods are <code>public</code> unless declared <code>private</code> (allowed from Java 9), so a class must declare the methods it implements as <code>public</code>. A class can implement <strong>many</strong> interfaces (this is how Java supports multiple inheritance of type). Interfaces can extend other interfaces.</p>
+<h2 id="what-an-interface-can-contain">What an interface can contain</h2>
+<div class="table-wrap"><table class="data"><thead><tr><th>Member</th><th>Example</th><th>Notes</th></tr></thead><tbody><tr><td>Abstract method</td><td><code>void pay(double amount);</code></td><td><code>public abstract</code> is added automatically</td></tr><tr><td>Constant</td><td><code>double MAX_LIMIT = 100000;</code></td><td>Automatically <code>public static final</code></td></tr><tr><td>Default method (Java 8+)</td><td><code>default void receipt() { ... }</code></td><td>Has a body; implementing classes inherit it and may override it</td></tr><tr><td>Static method (Java 8+)</td><td><code>static boolean isValid(double a) { ... }</code></td><td>Called on the interface: <code>Payable.isValid(500)</code></td></tr><tr><td>Private method (Java 9+)</td><td><code>private void log() { ... }</code></td><td>A helper for the default methods only</td></tr></tbody></table></div>
+<p>An interface <strong>cannot</strong> have instance attributes or constructors, so you can never write <code>new Payable()</code>.</p>
+<h2 id="implementing-an-interface">Implementing an interface</h2>
+<p>A class that implements an interface makes a promise: "I provide every abstract method in this interface". If it leaves one out, it does not compile (unless the class is abstract). In the example, <code>CardPayment</code> provides <code>pay()</code>, and it inherits <code>receipt()</code> from the default method without writing it.</p>
+<h2 id="interfaces-as-types">Interfaces as types</h2>
+<p>Just like an abstract class, an interface can be used as the type of a variable, an array or a parameter:</p>
+<div class="code" id="code-2" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">class CashPayment implements Payable {
+    public void pay(double amount) {
+        System.out.println(&quot;Paid &quot; + amount + &quot; in cash&quot;);
+    }
+}
+
+Payable[] payments = { new CardPayment(), new CashPayment() };
+for (Payable p : payments) {
+    p.pay(1500);        // each class&#x27;s own pay() runs
+    p.receipt();        // the default method
+}</code></pre></div>
+<p>Code that uses <code>Payable</code> works with any class that implements it, including classes that have nothing else in common.</p>
+<h2 id="one-class-many-interfaces">One class, many interfaces</h2>
+<p>A class can extend one class <strong>and</strong> implement several interfaces: <code>class Duck extends Animal implements Flyable, Swimmable</code>. One interface can also extend others: <code>interface SmartDevice extends Chargeable, Connectable { }</code>.</p>
+<h3 class="sub-head">Interfaces you will meet in Java</h3>
+<ul><li><code>Comparable&lt;T&gt;</code>: provides <code>compareTo()</code>, so objects can be sorted.</li><li><code>Runnable</code>: provides <code>run()</code>, for code that runs in a thread.</li><li><code>AutoCloseable</code>: provides <code>close()</code>, used by try-with-resources (see <a class="xref" href="u03-1-5.html">3.1.5</a>).</li><li><code>List</code>, <code>Set</code> and <code>Map</code>: the collections, which are implemented by <code>ArrayList</code>, <code>HashSet</code> and <code>HashMap</code>.</li></ul>
+<div class="callout concepts"><p><strong>Remember</strong></p>
+<ul><li>An interface is a contract: what a class can do, not how.</li><li>Interface methods are public, so implementing methods must be <code>public</code>.</li><li>A class can implement many interfaces; an interface type can refer to any implementing object.</li></ul></div>
+</article>
 </main>
 <noscript><p class="noscript">This site needs JavaScript for its menu, search and quizzes. <a href="../index.html">Home page</a></p></noscript>
 <script src="../assets/site-data.js"></script>

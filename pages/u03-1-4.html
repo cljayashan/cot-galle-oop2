@@ -11,6 +11,10 @@
 <main class="content" id="content">
 <header class="page-head"><div class="eyebrow">Unit 3 · OOP Concepts</div><h1><span class="num">3.1.4</span>The this keyword and constructors</h1></header><article class="prose"><h2 id="the-this-keyword">The this keyword</h2>
 <p><code>this</code> refers to the current object: the object whose method or constructor is running. It is used to separate an attribute from a parameter with the same name, as shown in the constructor below.</p>
+
+<p>Why is it needed? Inside the constructor below, the parameter <code>name</code> and the attribute <code>name</code> have the same name. Java always uses the <em>nearest</em> declaration, so a plain <code>name</code> means the parameter: the parameter <strong>shadows</strong> the attribute. <code>this.name</code> means "the name attribute of this object". Without <code>this</code>, <code>name = name;</code> would just copy the parameter to itself, and the attribute would stay <code>null</code>.</p>
+<p><code>this</code> has three common uses:</p>
+<ol><li><strong>To tell an attribute from a parameter</strong>: <code>this.name = name;</code></li><li><strong>To call another constructor of the same class</strong>: <code>this("Unknown", 0);</code> (see below).</li><li><strong>To pass the current object to another method</strong>: for example <code>library.register(this);</code> inside a Member method.</li></ol>
 <h2 id="constructors">Constructors</h2>
 <p>A <strong>constructor</strong> is a special method that runs automatically when an object is created. It initialises the attributes.</p>
 <p>Rules: the name equals the class name; it has no return type; it can take parameters.</p>
@@ -37,7 +41,29 @@ Student b = new Student();            // Unknown, 0</code></pre></div>
 <div class="code" id="code-3" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">Student(Student other) {
     this.name = other.name;
     this.marks = other.marks;
-}</code></pre></div></article>
+}</code></pre></div>
+<h2 id="what-a-constructor-really-does">What a constructor really does</h2>
+<p>When Java runs <code>new Student("Nimal", 80)</code>:</p>
+<ol><li>Memory for a new Student object is set aside on the heap, and every attribute gets its default value (<code>null</code> and <code>0</code>).</li><li>The matching constructor runs: the one whose parameter list matches the arguments (a <code>String</code> and an <code>int</code>).</li><li>The constructor's body sets <code>name</code> to "Nimal" and <code>marks</code> to 80.</li><li><code>new</code> gives back a reference to the finished object, which is stored in the variable.</li></ol>
+<p>A constructor guarantees that an object starts in a <strong>valid state</strong>. Without one, every programmer who creates a Student must remember to set every attribute; with one, they cannot forget.</p>
+<h2 id="constructor-chaining-with-this">Constructor chaining with this(...)</h2>
+<p>When several constructors share work, one can call another with <code>this(...)</code>. This avoids repeating code:</p>
+<div class="code" id="code-4" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">Student(String name, int marks) {
+    this.name = name;
+    this.marks = marks;
+}
+
+Student() {
+    this(&quot;Unknown&quot;, 0);    // reuse the two-parameter constructor
+}</code></pre></div>
+<p><code>this(...)</code> must be the <strong>first</strong> statement in the constructor. Now any check you add later (for example, that marks is between 0 and 100) only has to be written once.</p>
+<h2 id="the-copy-constructor-explained">The copy constructor explained</h2>
+<p><code>new Student(a)</code> creates a <strong>new, separate</strong> object with the same values as <code>a</code>. Compare this with <code>Student b = a;</code>, which creates no new object at all. With the copy constructor, changing <code>b.marks</code> afterwards does not affect <code>a</code>.</p>
+<div class="callout warn"><p><strong>Common mistake:</strong> writing a return type on a constructor, such as <code>void Student() { ... }</code>. The compiler accepts it, but it is now an ordinary <em>method</em> named Student, not a constructor, so it never runs when an object is created.</p></div>
+<div class="callout warn"><p><strong>Common mistake:</strong> writing only <code>Student(String name, int marks)</code> and then trying <code>new Student()</code>. This fails to compile, because once you write any constructor Java no longer supplies the default one. Add a no-argument constructor yourself if you need it.</p></div>
+<div class="callout concepts"><p><strong>Remember</strong></p>
+<ul><li>A constructor has the class's name and no return type; it runs once, when <code>new</code> creates the object.</li><li><code>this</code> means the current object; <code>this.name</code> is the attribute, plain <code>name</code> is the parameter.</li><li><code>this(...)</code> calls another constructor of the same class and must come first.</li></ul></div>
+</article>
 </main>
 <noscript><p class="noscript">This site needs JavaScript for its menu, search and quizzes. <a href="../index.html">Home page</a></p></noscript>
 <script src="../assets/site-data.js"></script>

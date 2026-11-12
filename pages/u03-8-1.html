@@ -37,7 +37,26 @@ class PartTime extends Employee {
 // Employee e = new Employee(&quot;x&quot;);   // ERROR: abstract class
 Employee e = new PartTime(&quot;Sunil&quot;, 40, 500);
 e.display();</code></pre></div>
-<p>Use an abstract class when subclasses are <strong>closely related</strong> and share some code (a common base) but must each fill in specific behaviour.</p></article>
+<p>Use an abstract class when subclasses are <strong>closely related</strong> and share some code (a common base) but must each fill in specific behaviour.</p>
+<h2 id="rules-for-abstract-classes">Rules for abstract classes</h2>
+<ul><li>An abstract class is declared with <code>abstract class Name</code>. You cannot write <code>new Name(...)</code>.</li><li>An abstract method has <code>abstract</code> and ends with a semicolon instead of a body: <code>abstract double calculateSalary();</code>.</li><li>If a class contains even one abstract method, the class itself <strong>must</strong> be declared abstract.</li><li>A subclass must either implement <strong>every</strong> abstract method, or be declared abstract itself.</li><li>An abstract class can have constructors, attributes, concrete methods and static members, just like any class. Its constructors run when a subclass object is created, through <code>super(...)</code>.</li><li>An abstract method cannot be <code>private</code>, <code>static</code> or <code>final</code>, because all three would stop a subclass from overriding it.</li></ul>
+<h2 id="walking-through-the-employee-example">Walking through the Employee example</h2>
+<ul><li><code>Employee</code> contains what every employee shares: a <code>name</code>, a constructor that sets it, and a <code>display()</code> method.</li><li>It cannot know how to calculate a salary, because full-time and part-time staff are paid differently, so <code>calculateSalary()</code> is abstract.</li><li><code>display()</code> is concrete, but it <strong>calls</strong> the abstract method. When <code>e.display()</code> runs for a PartTime object, <code>calculateSalary()</code> runs PartTime's version: 40 × 500 = 20000. The output is <code>Sunil earns 20000.0</code>.</li></ul>
+<p>This pattern, where a general method in the parent calls steps that the children fill in, is called the <strong>template method</strong> pattern. The parent fixes the outline and the children supply the details.</p>
+<h2 id="abstract-types-as-references">Abstract types as references</h2>
+<p>You cannot create an Employee, but you can have Employee <strong>variables</strong>, arrays and parameters:</p>
+<div class="code" id="code-2" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">Employee[] staff = {
+    new FullTime(&quot;Kamala&quot;, 85000),
+    new PartTime(&quot;Sunil&quot;, 40, 500)
+};
+double payroll = 0;
+for (Employee e : staff) payroll += e.calculateSalary();
+System.out.println(payroll);    // 105000.0</code></pre></div>
+<p>This is polymorphism again, and now it is safe: the compiler guarantees that every kind of Employee has a real <code>calculateSalary()</code>.</p>
+<div class="callout warn"><p><strong>Common mistake:</strong> forgetting to implement one of the abstract methods in a subclass. The compiler reports <code>PartTime is not abstract and does not override abstract method calculateSalary() in Employee</code>. Either add the method, or mark the subclass abstract too.</p></div>
+<div class="callout concepts"><p><strong>Remember</strong></p>
+<ul><li>Abstract class: cannot be instantiated; it shares code and leaves some methods for the subclasses to complete.</li><li>An abstract method has no body; concrete subclasses must override it.</li><li>Use abstract types for variables, arrays and parameters.</li></ul></div>
+</article>
 </main>
 <noscript><p class="noscript">This site needs JavaScript for its menu, search and quizzes. <a href="../index.html">Home page</a></p></noscript>
 <script src="../assets/site-data.js"></script>

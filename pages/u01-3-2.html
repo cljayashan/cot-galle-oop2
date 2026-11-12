@@ -19,6 +19,8 @@
   END IF
   PRINT largest
 END</code></pre></div>
+
+<p><strong>How it works:</strong> <code>IF ... ELSE ... END IF</code> gives exactly two paths. The indentation shows which line belongs to which path, and <code>END IF</code> shows where the selection ends, so <code>PRINT largest</code> runs whichever path was taken. Compare this with the flowchart in <a class="xref" href="u01-2-2.html">1.2.2</a>: the diamond became <code>IF</code>, and the point where the two paths join became <code>END IF</code>.</p>
 <h2 id="example-2-sum-of-1-to-n">Example 2: Sum of 1 to N</h2>
 <div class="code" id="code-2" data-lang="pseudo"><div class="code-head"><span class="lang lang-pseudo">Pseudocode</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-pseudo">BEGIN
   READ n
@@ -28,6 +30,8 @@ END</code></pre></div>
   END FOR
   PRINT total
 END</code></pre></div>
+
+<p><strong>How it works:</strong> a <code>FOR</code> loop is used because the number of passes (n) is known before the loop starts. The FOR line does the work of three separate steps in the flowchart version: it sets <code>i</code> to 1, tests <code>i &lt;= n</code> before each pass, and adds 1 to <code>i</code> after each pass. <code>total</code> is an accumulator: it must be set to 0 <em>before</em> the loop. If it were set inside the loop it would be reset on every pass.</p>
 <h2 id="example-3-grade-classification-nested-selection">Example 3: Grade classification (nested selection)</h2>
 <div class="code" id="code-3" data-lang="pseudo"><div class="code-head"><span class="lang lang-pseudo">Pseudocode</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-pseudo">BEGIN
   READ marks
@@ -41,6 +45,9 @@ END</code></pre></div>
     PRINT &quot;F&quot;
   END IF
 END</code></pre></div>
+
+<p><strong>How it works:</strong> <code>ELSE IF</code> chains several conditions together. They are tested from top to bottom and the <strong>first</strong> true condition wins; the rest are skipped. That is why the bands are tested from the highest down: when the test <code>marks &gt;= 65</code> is reached, we already know that marks is below 75. The final <code>ELSE</code> catches every value that failed all the tests above it.</p>
+<div class="callout warn"><p><strong>Order matters:</strong> if you tested <code>marks &gt;= 50</code> first, a mark of 90 would print "C", because 90 is also 50 or more. Always put the most restrictive condition first.</p></div>
 <h2 id="example-4-reading-until-a-sentinel-value">Example 4: Reading until a sentinel value</h2>
 <div class="code" id="code-4" data-lang="pseudo"><div class="code-head"><span class="lang lang-pseudo">Pseudocode</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-pseudo">BEGIN
   total = 0
@@ -51,6 +58,8 @@ END</code></pre></div>
   END WHILE
   PRINT total
 END</code></pre></div>
+
+<p><strong>How it works:</strong> a <code>WHILE</code> loop is used because we do not know in advance how many numbers the user will enter. The value 0 is the <strong>sentinel</strong>: a special value that means "no more data". Note the pattern, called a <em>priming read</em>: read once before the loop, then read again as the <strong>last</strong> step of the body. This way the sentinel is tested before it can be added to the total.</p>
 <h2 id="example-5-using-a-procedure">Example 5: Using a procedure</h2>
 <div class="code" id="code-5" data-lang="pseudo"><div class="code-head"><span class="lang lang-pseudo">Pseudocode</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-pseudo">PROCEDURE isPrime(n)
   IF n &lt; 2 THEN RETURN false
@@ -59,7 +68,14 @@ END</code></pre></div>
   END FOR
   RETURN true
 END PROCEDURE</code></pre></div>
-<div class="callout tip"><p><strong>Tip:</strong> <code>isPrime</code> only needs to test divisors up to the square root of n: if n has a divisor larger than √n it also has one smaller than √n. Writing the loop as <code>WHILE d * d &lt;= n</code> gives the same answers with far fewer steps for large numbers.</p></div></article>
+<div class="callout tip"><p><strong>Tip:</strong> <code>isPrime</code> only needs to test divisors up to the square root of n: if n has a divisor larger than √n it also has one smaller than √n. Writing the loop as <code>WHILE d * d &lt;= n</code> gives the same answers with far fewer steps for large numbers.</p></div>
+<p><strong>How it works:</strong> a procedure is a named block of steps. It receives a value through its <strong>parameter</strong> (<code>n</code>) and sends a result back with <code>RETURN</code>. As soon as a <code>RETURN</code> runs, the procedure ends, so the loop stops at the first divisor it finds. If no divisor is found, the loop finishes and <code>RETURN true</code> runs. Numbers below 2 are not prime, so they are rejected at the start.</p>
+<p>Another part of the algorithm can now use it like this:</p>
+<div class="code" id="code-6" data-lang="pseudo"><div class="code-head"><span class="lang lang-pseudo">Pseudocode</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-pseudo">FOR k = 1 TO 20 DO
+  IF isPrime(k) THEN PRINT k
+END FOR</code></pre></div>
+<p>This prints 2, 3, 5, 7, 11, 13, 17 and 19. Procedures make algorithms shorter, easier to read and easier to test, because each procedure can be checked on its own. In Java, procedures become <strong>methods</strong> (see <a class="xref" href="u03-1-2.html">3.1.2</a>).</p>
+</article>
 </main>
 <noscript><p class="noscript">This site needs JavaScript for its menu, search and quizzes. <a href="../index.html">Home page</a></p></noscript>
 <script src="../assets/site-data.js"></script>

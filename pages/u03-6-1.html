@@ -9,8 +9,29 @@
 </head>
 <body data-page="u03-6-1.html" data-root="../">
 <main class="content" id="content">
-<header class="page-head"><div class="eyebrow">Unit 3 · OOP Concepts</div><h1><span class="num">3.6.1</span>Compile-time and run-time polymorphism</h1></header><article class="prose"><div class="table-wrap"><table class="data"><thead><tr><th>Kind</th><th>Also called</th><th>How achieved</th><th>Decided</th></tr></thead><tbody><tr><td>Compile-time</td><td>Static binding</td><td>Method overloading</td><td>By the compiler, from the arguments</td></tr><tr><td>Run-time</td><td>Dynamic binding</td><td>Method overriding</td><td>By the JVM, from the actual object</td></tr></tbody></table></div>
-<p>Overloading was covered in <a class="xref" href="u03-1-6.html">3.1.6</a>; overriding in <a class="xref" href="u03-5-4.html">3.5.4</a>.</p></article>
+<header class="page-head"><div class="eyebrow">Unit 3 · OOP Concepts</div><h1><span class="num">3.6.1</span>Compile-time and run-time polymorphism</h1></header><article class="prose">
+<p>Polymorphism comes in two forms. The difference is <strong>when</strong> Java decides which method will run: while the code is being compiled, or while the program is running.</p>
+<div class="table-wrap"><table class="data"><thead><tr><th>Kind</th><th>Also called</th><th>How achieved</th><th>Decided</th></tr></thead><tbody><tr><td>Compile-time</td><td>Static binding</td><td>Method overloading</td><td>By the compiler, from the arguments</td></tr><tr><td>Run-time</td><td>Dynamic binding</td><td>Method overriding</td><td>By the JVM, from the actual object</td></tr></tbody></table></div>
+<p>Overloading was covered in <a class="xref" href="u03-1-6.html">3.1.6</a>; overriding in <a class="xref" href="u03-5-4.html">3.5.4</a>.</p>
+<h2 id="compile-time-polymorphism-overloading">Compile-time polymorphism (overloading)</h2>
+<div class="code" id="code-1" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">void print(int x)    { System.out.println(&quot;int: &quot; + x); }
+void print(String s) { System.out.println(&quot;String: &quot; + s); }
+
+print(5);        // the compiler picks print(int)
+print(&quot;Hello&quot;);  // the compiler picks print(String)</code></pre></div>
+<p>The compiler can see the argument types in the source code, so it fixes the choice before the program ever runs. Nothing about the choice can change at run time. It is called <strong>static binding</strong> because it is fixed.</p>
+<h2 id="run-time-polymorphism-overriding">Run-time polymorphism (overriding)</h2>
+<div class="code" id="code-2" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">Animal a;
+if (userChoice == 1) a = new Dog();
+else                 a = new Cat();
+a.sound();       // Woof or Meow: only known while the program runs</code></pre></div>
+<p>Here the compiler cannot know which object <code>a</code> will refer to, because it depends on the user's choice. All the compiler checks is that <code>Animal</code> has a <code>sound()</code> method. When the line runs, the JVM looks at the actual object and calls its version. This is <strong>dynamic binding</strong>.</p>
+<h3 class="sub-head">What is not polymorphic</h3>
+<p>Only <strong>instance methods</strong> that can be overridden use dynamic binding. These are always decided at compile time, from the variable's declared type:</p>
+<ul><li><code>static</code> methods (they belong to a class, not to an object);</li><li><code>private</code> methods (they cannot be seen, and so cannot be overridden);</li><li><code>final</code> methods (they cannot be overridden);</li><li>attributes: if a subclass declares an attribute with the same name, the variable's type decides which one you get. This is one more reason to keep attributes private.</li></ul>
+<div class="callout concepts"><p><strong>Remember</strong></p>
+<ul><li>Overloading: same name, different parameters, chosen by the compiler.</li><li>Overriding: same signature in a subclass, chosen by the JVM from the actual object.</li><li>The declared type decides what you may call; the actual object decides which overridden version runs.</li></ul></div>
+</article>
 </main>
 <noscript><p class="noscript">This site needs JavaScript for its menu, search and quizzes. <a href="../index.html">Home page</a></p></noscript>
 <script src="../assets/site-data.js"></script>

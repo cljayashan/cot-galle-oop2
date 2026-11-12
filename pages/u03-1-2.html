@@ -27,7 +27,23 @@
         else return &quot;F&quot;;
     }
 }</code></pre></div>
-<p>A method has a <strong>return type</strong> (<code>void</code> means it returns nothing), a <strong>name</strong>, a <strong>parameter list</strong> and a <strong>body</strong>.</p></article>
+<p>A method has a <strong>return type</strong> (<code>void</code> means it returns nothing), a <strong>name</strong>, a <strong>parameter list</strong> and a <strong>body</strong>.</p>
+<h2 id="attributes-in-detail">Attributes in detail</h2>
+<p>An attribute is declared inside the class but <strong>outside</strong> every method. Every object gets its own copy, so two <code>Student</code> objects each have their own <code>name</code> and <code>marks</code>. If you do not give an attribute a value, Java gives it a <strong>default value</strong>:</p>
+<div class="table-wrap"><table class="data"><thead><tr><th>Attribute type</th><th>Default value</th></tr></thead><tbody><tr><td><code>int</code>, <code>long</code>, <code>short</code>, <code>byte</code></td><td><code>0</code></td></tr><tr><td><code>double</code>, <code>float</code></td><td><code>0.0</code></td></tr><tr><td><code>boolean</code></td><td><code>false</code></td></tr><tr><td><code>char</code></td><td><code>'\u0000'</code> (the null character)</td></tr><tr><td>Any object type, such as <code>String</code></td><td><code>null</code> (no object)</td></tr></tbody></table></div>
+<p><strong>Local variables</strong> (variables declared inside a method) do <em>not</em> get default values. Using one before you give it a value is a compile error: <code>variable total might not have been initialized</code>.</p>
+<h3 class="sub-head">Four kinds of variable</h3>
+<div class="table-wrap"><table class="data"><thead><tr><th>Kind</th><th>Declared</th><th>Belongs to</th><th>Lives as long as</th></tr></thead><tbody><tr><td>Instance variable (attribute)</td><td>In the class, outside methods</td><td>Each object</td><td>The object</td></tr><tr><td>Static variable</td><td>In the class, with <code>static</code></td><td>The class (shared)</td><td>The program</td></tr><tr><td>Local variable</td><td>Inside a method</td><td>That method call</td><td>The method call</td></tr><tr><td>Parameter</td><td>In the method's brackets</td><td>That method call</td><td>The method call</td></tr></tbody></table></div>
+<h2 id="methods-in-detail">Methods in detail</h2>
+<div class="code" id="code-2" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">String getGrade()                    // return type String, no parameters
+void setMarks(int newMarks)          // returns nothing, one parameter
+double average(int a, int b, int c)  // returns a double, three parameters</code></pre></div>
+<ul><li>The <strong>return type</strong> says what kind of value the method sends back. A method with a return type other than <code>void</code> must end every path with a <code>return</code> statement that gives a value of that type.</li><li>The <strong>parameters</strong> are the inputs that the method needs. The values you pass when you call it are called <strong>arguments</strong>: in <code>average(70, 80, 90)</code>, <code>a</code>, <code>b</code> and <code>c</code> are the parameters, and 70, 80 and 90 are the arguments.</li><li>The <strong>name and parameter list</strong> together are called the method's <strong>signature</strong>.</li><li><code>return</code> ends the method immediately. That is why <code>getGrade()</code> above can use <code>if ... return</code> without nested <code>else</code> blocks.</li></ul>
+<p>Inside a method you can use the object's attributes directly. <code>display()</code> uses <code>name</code> and <code>marks</code> without receiving them as parameters, because they belong to the object the method was called on.</p>
+<div class="callout example"><p><strong>Getters and display methods:</strong> a method that returns a value (such as <code>getGrade()</code>) lets other code <em>use</em> the result, for example to count how many students got an A. A method that only prints (such as <code>display()</code>) is useful for output, but its result cannot be used in a calculation. Prefer methods that return values, and print in one place.</p></div>
+<div class="callout concepts"><p><strong>Remember</strong></p>
+<ul><li>Attributes hold the state of each object; methods define the behaviour shared by all objects of the class.</li><li>Attributes get default values; local variables do not.</li><li>Parameters are declared in the method; arguments are the values passed when calling it.</li></ul></div>
+</article>
 </main>
 <noscript><p class="noscript">This site needs JavaScript for its menu, search and quizzes. <a href="../index.html">Home page</a></p></noscript>
 <script src="../assets/site-data.js"></script>

@@ -9,7 +9,9 @@
 </head>
 <body data-page="u03-1-5.html" data-root="../">
 <main class="content" id="content">
-<header class="page-head"><div class="eyebrow">Unit 3 · OOP Concepts</div><h1><span class="num">3.1.5</span>Destructors and releasing resources</h1></header><article class="prose"><p>A <strong>destructor</strong> is a method that runs when an object is destroyed, to release resources (files, network connections, memory).</p>
+<header class="page-head"><div class="eyebrow">Unit 3 · OOP Concepts</div><h1><span class="num">3.1.5</span>Destructors and releasing resources</h1></header><article class="prose">
+<h2 id="what-a-destructor-is">What a destructor is</h2>
+<p>A <strong>destructor</strong> is a method that runs when an object is destroyed, to release resources (files, network connections, memory).</p>
 <ul><li><strong>C++</strong> has destructors written as <code>~ClassName()</code>, and they run when the object goes out of scope or is deleted.</li><li><strong>Java and Python</strong> have no destructors in the C++ sense. Memory is reclaimed automatically by the garbage collector (see <a class="xref" href="u03-2-2.html">3.2.2</a>). To release resources such as files, Java uses try-with-resources and the <code>AutoCloseable</code> interface, or an explicit <code>close()</code> method. The old <code>finalize()</code> method is deprecated and must not be used.</li></ul>
 <div class="code" id="code-1" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">class Report implements AutoCloseable {
     Report() { System.out.println(&quot;Report opened&quot;); }
@@ -36,7 +38,22 @@ int main() {
     Report r;                          // constructor runs
     cout &lt;&lt; &quot;Working...&quot; &lt;&lt; endl;
     return 0;
-}                                      // r goes out of scope: destructor runs</code></pre></div></article>
+}                                      // r goes out of scope: destructor runs</code></pre></div>
+<h2 id="why-releasing-resources-matters">Why releasing resources matters</h2>
+<p>Memory is not the only thing an object can hold. Objects often hold <strong>resources</strong> that belong to the operating system or to another program: an open file, a database connection, a network socket or a printer. There is only a limited number of these. If a program opens files and never closes them, it eventually cannot open any more. A database server may refuse new connections, and data written to a file may never actually be saved to disk.</p>
+<p>The garbage collector frees memory, but you cannot know <strong>when</strong> it will run (see <a class="xref" href="u03-2-2.html">3.2.2</a>). Waiting for it to close a file is not good enough. So in Java you close resources yourself, at a moment you choose.</p>
+<h2 id="how-try-with-resources-works">How try-with-resources works</h2>
+<div class="code" id="code-3" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">try (Report r = new Report()) {   // the resource is opened here
+    r.write();
+}                                  // r.close() is called here, automatically</code></pre></div>
+<ul><li>The class must implement the <code>AutoCloseable</code> interface, which means it has a <code>close()</code> method.</li><li>When the <code>try</code> block ends, Java calls <code>close()</code> <strong>automatically</strong>: whether the block finishes normally, returns early or throws an exception.</li><li>You can open several resources in one <code>try (...)</code>. They are closed in the reverse order to the one they were opened in.</li></ul>
+<p>Before Java 7, programmers had to call <code>close()</code> in a <code>finally</code> block. That approach still works, but it is longer and easy to get wrong.</p>
+<h2 id="c-destructors-and-raii">C++ destructors and RAII</h2>
+<p>In C++, a destructor runs at an exact, predictable moment: when a local object goes out of scope at the closing <code>}</code>, or when <code>delete</code> is used on an object created with <code>new</code>. C++ programmers use this to tie a resource to an object's lifetime: the constructor opens the resource and the destructor closes it. This idea is called <strong>RAII</strong> (Resource Acquisition Is Initialisation). Java's try-with-resources gives the same safety in a different way.</p>
+<div class="table-wrap"><table class="data"><thead><tr><th>Language</th><th>Memory freed by</th><th>Resources released by</th></tr></thead><tbody><tr><td>C++</td><td>The programmer (<code>delete</code>) or automatically at the end of scope</td><td>The destructor <code>~ClassName()</code></td></tr><tr><td>Java</td><td>The garbage collector</td><td><code>close()</code>, usually through try-with-resources</td></tr><tr><td>Python</td><td>Automatic (reference counting and a garbage collector)</td><td><code>with</code> statements and <code>close()</code></td></tr></tbody></table></div>
+<div class="callout concepts"><p><strong>Remember</strong></p>
+<ul><li>Java has no destructors; the garbage collector frees memory at a time you cannot predict.</li><li>Release files, connections and other resources yourself, with <code>close()</code> or try-with-resources.</li><li>In C++, a destructor runs automatically when an object goes out of scope or is deleted.</li></ul></div>
+</article>
 </main>
 <noscript><p class="noscript">This site needs JavaScript for its menu, search and quizzes. <a href="../index.html">Home page</a></p></noscript>
 <script src="../assets/site-data.js"></script>

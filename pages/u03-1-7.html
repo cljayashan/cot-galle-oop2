@@ -11,6 +11,9 @@
 <main class="content" id="content">
 <header class="page-head"><div class="eyebrow">Unit 3 · OOP Concepts</div><h1><span class="num">3.1.7</span>Static members and a complete program</h1></header><article class="prose"><h2 id="static-vs-instance-members-brief-preview">Static vs instance members (brief preview)</h2>
 <p>An <strong>instance</strong> member belongs to each object. A <strong>static</strong> member belongs to the class and is shared by all objects (covered fully in <a class="xref" href="u03-3-2.html">3.3.2</a>).</p>
+
+<div class="table-wrap"><table class="data"><thead><tr><th>Instance member</th><th>Static member</th></tr></thead><tbody><tr><td>One copy per object</td><td>One copy for the whole class</td></tr><tr><td>Used through an object: <code>b1.show()</code></td><td>Used through the class: <code>Math.sqrt(16)</code></td></tr><tr><td>Can use the object's attributes and <code>this</code></td><td>Cannot use instance attributes or <code>this</code> directly</td></tr><tr><td>Example: each book's <code>title</code></td><td>Example: a counter of how many books exist</td></tr></tbody></table></div>
+<p><code>main</code> is static because Java must be able to call it <strong>before</strong> any object exists. That is also why <code>main</code> cannot call <code>show()</code> directly: it must first create an object (<code>b1</code>) and then call <code>b1.show()</code>.</p>
 <h2 id="worked-example-complete-program">Worked example: Complete program</h2>
 <div class="code" id="code-1" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">class Book {
     String title;
@@ -37,7 +40,14 @@ public class Main {
         b1.show();
         System.out.println(b2.priceWithDiscount(10));  // 3150.0
     }
-}</code></pre></div></article>
+}</code></pre></div>
+<h2 id="walking-through-the-program">Walking through the program</h2>
+<ol><li>Java starts at <code>main</code>. No Book objects exist yet.</li><li><code>new Book("Java Basics", 2000)</code> creates the first object. The constructor copies the arguments into the attributes, using <code>this</code> to tell them apart from the parameters. The reference is stored in <code>b1</code>.</li><li>The same happens for <code>b2</code>, which gets its own, separate <code>title</code> and <code>price</code>.</li><li><code>b1.show()</code> runs <code>show()</code> <em>for b1</em>, so it prints <code>Java Basics : Rs. 2000.0</code>. (<code>price</code> is a <code>double</code>, so 2000 is shown as 2000.0.)</li><li><code>b2.priceWithDiscount(10)</code> works out 3500 − (3500 × 10 / 100) = 3150.0 and <strong>returns</strong> it. <code>println</code> then prints the returned value.</li></ol>
+<p>Notice the two styles of method: <code>show()</code> prints and returns nothing (<code>void</code>), while <code>priceWithDiscount()</code> returns a value and lets the caller decide what to do with it, here print it.</p>
+<h2 id="where-the-code-goes">Where the code goes</h2>
+<p>In Java, each <code>public</code> class must be in a file with the same name: <code>public class Main</code> goes in <code>Main.java</code>. A file can contain other, non-public classes, which is why <code>Book</code> can sit in the same file here. In real projects, put each class in its own file (<code>Book.java</code>, <code>Main.java</code>). Every program needs exactly one starting point: <code>public static void main(String[] args)</code>.</p>
+<div class="callout tryit"><p><strong>Try it:</strong> add a third book, call <code>show()</code> on it, then add a method <code>boolean isExpensive()</code> that returns true when the price is more than 3000. Print the result for each book.</p></div>
+</article>
 </main>
 <noscript><p class="noscript">This site needs JavaScript for its menu, search and quizzes. <a href="../index.html">Home page</a></p></noscript>
 <script src="../assets/site-data.js"></script>

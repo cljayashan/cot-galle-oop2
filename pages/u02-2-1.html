@@ -13,9 +13,44 @@
 <ul><li><strong>Encapsulation</strong> – bundle data with methods and hide the details.</li><li><strong>Abstraction</strong> – show only what is necessary.</li><li><strong>Inheritance</strong> – a new class reuses an existing class.</li><li><strong>Polymorphism</strong> – one interface, many forms.</li></ul>
 <figure class="fig"><svg viewBox="0 0 720 320" role="img" aria-label="The four pillars of OOP" xmlns="http://www.w3.org/2000/svg" style="max-width:720px"><polygon points="360.0,18.0 690.0,92.0 30.0,92.0" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2" stroke-linejoin="round"/><text class="t" x="360" y="76" font-family="'Segoe UI', Arial, sans-serif" font-size="18" fill="#4f46e5" text-anchor="middle" font-weight="700">Object-Oriented Programming</text><rect x="52" y="100" width="130" height="150" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text class="t" x="117" y="160" font-family="'Segoe UI', Arial, sans-serif" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700">Encapsulation</text><text class="t" x="117" y="184" font-family="'Segoe UI', Arial, sans-serif" font-size="12" fill="#1e293b" text-anchor="middle">hide the data</text><rect x="214" y="100" width="130" height="150" rx="6" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/><text class="t" x="279" y="160" font-family="'Segoe UI', Arial, sans-serif" font-size="14" fill="#0d9488" text-anchor="middle" font-weight="700">Abstraction</text><text class="t" x="279" y="184" font-family="'Segoe UI', Arial, sans-serif" font-size="12" fill="#1e293b" text-anchor="middle">show essentials</text><rect x="376" y="100" width="130" height="150" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text class="t" x="441" y="160" font-family="'Segoe UI', Arial, sans-serif" font-size="14" fill="#7c3aed" text-anchor="middle" font-weight="700">Inheritance</text><text class="t" x="441" y="184" font-family="'Segoe UI', Arial, sans-serif" font-size="12" fill="#1e293b" text-anchor="middle">reuse a class</text><rect x="538" y="100" width="130" height="150" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/><text class="t" x="603" y="160" font-family="'Segoe UI', Arial, sans-serif" font-size="14" fill="#ea580c" text-anchor="middle" font-weight="700">Polymorphism</text><text class="t" x="603" y="184" font-family="'Segoe UI', Arial, sans-serif" font-size="12" fill="#1e293b" text-anchor="middle">one call, many forms</text><rect x="30" y="258" width="660" height="46" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="2"/><text class="t" x="360" y="287" font-family="'Segoe UI', Arial, sans-serif" font-size="16" fill="#1e293b" text-anchor="middle" font-weight="700">Classes and objects</text></svg><figcaption>The four pillars of object-oriented programming rest on classes and objects</figcaption></figure>
 <p><a class="xref" href="u03.html">Unit 3</a> teaches each in detail.</p>
+
+<h3 class="sub-head">Each pillar in one paragraph</h3>
+<p><strong>Encapsulation</strong> puts the data and the methods that work on it together in one class, and hides the data behind those methods. A <code>BankAccount</code> keeps its <code>balance</code> private; you can only change it by calling <code>deposit()</code> or <code>withdraw()</code>, which check every change. <em>Learn more in <a class="xref" href="u03-4.html">3.4</a>.</em></p>
+<p><strong>Abstraction</strong> means showing only what the user of an object needs and hiding the details. When you call <code>account.withdraw(500)</code> you do not need to know how the bank records the transaction. You only need to know what the method does. <em>Learn more in <a class="xref" href="u03-7.html">3.7</a> and <a class="xref" href="u03-8.html">3.8</a>.</em></p>
+<p><strong>Inheritance</strong> lets a new class take on the attributes and methods of an existing class and add its own. A <code>SavingsAccount</code> <em>is a</em> <code>BankAccount</code> with interest added, so it reuses all the account code instead of copying it. <em>Learn more in <a class="xref" href="u03-5.html">3.5</a>.</em></p>
+<p><strong>Polymorphism</strong> ("many forms") means one method call can behave differently depending on the object. Calling <code>calculateInterest()</code> on a savings account and on a current account runs a different version for each, but the calling code is the same. <em>Learn more in <a class="xref" href="u03-6.html">3.6</a>.</em></p>
+<h3 class="sub-head">How the pillars work together</h3>
+<p>The pillars are not separate tricks: they support each other. Encapsulation makes each class safe and self-contained. Abstraction decides what each class shows to the outside. Inheritance builds families of related classes. Polymorphism lets code work with the whole family through the general type. A well-designed program uses all four at once.</p>
 <h2 id="worked-example-student-marks-system">Worked example: Student marks system</h2>
 <p><em>Procedural thinking:</em> arrays <code>names[]</code> and <code>marks[]</code>; functions <code>addStudent()</code>, <code>printReport()</code>, <code>calculateAverage()</code>. Adding &quot;grade&quot; means changing arrays and every function.</p>
-<p><em>OOP thinking:</em> a Student class with name, marks, and methods <code>getGrade()</code>, <code>printReport()</code>. Adding grade logic changes only the Student class.</p></article>
+<p><em>OOP thinking:</em> a Student class with name, marks, and methods <code>getGrade()</code>, <code>printReport()</code>. Adding grade logic changes only the Student class.</p>
+<p>Here is a sketch of the OOP version. Everything about a student is in one place:</p>
+<div class="code" id="code-1" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">class Student {
+    private String name;
+    private int marks;
+
+    Student(String name, int marks) {
+        this.name = name;
+        this.marks = marks;
+    }
+
+    String getGrade() {
+        if (marks &gt;= 75) return &quot;A&quot;;
+        if (marks &gt;= 65) return &quot;B&quot;;
+        if (marks &gt;= 50) return &quot;C&quot;;
+        return &quot;F&quot;;
+    }
+
+    void printReport() {
+        System.out.println(name + &quot;: &quot; + marks + &quot; (&quot; + getGrade() + &quot;)&quot;);
+    }
+}</code></pre></div>
+<p>If the grade rules change, you edit <code>getGrade()</code> and nothing else. In the procedural version, the arrays <code>names[]</code> and <code>marks[]</code> must be kept in step by hand: if one function sorts the marks but forgets to sort the names, every report is wrong.</p>
+<h2 id="advantages-and-disadvantages-of-oop">Advantages and disadvantages of OOP</h2>
+<div class="table-wrap"><table class="data"><thead><tr><th>Advantages</th><th>Disadvantages</th></tr></thead><tbody><tr><td>Models real-world things naturally, so the design is easier to discuss</td><td>Takes more planning before you start coding</td></tr><tr><td>Data is protected by encapsulation</td><td>Small programs can become longer than necessary</td></tr><tr><td>Code is reused through inheritance and composition</td><td>Poorly designed class hierarchies are hard to change</td></tr><tr><td>Changes usually stay inside one class</td><td>There are more new ideas to learn at the start</td></tr><tr><td>Teams can work on different classes at the same time</td><td>Can use a little more memory and run a little slower</td></tr></tbody></table></div>
+<div class="callout concepts"><p><strong>Remember</strong></p>
+<ul><li>Encapsulation hides data, abstraction hides complexity, inheritance reuses code, polymorphism lets one call take many forms.</li><li>In OOP, data and the rules about that data live together in one class.</li></ul></div>
+</article>
 </main>
 <noscript><p class="noscript">This site needs JavaScript for its menu, search and quizzes. <a href="../index.html">Home page</a></p></noscript>
 <script src="../assets/site-data.js"></script>

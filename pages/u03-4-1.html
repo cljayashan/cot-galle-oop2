@@ -43,8 +43,39 @@
 }</code></pre></div>
 <p>Naming: <code>getX()</code> and <code>setX()</code>; for boolean values, <code>isX()</code>.</p>
 <p>No <code>setAccountNo()</code> method is provided, so the account number is <strong>read-only</strong>. Encapsulation lets you make an attribute read-only, write-only or validated.</p>
+
+<h3 class="sub-head">Reading the BankAccount class</h3>
+<ul><li><code>accountNo</code> and <code>balance</code> are <code>private</code>, so <code>acc.balance = -500;</code> in another class does not compile.</li><li>The constructor calls <code>setBalance(openingBalance)</code> instead of assigning the attribute directly. This means the <strong>same</strong> validation rule is used for the opening balance and for every later change. The rule is written once.</li><li><code>withdraw()</code> is a better design than a plain setter for a bank: it expresses a real action and checks two rules (the amount must be positive and not more than the balance). Good encapsulated classes offer meaningful operations, not just a getter and a setter for every attribute.</li></ul>
+<h3 class="sub-head">Ways to handle an invalid value</h3>
+<p>The example prints a message and keeps the old value. That is easy to understand, but the calling code never finds out that something went wrong. Larger programs usually either <strong>return</strong> a result that reports success, or <strong>throw an exception</strong> that the caller must deal with:</p>
+<div class="code" id="code-2" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">public boolean withdraw(double amount) {        // report success
+    if (amount &lt;= 0 || amount &gt; balance) return false;
+    balance -= amount;
+    return true;
+}
+
+public void setMarks(int marks) {               // refuse with an exception
+    if (marks &lt; 0 || marks &gt; 100)
+        throw new IllegalArgumentException(&quot;Marks must be 0 to 100&quot;);
+    this.marks = marks;
+}</code></pre></div>
 <h2 id="benefits">Benefits</h2>
-<ul><li><strong>Data protection</strong>: invalid values are rejected.</li><li><strong>Flexibility</strong>: the internal storage can change without breaking other code.</li><li><strong>Maintainability</strong>: rules are written in one place.</li><li><strong>Control</strong>: you decide what is read-only.</li></ul></article>
+<ul><li><strong>Data protection</strong>: invalid values are rejected.</li><li><strong>Flexibility</strong>: the internal storage can change without breaking other code.</li><li><strong>Maintainability</strong>: rules are written in one place.</li><li><strong>Control</strong>: you decide what is read-only.</li></ul>
+<h2 id="encapsulation-and-data-hiding">Encapsulation and data hiding</h2>
+<p>These two terms are often used as if they meant the same thing, but there is a small difference. <strong>Data hiding</strong> is making the data private. <strong>Encapsulation</strong> is the bigger idea: keeping the data <em>and</em> the methods that work on it together in one class, and allowing access only through those methods. Data hiding is the tool; encapsulation is the design.</p>
+<h2 id="making-an-immutable-class">Making an immutable class</h2>
+<p>An object whose state can never change after it is created is called <strong>immutable</strong>. To make one: make every attribute <code>private final</code>, set them all in the constructor, provide getters only, and mark the class <code>final</code> so no subclass can add setters.</p>
+<div class="code" id="code-3" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">public final class Point {
+    private final int x, y;
+    public Point(int x, int y) { this.x = x; this.y = y; }
+    public int getX() { return x; }
+    public int getY() { return y; }
+}</code></pre></div>
+<p>Immutable objects are simple and safe to share, because nobody can change them. <code>String</code> is the best-known immutable class in Java: methods such as <code>toUpperCase()</code> return a <strong>new</strong> String and never change the original.</p>
+<div class="callout warn"><p><strong>Common mistake:</strong> writing a getter that returns a private <em>list</em> or <em>array</em> directly, such as <code>return books;</code>. The caller receives a reference to your private list and can add or remove items without going through your methods. Return a copy instead, for example <code>return new ArrayList&lt;&gt;(books);</code>, or a read-only view.</p></div>
+<div class="callout concepts"><p><strong>Remember</strong></p>
+<ul><li>Private attributes, public methods, and validation inside the methods.</li><li>Write each rule once and reuse it, as the constructor above does by calling the setter.</li><li>No setter means read-only; <code>private final</code> and no setter means it can never change.</li></ul></div>
+</article>
 </main>
 <noscript><p class="noscript">This site needs JavaScript for its menu, search and quizzes. <a href="../index.html">Home page</a></p></noscript>
 <script src="../assets/site-data.js"></script>
