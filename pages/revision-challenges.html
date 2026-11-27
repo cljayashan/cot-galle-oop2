@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R.4 Programming Challenges | Programming and Object-Oriented Programming</title>
+<meta name="description" content="R.4 Programming Challenges. Twenty intermediate challenges: convert pseudocode and flowcharts into Java, and write programs that print patterns.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-page="revision-challenges.html" data-root="../">
+<main class="content" id="content">
+<header class="page-head"><div class="eyebrow">Final Revision and Self-Assessment</div><h1><span class="num">R.4</span>Programming Challenges</h1></header><article class="prose">
+<p class="lead">Twenty intermediate challenges. Attempt each one on paper or in your IDE first, then open <strong>Show model answer</strong>. Patterns must match the spacing exactly.</p>
+<div class="callout tip"><p><strong>Tip:</strong> for every nested loop, name what the outer loop controls (usually the row) and what the inner loop controls (spaces, stars or digits).</p></div>
+<h2 id="pseudo-to-java">A. Pseudocode → Java</h2>
+<h3 class="sub-head">C1. Factorial of N</h3>
+<div class="challenge" id="c1">
+<p>Convert this pseudocode into a complete Java program with a <code>main</code> method. Read <code>n</code> from the user (you may hard-code a sample value for the lab).</p>
+<div class="code" id="code-1" data-lang="pseudo"><div class="code-head"><span class="lang lang-pseudo">Pseudocode</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-pseudo">BEGIN
+  READ n
+  fact = 1
+  FOR i = 1 TO n DO
+    fact = fact * i
+  END FOR
+  PRINT fact
+END</code></pre></div>
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+<div class="code" id="code-2" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">public class Factorial {
+    public static void main(String[] args) {
+        int n = 5;          // sample input
+        int fact = 1;
+        for (int i = 1; i &lt;= n; i++) {
+            fact = fact * i;
+        }
+        System.out.println(fact);   // 120
+    }
+}</code></pre></div>
+<p>Trace: for <code>n = 5</code>, <code>fact</code> becomes 1, 2, 6, 24, 120.</p>
+</div></details></div>
+<h3 class="sub-head">C2. Largest of three numbers</h3>
+<div class="challenge" id="c2">
+<p>Convert the pseudocode into Java. Use nested <code>if</code> or a chain of comparisons.</p>
+<div class="code" id="code-3" data-lang="pseudo"><div class="code-head"><span class="lang lang-pseudo">Pseudocode</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-pseudo">BEGIN
+  READ a, b, c
+  largest = a
+  IF b &gt; largest THEN largest = b
+  IF c &gt; largest THEN largest = c
+  PRINT largest
+END</code></pre></div>
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+<div class="code" id="code-4" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">public class LargestOfThree {
+    public static void main(String[] args) {
+        int a = 4, b = 9, c = 7;
+        int largest = a;
+        if (b &gt; largest) largest = b;
+        if (c &gt; largest) largest = c;
+        System.out.println(largest);   // 9
+    }
+}</code></pre></div>
+<p>Initialise <code>largest</code> to the first value, then compare the rest. Equal values are handled correctly with <code>&gt;</code>.</p>
+</div></details></div>
+<h3 class="sub-head">C3. Prime number test</h3>
+<div class="challenge" id="c3">
+<p>Turn this pseudocode into a Java method <code>boolean isPrime(int n)</code> and call it from <code>main</code>.</p>
+<div class="code" id="code-5" data-lang="pseudo"><div class="code-head"><span class="lang lang-pseudo">Pseudocode</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-pseudo">PROCEDURE isPrime(n)
+  IF n &lt; 2 THEN RETURN false
+  FOR d = 2 TO n - 1 DO
+    IF n MOD d = 0 THEN RETURN false
+  END FOR
+  RETURN true
+END PROCEDURE</code></pre></div>
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+<div class="code" id="code-6" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">public class PrimeCheck {
+    static boolean isPrime(int n) {
+        if (n &lt; 2) return false;
+        for (int d = 2; d * d &lt;= n; d++) {   // tip: test up to sqrt(n)
+            if (n % d == 0) return false;
+        }
+        return true;
+    }
+    public static void main(String[] args) {
+        System.out.println(isPrime(17));  // true
+        System.out.println(isPrime(15));  // false
+    }
+}</code></pre></div>
+<p>In Java, <code>MOD</code> becomes <code>%</code>. Stopping at <code>d * d &lt;= n</code> is enough and faster for large <code>n</code>.</p>
+</div></details></div>
+<h3 class="sub-head">C4. Sum until sentinel 0</h3>
+<div class="challenge" id="c4">
+<p>Convert the sentinel-loop pseudocode into Java using a <code>while</code> loop. Assume the numbers are already in an array for the exercise (or read with <code>Scanner</code>).</p>
+<div class="code" id="code-7" data-lang="pseudo"><div class="code-head"><span class="lang lang-pseudo">Pseudocode</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-pseudo">BEGIN
+  total = 0
+  READ x
+  WHILE x != 0 DO
+    total = total + x
+    READ x
+  END WHILE
+  PRINT total
+END</code></pre></div>
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+<div class="code" id="code-8" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">public class SentinelSum {
+    public static void main(String[] args) {
+        int[] data = {5, 12, 3, 0};   // last 0 is the sentinel
+        int total = 0;
+        int i = 0;
+        int x = data[i++];
+        while (x != 0) {
+            total = total + x;
+            x = data[i++];
+        }
+        System.out.println(total);   // 20
+    }
+}</code></pre></div>
+<p>The priming read before the loop means a first value of <code>0</code> correctly gives total <code>0</code>.</p>
+</div></details></div>
+<h3 class="sub-head">C5. Grade from marks</h3>
+<div class="challenge" id="c5">
+<p>Convert this nested selection into Java.</p>
+<div class="code" id="code-9" data-lang="pseudo"><div class="code-head"><span class="lang lang-pseudo">Pseudocode</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-pseudo">BEGIN
+  READ marks
+  IF marks &gt;= 75 THEN
+    PRINT &quot;A&quot;
+  ELSE IF marks &gt;= 65 THEN
+    PRINT &quot;B&quot;
+  ELSE IF marks &gt;= 50 THEN
+    PRINT &quot;C&quot;
+  ELSE
+    PRINT &quot;F&quot;
+  END IF
+END</code></pre></div>
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+<div class="code" id="code-10" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">public class Grade {
+    public static void main(String[] args) {
+        int marks = 68;
+        if (marks &gt;= 75) {
+            System.out.println(&quot;A&quot;);
+        } else if (marks &gt;= 65) {
+            System.out.println(&quot;B&quot;);
+        } else if (marks &gt;= 50) {
+            System.out.println(&quot;C&quot;);
+        } else {
+            System.out.println(&quot;F&quot;);
+        }
+    }
+}</code></pre></div>
+<p>Test boundaries 75, 65 and 50. Order matters: highest band first.</p>
+</div></details></div>
+<h3 class="sub-head">C6. Reverse a positive integer</h3>
+<div class="challenge" id="c6">
+<p>Convert the algorithm into Java. Example: input <code>1234</code> → output <code>4321</code>.</p>
+<div class="code" id="code-11" data-lang="pseudo"><div class="code-head"><span class="lang lang-pseudo">Pseudocode</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-pseudo">BEGIN
+  READ n
+  rev = 0
+  WHILE n &gt; 0 DO
+    digit = n MOD 10
+    rev = rev * 10 + digit
+    n = n DIV 10
+  END WHILE
+  PRINT rev
+END</code></pre></div>
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+<div class="code" id="code-12" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">public class ReverseNumber {
+    public static void main(String[] args) {
+        int n = 1234;
+        int rev = 0;
+        while (n &gt; 0) {
+            int digit = n % 10;
+            rev = rev * 10 + digit;
+            n = n / 10;
+        }
+        System.out.println(rev);   // 4321
+    }
+}</code></pre></div>
+<p><code>DIV</code> is integer division <code>/</code> in Java for <code>int</code> values.</p>
+</div></details></div>
+<h2 id="flowchart-to-java">B. Flowchart → Java</h2>
+<h3 class="sub-head">C7. Even or odd</h3>
+<div class="challenge" id="c7">
+<p>The flowchart below decides whether a number is even or odd. Write the matching Java program.</p>
+<div class="fig"><div class="flow" style="flex-direction:column;align-items:stretch;gap:6px"><span class="flow-step"><span class="flow-n">1</span>Start</span><span class="flow-arrow">↓</span><span class="flow-step"><span class="flow-n">2</span>Read n</span><span class="flow-arrow">↓</span><span class="flow-step"><span class="flow-n">3</span>n MOD 2 = 0 ?</span><span class="flow-arrow">↓</span><span class="flow-step"><span class="flow-n">4</span>Yes → Print &quot;Even&quot; / No → Print &quot;Odd&quot;</span><span class="flow-arrow">↓</span><span class="flow-step"><span class="flow-n">5</span>Stop</span></div><figcaption>Flowchart: even or odd (selection)</figcaption></div>
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+<div class="code" id="code-13" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">public class EvenOdd {
+    public static void main(String[] args) {
+        int n = 14;
+        if (n % 2 == 0) {
+            System.out.println(&quot;Even&quot;);
+        } else {
+            System.out.println(&quot;Odd&quot;);
+        }
+    }
+}</code></pre></div>
+<p>The diamond is an <code>if / else</code>. Remainder <code>0</code> means even.</p>
+</div></details></div>
+<h3 class="sub-head">C8. Sum of 1 to N</h3>
+<div class="challenge" id="c8">
+<p>Implement the loop shown in the flowchart.</p>
+<div class="fig"><div class="flow" style="flex-direction:column;align-items:stretch;gap:6px"><span class="flow-step"><span class="flow-n">1</span>Start</span><span class="flow-arrow">↓</span><span class="flow-step"><span class="flow-n">2</span>Read N</span><span class="flow-arrow">↓</span><span class="flow-step"><span class="flow-n">3</span>total = 0, i = 1</span><span class="flow-arrow">↓</span><span class="flow-step"><span class="flow-n">4</span>i &lt;= N ?</span><span class="flow-arrow">↓</span><span class="flow-step"><span class="flow-n">5</span>Yes: total = total + i; i = i + 1 → back to test</span><span class="flow-arrow">↓</span><span class="flow-step"><span class="flow-n">6</span>No: Display total</span><span class="flow-arrow">↓</span><span class="flow-step"><span class="flow-n">7</span>Stop</span></div><figcaption>Flowchart: sum of 1 to N (iteration)</figcaption></div>
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+<div class="code" id="code-14" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">public class SumToN {
+    public static void main(String[] args) {
+        int n = 4;
+        int total = 0;
+        int i = 1;
+        while (i &lt;= n) {
+            total = total + i;
+            i = i + 1;
+        }
+        System.out.println(total);   // 10
+    }
+}</code></pre></div>
+<p>A <code>for</code> loop is equally correct: <code>for (int i = 1; i &lt;= n; i++) total += i;</code></p>
+</div></details></div>
+<h3 class="sub-head">C9. Largest of two numbers</h3>
+<div class="challenge" id="c9">
+<p>Translate the selection flowchart into Java.</p>
+<div class="fig"><div class="flow" style="flex-direction:column;align-items:stretch;gap:6px"><span class="flow-step"><span class="flow-n">1</span>Start</span><span class="flow-arrow">↓</span><span class="flow-step"><span class="flow-n">2</span>Read a, b</span><span class="flow-arrow">↓</span><span class="flow-step"><span class="flow-n">3</span>a &gt; b ?</span><span class="flow-arrow">↓</span><span class="flow-step"><span class="flow-n">4</span>Yes: largest = a / No: largest = b</span><span class="flow-arrow">↓</span><span class="flow-step"><span class="flow-n">5</span>Display largest</span><span class="flow-arrow">↓</span><span class="flow-step"><span class="flow-n">6</span>Stop</span></div><figcaption>Flowchart: largest of two numbers</figcaption></div>
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+<div class="code" id="code-15" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">public class LargestOfTwo {
+    public static void main(String[] args) {
+        int a = 3, b = 8;
+        int largest;
+        if (a &gt; b) {
+            largest = a;
+        } else {
+            largest = b;
+        }
+        System.out.println(largest);   // 8
+    }
+}</code></pre></div>
+<p>When <code>a == b</code>, the <code>else</code> branch still gives a correct largest value.</p>
+</div></details></div>
+<h3 class="sub-head">C10. Password gate (at least one attempt)</h3>
+<div class="challenge" id="c10">
+<p>The flowchart uses a post-test loop: ask for a password until it equals <code>secret</code>. Write Java with a <code>do … while</code> loop. Use a fixed list of attempts for the exercise.</p>
+<div class="fig"><div class="flow" style="flex-direction:column;align-items:stretch;gap:6px"><span class="flow-step"><span class="flow-n">1</span>Start</span><span class="flow-arrow">↓</span><span class="flow-step"><span class="flow-n">2</span>Do: read password</span><span class="flow-arrow">↓</span><span class="flow-step"><span class="flow-n">3</span>password = &quot;secret&quot; ?</span><span class="flow-arrow">↓</span><span class="flow-step"><span class="flow-n">4</span>No → repeat Do</span><span class="flow-arrow">↓</span><span class="flow-step"><span class="flow-n">5</span>Yes → Print &quot;Access granted&quot;</span><span class="flow-arrow">↓</span><span class="flow-step"><span class="flow-n">6</span>Stop</span></div><figcaption>Flowchart: repeat until password is correct (post-test)</figcaption></div>
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+<div class="code" id="code-16" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">public class PasswordGate {
+    public static void main(String[] args) {
+        String[] tries = {&quot;hello&quot;, &quot;admin&quot;, &quot;secret&quot;};
+        int i = 0;
+        String password;
+        do {
+            password = tries[i++];
+        } while (!password.equals(&quot;secret&quot;));
+        System.out.println(&quot;Access granted&quot;);
+    }
+}</code></pre></div>
+<p>Use <code>.equals</code> for strings, not <code>==</code>. A <code>do … while</code> always runs the body at least once.</p>
+</div></details></div>
+<h3 class="sub-head">C11. Count passing marks</h3>
+<div class="challenge" id="c11">
+<p>Five marks are processed. Count how many are 50 or more. Follow the flowchart logic.</p>
+<div class="fig"><div class="flow" style="flex-direction:column;align-items:stretch;gap:6px"><span class="flow-step"><span class="flow-n">1</span>Start</span><span class="flow-arrow">↓</span><span class="flow-step"><span class="flow-n">2</span>count = 0, i = 1</span><span class="flow-arrow">↓</span><span class="flow-step"><span class="flow-n">3</span>i &lt;= 5 ?</span><span class="flow-arrow">↓</span><span class="flow-step"><span class="flow-n">4</span>Yes: read marks; if marks &gt;= 50 then count = count + 1; i = i + 1</span><span class="flow-arrow">↓</span><span class="flow-step"><span class="flow-n">5</span>No: Display count</span><span class="flow-arrow">↓</span><span class="flow-step"><span class="flow-n">6</span>Stop</span></div><figcaption>Flowchart: count passes (loop with selection inside)</figcaption></div>
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+<div class="code" id="code-17" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">public class CountPasses {
+    public static void main(String[] args) {
+        int[] marks = {45, 72, 50, 30, 88};
+        int count = 0;
+        for (int i = 0; i &lt; marks.length; i++) {
+            if (marks[i] &gt;= 50) {
+                count++;
+            }
+        }
+        System.out.println(count);   // 3
+    }
+}</code></pre></div>
+<p>Boundary: <code>50</code> counts as a pass because the test is <code>&gt;=</code>.</p>
+</div></details></div>
+<h2 id="print-patterns">C. Pattern printing (write the Java)</h2>
+<h3 class="sub-head">C12. Right-angled star triangle</h3>
+<div class="challenge" id="c12">
+<p>Write a Java program that prints this pattern for <code>n = 5</code> (generalise with a variable <code>n</code>):</p>
+<pre class="pattern">*
+**
+***
+****
+*****</pre>
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+<div class="code" id="code-18" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">public class StarTriangle {
+    public static void main(String[] args) {
+        int n = 5;
+        for (int i = 1; i &lt;= n; i++) {
+            for (int j = 1; j &lt;= i; j++) {
+                System.out.print(&quot;*&quot;);
+            }
+            System.out.println();
+        }
+    }
+}</code></pre></div>
+<p>Outer loop = rows. Inner loop runs <code>i</code> times in row <code>i</code>.</p>
+</div></details></div>
+<h3 class="sub-head">C13. Inverted star triangle</h3>
+<div class="challenge" id="c13">
+<p>Print this inverted triangle for <code>n = 5</code>:</p>
+<pre class="pattern">*****
+****
+***
+**
+*</pre>
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+<div class="code" id="code-19" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">public class InvertedStars {
+    public static void main(String[] args) {
+        int n = 5;
+        for (int i = n; i &gt;= 1; i--) {
+            for (int j = 1; j &lt;= i; j++) {
+                System.out.print(&quot;*&quot;);
+            }
+            System.out.println();
+        }
+    }
+}</code></pre></div>
+<p>Count the outer loop downwards from <code>n</code> to <code>1</code>.</p>
+</div></details></div>
+<h3 class="sub-head">C14. Centred star pyramid</h3>
+<div class="challenge" id="c14">
+<p>Print a centred pyramid of height <code>n = 4</code>:</p>
+<pre class="pattern">   *
+  ***
+ *****
+*******</pre>
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+<div class="code" id="code-20" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">public class StarPyramid {
+    public static void main(String[] args) {
+        int n = 4;
+        for (int i = 1; i &lt;= n; i++) {
+            for (int s = 1; s &lt;= n - i; s++) System.out.print(&quot; &quot;);
+            for (int j = 1; j &lt;= 2 * i - 1; j++) System.out.print(&quot;*&quot;);
+            System.out.println();
+        }
+    }
+}</code></pre></div>
+<p>Spaces first: <code>n - i</code>, then stars: <code>2 * i - 1</code>.</p>
+</div></details></div>
+<h3 class="sub-head">C15. Number triangle</h3>
+<div class="challenge" id="c15">
+<p>Print:</p>
+<pre class="pattern">1
+12
+123
+1234
+12345</pre>
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+<div class="code" id="code-21" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">public class NumberTriangle {
+    public static void main(String[] args) {
+        int n = 5;
+        for (int i = 1; i &lt;= n; i++) {
+            for (int j = 1; j &lt;= i; j++) {
+                System.out.print(j);
+            }
+            System.out.println();
+        }
+    }
+}</code></pre></div>
+<p>Print the column counter <code>j</code>, not a star.</p>
+</div></details></div>
+<h3 class="sub-head">C16. Floyd’s triangle</h3>
+<div class="challenge" id="c16">
+<p>Print Floyd’s triangle with 5 rows (numbers increase across the whole triangle):</p>
+<pre class="pattern">1
+2 3
+4 5 6
+7 8 9 10
+11 12 13 14 15</pre>
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+<div class="code" id="code-22" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">public class FloydTriangle {
+    public static void main(String[] args) {
+        int n = 5;
+        int num = 1;
+        for (int i = 1; i &lt;= n; i++) {
+            for (int j = 1; j &lt;= i; j++) {
+                System.out.print(num + &quot; &quot;);
+                num++;
+            }
+            System.out.println();
+        }
+    }
+}</code></pre></div>
+<p>Keep one running counter <code>num</code> outside the inner loop’s reset.</p>
+</div></details></div>
+<h2 id="pattern-to-code">D. Given the output → write the Java</h2>
+<h3 class="sub-head">C17. Hollow square</h3>
+<div class="challenge" id="c17">
+<p>The program printed this hollow square of side 5. Write Java that produces exactly this output:</p>
+<pre class="pattern">*****
+*   *
+*   *
+*   *
+*****</pre>
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+<div class="code" id="code-23" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">public class HollowSquare {
+    public static void main(String[] args) {
+        int n = 5;
+        for (int i = 1; i &lt;= n; i++) {
+            for (int j = 1; j &lt;= n; j++) {
+                if (i == 1 || i == n || j == 1 || j == n) {
+                    System.out.print(&quot;*&quot;);
+                } else {
+                    System.out.print(&quot; &quot;);
+                }
+            }
+            System.out.println();
+        }
+    }
+}</code></pre></div>
+<p>Stars on the border only: first/last row or first/last column.</p>
+</div></details></div>
+<h3 class="sub-head">C18. Same-digit rows</h3>
+<div class="challenge" id="c18">
+<p>Reproduce this output:</p>
+<pre class="pattern">1
+22
+333
+4444
+55555</pre>
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+<div class="code" id="code-24" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">public class DigitRows {
+    public static void main(String[] args) {
+        int n = 5;
+        for (int i = 1; i &lt;= n; i++) {
+            for (int j = 1; j &lt;= i; j++) {
+                System.out.print(i);   // print the row number, i times
+            }
+            System.out.println();
+        }
+    }
+}</code></pre></div>
+<p>Inner loop prints <code>i</code> (not <code>j</code>) — that is the usual trick in this pattern.</p>
+</div></details></div>
+<h3 class="sub-head">C19. Mirror number triangle</h3>
+<div class="challenge" id="c19">
+<p>Write Java for this right-aligned pattern:</p>
+<pre class="pattern">    1
+   12
+  123
+ 1234
+12345</pre>
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+<div class="code" id="code-25" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">public class MirrorNumbers {
+    public static void main(String[] args) {
+        int n = 5;
+        for (int i = 1; i &lt;= n; i++) {
+            for (int s = 1; s &lt;= n - i; s++) System.out.print(&quot; &quot;);
+            for (int j = 1; j &lt;= i; j++) System.out.print(j);
+            System.out.println();
+        }
+    }
+}</code></pre></div>
+<p>Leading spaces: <code>n - i</code>, then digits <code>1 … i</code>.</p>
+</div></details></div>
+<h3 class="sub-head">C20. Diamond of stars</h3>
+<div class="challenge" id="c20">
+<p>The console showed this diamond (upper pyramid + lower inverted pyramid). Write one Java program that prints it for half-height <code>n = 3</code>:</p>
+<pre class="pattern">  *
+ ***
+*****
+ ***
+  *</pre>
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+<div class="code" id="code-26" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">public class StarDiamond {
+    public static void main(String[] args) {
+        int n = 3;
+        // upper half (including middle row)
+        for (int i = 1; i &lt;= n; i++) {
+            for (int s = 1; s &lt;= n - i; s++) System.out.print(&quot; &quot;);
+            for (int j = 1; j &lt;= 2 * i - 1; j++) System.out.print(&quot;*&quot;);
+            System.out.println();
+        }
+        // lower half
+        for (int i = n - 1; i &gt;= 1; i--) {
+            for (int s = 1; s &lt;= n - i; s++) System.out.print(&quot; &quot;);
+            for (int j = 1; j &lt;= 2 * i - 1; j++) System.out.print(&quot;*&quot;);
+            System.out.println();
+        }
+    }
+}</code></pre></div>
+<p>Two loops: build up to the middle, then count down. Do not repeat the middle row.</p>
+</div></details></div>
+</article>
+</main>
+<noscript><p class="noscript">This site needs JavaScript for its menu, search and quizzes. <a href="../index.html">Home page</a></p></noscript>
+<script src="../assets/site-data.js"></script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

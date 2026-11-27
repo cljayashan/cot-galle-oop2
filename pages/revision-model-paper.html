@@ -1,0 +1,2527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R.5 Model Paper Questions | Programming and Object-Oriented Programming</title>
+<meta name="description" content="R.5 Model Paper Questions. Sixty exam-style questions modelled on the NVQ Level 5 OOP paper: answer any four in two hours, with full solutions, diagrams and explanations.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-page="revision-model-paper.html" data-root="../">
+<main class="content" id="content">
+<header class="page-head"><div class="eyebrow">Final Revision and Self-Assessment</div><h1><span class="num">R.5</span>Model Paper Questions</h1></header><article class="prose">
+
+<div class="callout note"><p><strong>Exam format (from the model paper):</strong> Total <strong>100 marks</strong>, time <strong>2 hours</strong>.
+A full paper has <strong>six</strong> questions; you answer any <strong>four</strong>. Each question below is written in that style (about <strong>25 marks</strong>, multi-part, theory + coding).
+Practise under timed conditions: pick any 4, finish in 2 hours, then mark yourself.</p></div>
+<p class="lead">Sixty model-paper questions with illustrations, Java solutions and short explanations. Attempt on paper first, then open <strong>Show model answer</strong>.</p>
+
+<h2 id="q1">Question 1: Algorithms, flowchart conversion and OOP marks processor <span class="marks-pill">[25 marks]</span></h2>
+<div class="model-q" id="mq1">
+
+<p><strong>(i)</strong> Preparing an algorithm is an approach to begin developing a computer program.
+State <strong>four</strong> advantages of preparing an algorithm before coding. <em>(4 marks)</em></p>
+<p><strong>(ii)</strong> The flowchart below finds the minimum, maximum and average of <code>n</code> student marks.</p>
+<div class="fig"><div class="flow" style="flex-direction:column;align-items:stretch;gap:6px"><span class="flow-step"><span class="flow-n">1</span>Start</span><span class="flow-arrow">↓</span><span class="flow-step"><span class="flow-n">2</span>Read n</span><span class="flow-arrow">↓</span><span class="flow-step"><span class="flow-n">3</span>Read first mark → min = max = mark; sum = mark; i = 2</span><span class="flow-arrow">↓</span><span class="flow-step"><span class="flow-n">4</span>While i ≤ n: read mark; update min/max; sum = sum + mark; i = i + 1</span><span class="flow-arrow">↓</span><span class="flow-step"><span class="flow-n">5</span>average = sum / n</span><span class="flow-arrow">↓</span><span class="flow-step"><span class="flow-n">6</span>Display min, max, average</span><span class="flow-arrow">↓</span><span class="flow-step"><span class="flow-n">7</span>Stop</span></div><figcaption>Flowchart: min, max and average of n marks</figcaption></div>
+<p><strong>(a)</strong> Write pseudocode for the process. <em>(6 marks)</em></p>
+<p><strong>(b)</strong> Convert the process into an object-oriented Java program with a class that stores the marks and methods to compute min, max and average. <em>(15 marks)</em></p>
+
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+
+<p><strong>(i) Advantages of an algorithm first</strong> <em>(any four, 1 mark each)</em></p>
+<ul>
+<li>Clarifies the problem (inputs, outputs and rules) before language details get in the way.</li>
+<li>Makes logic errors easier to find by tracing on paper.</li>
+<li>Can be translated into any programming language.</li>
+<li>Helps communication with teammates and examiners.</li>
+<li>Supports stepwise refinement into flowchart/pseudocode then code.</li>
+</ul>
+<p><strong>Explanation:</strong> Algorithms separate <em>what</em> to do from <em>how</em> Java syntax works, so you design once and implement carefully.</p>
+<p><strong>(ii)(a) Pseudocode</strong></p>
+<div class="code" id="code-1" data-lang="pseudo"><div class="code-head"><span class="lang lang-pseudo">Pseudocode</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-pseudo">BEGIN
+  READ n
+  READ mark
+  min = mark
+  max = mark
+  sum = mark
+  FOR i = 2 TO n DO
+    READ mark
+    IF mark &lt; min THEN min = mark
+    IF mark &gt; max THEN max = mark
+    sum = sum + mark
+  END FOR
+  average = sum / n
+  PRINT min, max, average
+END</code></pre></div>
+<p><strong>(ii)(b) OOP solution</strong></p>
+<div class="code" id="code-2" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">public class MarksProcessor {
+    private double[] marks;
+
+    public MarksProcessor(double[] marks) {
+        this.marks = marks;
+    }
+
+    public double minimum() {
+        double min = marks[0];
+        for (int i = 1; i &lt; marks.length; i++)
+            if (marks[i] &lt; min) min = marks[i];
+        return min;
+    }
+
+    public double maximum() {
+        double max = marks[0];
+        for (int i = 1; i &lt; marks.length; i++)
+            if (marks[i] &gt; max) max = marks[i];
+        return max;
+    }
+
+    public double average() {
+        double sum = 0;
+        for (double m : marks) sum += m;
+        return sum / marks.length;
+    }
+
+    public static void main(String[] args) {
+        double[] data = {67, 82, 45, 91, 70};
+        MarksProcessor mp = new MarksProcessor(data);
+        System.out.println(&quot;Min=&quot; + mp.minimum());
+        System.out.println(&quot;Max=&quot; + mp.maximum());
+        System.out.println(&quot;Avg=&quot; + mp.average());
+    }
+}</code></pre></div>
+<p><strong>Explanation:</strong> Marks live in one object; each calculation is a method. That matches encapsulation: data and behaviour together.</p>
+
+</div></details></div>
+<h2 id="q2">Question 2: Types of variables and Employee / Manager inheritance <span class="marks-pill">[25 marks]</span></h2>
+<div class="model-q" id="mq2">
+
+<p><strong>(i)</strong> Define each term in OOP, with a short example. <em>(3 marks each = 15)</em></p>
+<ol type="a"><li>Primitive variable</li><li>Class (static) variable</li><li>Instance variable</li><li>Local variable</li><li>Constant</li></ol>
+<p><strong>(ii)</strong> A company manages employees. All employees have <code>id</code>, <code>name</code> and <code>salary</code>. Managers also have <code>department</code> and a method to display department details. Using inheritance, write a Java program with superclass <code>Employee</code> and subclass <code>Manager</code>. <em>(10 marks)</em></p>
+<figure class="fig"><svg viewBox="0 0 700 220" role="img" aria-label="Class diagram: Manager inherits from Employee" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:700px;background:#f8fafc;border-radius:12px;border:1px solid #e2e8f0">
+<rect x="80" y="40" width="220" height="116" rx="6" fill="#fff" stroke="#334155" stroke-width="1.6"/>
+<line x1="80" y1="68" x2="300" y2="68" stroke="#334155" stroke-width="1.2"/>
+<line x1="80" y1="122" x2="300" y2="122" stroke="#334155" stroke-width="1.2"/>
+<text x="190.0" y="59" text-anchor="middle" font-size="13" font-weight="700"  fill="#0f172a">Employee</text>
+<text x="90" y="86" font-size="12" font-family="Consolas,monospace" fill="#334155"># id: String</text>
+<text x="90" y="104" font-size="12" font-family="Consolas,monospace" fill="#334155"># name: String</text>
+<text x="90" y="122" font-size="12" font-family="Consolas,monospace" fill="#334155"># salary: double</text>
+<text x="90" y="138" font-size="12" font-family="Consolas,monospace" fill="#334155">+ display(): void</text>
+<rect x="400" y="40" width="220" height="98" rx="6" fill="#fff" stroke="#334155" stroke-width="1.6"/>
+<line x1="400" y1="68" x2="620" y2="68" stroke="#334155" stroke-width="1.2"/>
+<line x1="400" y1="86" x2="620" y2="86" stroke="#334155" stroke-width="1.2"/>
+<text x="510.0" y="59" text-anchor="middle" font-size="13" font-weight="700"  fill="#0f172a">Manager</text>
+<text x="410" y="86" font-size="12" font-family="Consolas,monospace" fill="#334155">- department: String</text>
+<text x="410" y="102" font-size="12" font-family="Consolas,monospace" fill="#334155">+ displayDept(): void</text>
+<text x="410" y="120" font-size="12" font-family="Consolas,monospace" fill="#334155">+ display(): void</text>
+<path d="M510 40 V20 H190 V40" fill="none" stroke="#334155" stroke-width="1.8"/>
+<polygon points="180,40 190,28 200,40" fill="#fff" stroke="#334155" stroke-width="1.8"/>
+</svg><figcaption>Class diagram: Manager inherits from Employee</figcaption></figure>
+
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+
+<p><strong>(i)</strong></p>
+<ul>
+<li><strong>Primitive variable:</strong> holds a simple value of a built-in type (<code>int age = 20;</code>).</li>
+<li><strong>Class / static variable:</strong> one shared copy for the class (<code>static int count;</code>).</li>
+<li><strong>Instance variable:</strong> attribute belonging to each object (<code>private String name;</code>).</li>
+<li><strong>Local variable:</strong> declared inside a method; lives only while the method runs (<code>int total = 0;</code> inside <code>main</code>).</li>
+<li><strong>Constant:</strong> value that cannot change, usually <code>static final</code> (<code>static final double TAX = 0.08;</code>).</li>
+</ul>
+<p><strong>Explanation:</strong> Examiners look for the definition <em>and</em> where it lives (stack/heap/class) or a clear code example.</p>
+<p><strong>(ii)</strong></p>
+<div class="code" id="code-3" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">class Employee {
+    protected String id, name;
+    protected double salary;
+    Employee(String id, String name, double salary) {
+        this.id = id; this.name = name; this.salary = salary;
+    }
+    void display() {
+        System.out.println(id + &quot; &quot; + name + &quot; Rs.&quot; + salary);
+    }
+}
+class Manager extends Employee {
+    private String department;
+    Manager(String id, String name, double salary, String department) {
+        super(id, name, salary);
+        this.department = department;
+    }
+    void displayDept() { System.out.println(&quot;Dept: &quot; + department); }
+    @Override
+    void display() {
+        super.display();
+        displayDept();
+    }
+}
+public class Demo {
+    public static void main(String[] args) {
+        Manager m = new Manager(&quot;E01&quot;, &quot;Nimal&quot;, 90000, &quot;IT&quot;);
+        m.display();
+    }
+}</code></pre></div>
+<p><strong>Explanation:</strong> <code>extends</code> reuses Employee members; <code>super(...)</code> initialises the parent; overriding <code>display()</code> adds manager-specific output.</p>
+
+</div></details></div>
+<h2 id="q3">Question 3: Objects, abstraction and encapsulated Student class <span class="marks-pill">[25 marks]</span></h2>
+<div class="model-q" id="mq3">
+
+<p><strong>(i)</strong> An object is an instance of a class. Briefly explain the <strong>properties</strong> and <strong>behaviours</strong> of an object. <em>(6 marks)</em></p>
+<p><strong>(ii)</strong> Abstract classes and interfaces support abstraction.</p>
+<p><strong>(a)</strong> What does abstraction mean in OOP? <em>(3 marks)</em></p>
+<p><strong>(b)</strong> Briefly explain how an abstract class and an interface each support abstraction. <em>(6 marks)</em></p>
+<p><strong>(iii)</strong> A school stores student ID, name and age. Attributes must be private; public getters and setters control access. Write a Java class demonstrating encapsulation. <em>(10 marks)</em></p>
+
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+
+<p><strong>(i)</strong> <strong>Properties (state)</strong> are the attribute values of that object (e.g. a Student’s name and marks). <strong>Behaviours</strong> are the methods the object can perform (e.g. <code>getGrade()</code>, <code>display()</code>). Each object also has <strong>identity</strong>: it is a distinct instance even if another object has the same values.</p>
+<p><strong>(ii)(a)</strong> Abstraction means showing only the essential features and hiding unnecessary detail — focusing on <em>what</em> an object does.</p>
+<p><strong>(ii)(b)</strong> An <strong>abstract class</strong> can declare abstract methods (no body) that subclasses must implement, while still sharing concrete code. An <strong>interface</strong> defines a pure contract of methods that any implementing class must provide, without forcing a single parent class.</p>
+<p><strong>(iii)</strong></p>
+<div class="code" id="code-4" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">public class Student {
+    private String id;
+    private String name;
+    private int age;
+
+    public Student(String id, String name, int age) {
+        this.id = id;
+        setName(name);
+        setAge(age);
+    }
+    public String getId() { return id; }
+    public String getName() { return name; }
+    public int getAge() { return age; }
+
+    public void setName(String name) {
+        if (name != null &amp;&amp; !name.isBlank()) this.name = name;
+    }
+    public void setAge(int age) {
+        if (age &gt; 0 &amp;&amp; age &lt; 120) this.age = age;
+        else System.out.println(&quot;Invalid age&quot;);
+    }
+}</code></pre></div>
+<p><strong>Explanation:</strong> Private fields + validated setters stop invalid data (negative age, blank name) from outside the class.</p>
+
+</div></details></div>
+<h2 id="q4">Question 4: Polymorphism: overloading and overriding <span class="marks-pill">[25 marks]</span></h2>
+<div class="model-q" id="mq4">
+
+<p><strong>(i)</strong> Explain polymorphism in OOP using a real-world example. <em>(5 marks)</em></p>
+<p><strong>(ii)</strong> A geometry app uses one method name <code>calculateArea()</code> for a square (one parameter) and a rectangle (two parameters). Write a program demonstrating <strong>method overloading</strong>. <em>(10 marks)</em></p>
+<p><strong>(iii)</strong> Superclass <code>Employee</code> has <code>calculateSalary()</code>. Subclasses <code>PermanentEmployee</code> and <code>PartTimeEmployee</code> override it differently. Write a program demonstrating <strong>method overriding</strong>. <em>(10 marks)</em></p>
+
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+
+<p><strong>(i)</strong> Polymorphism means “many forms”: the same message/operation behaves differently depending on the object. Example: pressing <em>Play</em> on a phone, TV and music player — same action, different results. In code, <code>shape.area()</code> runs Circle’s or Rectangle’s version at run time.</p>
+<p><strong>(ii) Overloading (compile-time)</strong></p>
+<div class="code" id="code-5" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">class AreaCalc {
+    double calculateArea(double side) {          // square
+        return side * side;
+    }
+    double calculateArea(double w, double h) {   // rectangle
+        return w * h;
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        AreaCalc a = new AreaCalc();
+        System.out.println(a.calculateArea(5));      // 25
+        System.out.println(a.calculateArea(4, 6));   // 24
+    }
+}</code></pre></div>
+<p><strong>(iii) Overriding (run-time)</strong></p>
+<div class="code" id="code-6" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">abstract class Employee {
+    String name;
+    Employee(String name) { this.name = name; }
+    abstract double calculateSalary();
+}
+class PermanentEmployee extends Employee {
+    double monthly;
+    PermanentEmployee(String n, double m) { super(n); monthly = m; }
+    @Override double calculateSalary() { return monthly; }
+}
+class PartTimeEmployee extends Employee {
+    int hours; double rate;
+    PartTimeEmployee(String n, int h, double r) { super(n); hours = h; rate = r; }
+    @Override double calculateSalary() { return hours * rate; }
+}
+public class Main {
+    public static void main(String[] args) {
+        Employee e1 = new PermanentEmployee(&quot;Kamala&quot;, 80000);
+        Employee e2 = new PartTimeEmployee(&quot;Sunil&quot;, 40, 500);
+        System.out.println(e1.calculateSalary()); // 80000
+        System.out.println(e2.calculateSalary()); // 20000
+    }
+}</code></pre></div>
+<p><strong>Explanation:</strong> Overloading differs by parameter list (compiler chooses). Overriding uses the same signature; the JVM chooses from the actual object type.</p>
+
+</div></details></div>
+<h2 id="q5">Question 5: Implement classes from a BankAccount class diagram <span class="marks-pill">[25 marks]</span></h2>
+<div class="model-q" id="mq5">
+
+<p>Using the class diagram and rules below, write complete Java code for the classes and a short demo in <code>main</code>. <em>(25 marks)</em></p>
+<figure class="fig"><svg viewBox="0 0 700 260" role="img" aria-label="BankAccount is associated with one Customer" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:700px;background:#f8fafc;border-radius:12px;border:1px solid #e2e8f0">
+<rect x="40" y="30" width="250" height="134" rx="6" fill="#fff" stroke="#334155" stroke-width="1.6"/>
+<line x1="40" y1="58" x2="290" y2="58" stroke="#334155" stroke-width="1.2"/>
+<line x1="40" y1="94" x2="290" y2="94" stroke="#334155" stroke-width="1.2"/>
+<text x="165.0" y="49" text-anchor="middle" font-size="13" font-weight="700"  fill="#0f172a">Customer</text>
+<text x="50" y="76" font-size="12" font-family="Consolas,monospace" fill="#334155">- name: String</text>
+<text x="50" y="94" font-size="12" font-family="Consolas,monospace" fill="#334155">- overdrawn: boolean</text>
+<text x="50" y="110" font-size="12" font-family="Consolas,monospace" fill="#334155">+ getOverdrawn(): boolean</text>
+<text x="50" y="128" font-size="12" font-family="Consolas,monospace" fill="#334155">+ setOverdrawn(b: boolean): void</text>
+<text x="50" y="146" font-size="12" font-family="Consolas,monospace" fill="#334155">+ getName(): String</text>
+<rect x="380" y="20" width="280" height="170" rx="6" fill="#fff" stroke="#334155" stroke-width="1.6"/>
+<line x1="380" y1="48" x2="660" y2="48" stroke="#334155" stroke-width="1.2"/>
+<line x1="380" y1="120" x2="660" y2="120" stroke="#334155" stroke-width="1.2"/>
+<text x="520.0" y="39" text-anchor="middle" font-size="13" font-weight="700"  fill="#0f172a">BankAccount</text>
+<text x="390" y="66" font-size="12" font-family="Consolas,monospace" fill="#334155">- accountNo: String</text>
+<text x="390" y="84" font-size="12" font-family="Consolas,monospace" fill="#334155">- balance: double</text>
+<text x="390" y="102" font-size="12" font-family="Consolas,monospace" fill="#334155">- overdraftLimit: double</text>
+<text x="390" y="120" font-size="12" font-family="Consolas,monospace" fill="#334155">- owner: Customer</text>
+<text x="390" y="136" font-size="12" font-family="Consolas,monospace" fill="#334155">+ deposit(a: double)</text>
+<text x="390" y="154" font-size="12" font-family="Consolas,monospace" fill="#334155">+ withdrawMoney(a: double)</text>
+<text x="390" y="172" font-size="12" font-family="Consolas,monospace" fill="#334155">+ getBalance(): double</text>
+<text x="350" y="120" font-size="12" fill="#64748b">owner 1</text>
+</svg><figcaption>BankAccount is associated with one Customer</figcaption></figure>
+<p><strong>withdrawMoney(amount)</strong> — Precondition: <code>amount &gt; 0</code> and customer is not already overdrawn.
+Postcondition: balance decreases by amount; if <code>amount &gt; balance + overdraftLimit</code> then set customer overdrawn to true (and still apply your chosen bank rule — e.g. reject or allow within limit). Document your rule in a comment.</p>
+
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+
+<div class="code" id="code-7" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">class Customer {
+    private String name;
+    private boolean overdrawn;
+    Customer(String name) { this.name = name; }
+    public boolean getOverdrawn() { return overdrawn; }
+    public void setOverdrawn(boolean b) { overdrawn = b; }
+    public String getName() { return name; }
+}
+class BankAccount {
+    private String accountNo;
+    private double balance;
+    private double overdraftLimit;
+    private Customer owner;
+
+    BankAccount(String accountNo, double balance, double overdraftLimit, Customer owner) {
+        this.accountNo = accountNo;
+        this.balance = balance;
+        this.overdraftLimit = overdraftLimit;
+        this.owner = owner;
+    }
+    public void deposit(double a) { if (a &gt; 0) balance += a; }
+    public void withdrawMoney(double amount) {
+        // Reject if amount invalid or customer already overdrawn
+        if (amount &lt;= 0 || owner.getOverdrawn()) return;
+        if (amount &gt; balance + overdraftLimit) {
+            owner.setOverdrawn(true);
+            return; // reject withdrawal beyond limit
+        }
+        balance -= amount;
+        if (balance &lt; 0) owner.setOverdrawn(true);
+    }
+    public double getBalance() { return balance; }
+}
+public class BankDemo {
+    public static void main(String[] args) {
+        Customer c = new Customer(&quot;Ayesha&quot;);
+        BankAccount acc = new BankAccount(&quot;A100&quot;, 1000, 200, c);
+        acc.withdrawMoney(1100);
+        System.out.println(acc.getBalance() + &quot; overdrawn=&quot; + c.getOverdrawn());
+    }
+}</code></pre></div>
+<p><strong>Explanation:</strong> Marks usually go for: matching attributes, association to Customer, precondition checks, updating balance, and setting overdrawn when the rule is broken. State your overdraft policy clearly.</p>
+
+</div></details></div>
+<h2 id="q6">Question 6: Sales and commission calculator (array of amounts) <span class="marks-pill">[25 marks]</span></h2>
+<div class="model-q" id="mq6">
+
+<p>A Sales &amp; Commission Calculator accepts sales amounts (already stored in <code>double[] salesAmounts</code>). Commission rate is <strong>10%</strong> of total revenue.</p>
+<p><strong>(i)</strong> Identify four suitable attributes and one method for a class that implements this application. <em>(5 marks)</em></p>
+<p><strong>(ii)</strong> Write an OOP Java program with methods to: calculate total revenue; calculate average sales; calculate commission (10%); display number of entries, total, average and commission. <em>(20 marks)</em></p>
+
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+
+<p><strong>(i) Sample design</strong></p>
+<ul>
+<li>Attributes: <code>salesAmounts</code>, <code>totalRevenue</code>, <code>averageSales</code>, <code>commission</code> (or keep amounts only and compute the rest).</li>
+<li>Method example: <code>displaySummary()</code> or <code>calculateCommission()</code>.</li>
+</ul>
+<p><strong>(ii)</strong></p>
+<div class="code" id="code-8" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">public class SalesCommission {
+    private double[] salesAmounts;
+    private static final double RATE = 0.10;
+
+    public SalesCommission(double[] salesAmounts) {
+        this.salesAmounts = salesAmounts;
+    }
+    public double totalRevenue() {
+        double sum = 0;
+        for (double s : salesAmounts) sum += s;
+        return sum;
+    }
+    public double averageSales() {
+        return salesAmounts.length == 0 ? 0 : totalRevenue() / salesAmounts.length;
+    }
+    public double commission() { return totalRevenue() * RATE; }
+
+    public void displaySummary() {
+        System.out.println(&quot;Entries: &quot; + salesAmounts.length);
+        System.out.println(&quot;Total: &quot; + totalRevenue());
+        System.out.println(&quot;Average: &quot; + averageSales());
+        System.out.println(&quot;Commission: &quot; + commission());
+    }
+    public static void main(String[] args) {
+        double[] sales = {12000, 8500, 4300, 15000};
+        new SalesCommission(sales).displaySummary();
+    }
+}</code></pre></div>
+<p><strong>Explanation:</strong> Separate methods match the mark scheme bullets; <code>RATE</code> as <code>static final</code> shows a constant. Guard against empty arrays when averaging.</p>
+
+</div></details></div>
+<h2 id="q7">Question 7: Constructors, overloading and the this keyword <span class="marks-pill">[25 marks]</span></h2>
+<div class="model-q" id="mq7">
+
+<p><strong>(i)</strong> State three rules of constructors in Java. <em>(6 marks)</em></p>
+<p><strong>(ii)</strong> Explain why the keyword <code>this</code> is often needed in a constructor. Give a short example. <em>(5 marks)</em></p>
+<p><strong>(iii)</strong> Write a <code>Book</code> class with: a two-parameter constructor (<code>title</code>, <code>price</code>); a no-argument constructor that chains to it with defaults; a copy constructor; and a method <code>show()</code>. Demonstrate all three in <code>main</code>. <em>(14 marks)</em></p>
+
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+
+<p><strong>(i)</strong> Name equals the class name; no return type (not even <code>void</code>); runs automatically on <code>new</code>; may be overloaded; if you write any constructor Java does not supply the default no-arg one.</p>
+<p><strong>(ii)</strong> A parameter can shadow an attribute. <code>this.title = title</code> assigns to the object’s field. Without <code>this</code>, <code>title = title</code> only copies the parameter to itself.</p>
+<div class="code" id="code-9" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">class Book {
+    private String title;
+    private double price;
+    Book(String title, double price) {
+        this.title = title;
+        this.price = price;
+    }
+    Book() { this(&quot;Unknown&quot;, 0); }
+    Book(Book other) {
+        this.title = other.title;
+        this.price = other.price;
+    }
+    void show() { System.out.println(title + &quot; Rs.&quot; + price); }
+}
+public class Main {
+    public static void main(String[] args) {
+        Book a = new Book(&quot;Java Basics&quot;, 2000);
+        Book b = new Book();
+        Book c = new Book(a);
+        a.show(); b.show(); c.show();
+    }
+}</code></pre></div>
+<p><strong>Explanation:</strong> Constructor chaining with <code>this(...)</code> avoids duplicated validation; the copy constructor creates a <em>new</em> object (unlike <code>Book c = a</code>).</p>
+
+</div></details></div>
+<h2 id="q8">Question 8: Access modifiers and a safe Account class <span class="marks-pill">[25 marks]</span></h2>
+<div class="model-q" id="mq8">
+
+<p><strong>(i)</strong> List the four Java access levels from most to least restrictive and state where each is visible. <em>(8 marks)</em></p>
+<p><strong>(ii)</strong> Why should attributes usually be private? <em>(5 marks)</em></p>
+<p><strong>(iii)</strong> Write an <code>Account</code> class with a private balance, public <code>deposit</code>/<code>withdraw</code>/<code>getBalance</code>, rejecting invalid amounts. Show a short <code>main</code> that attempts an illegal direct access in a comment. <em>(12 marks)</em></p>
+<figure class="fig"><svg viewBox="0 0 700 280" role="img" aria-label="Access levels from private (inner) to public (outer)" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:700px;background:#f8fafc;border-radius:12px;border:1px solid #e2e8f0">
+<rect x="60" y="40" width="580" height="200" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="350" y="70" text-anchor="middle" font-size="14" font-weight="700" fill="#166534">public — anywhere</text>
+<rect x="110" y="90" width="480" height="130" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="350" y="118" text-anchor="middle" font-size="14" font-weight="700" fill="#1d4ed8">protected — package + subclasses</text>
+<rect x="160" y="135" width="380" height="70" rx="12" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+<text x="350" y="160" text-anchor="middle" font-size="14" font-weight="700" fill="#a16207">default — same package</text>
+<rect x="230" y="155" width="240" height="35" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<text x="350" y="178" text-anchor="middle" font-size="13" font-weight="700" fill="#b91c1c">private — same class</text>
+</svg><figcaption>Access levels from private (inner) to public (outer)</figcaption></figure>
+
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+
+<p><strong>(i)</strong> private (same class) → default/package (same package) → protected (package + subclasses) → public (anywhere).</p>
+<p><strong>(ii)</strong> So other classes cannot put the object into an invalid state; all changes go through methods that can validate; internal representation can change later without breaking callers.</p>
+<div class="code" id="code-10" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">public class Account {
+    private double balance;
+    public void deposit(double a) { if (a &gt; 0) balance += a; }
+    public void withdraw(double a) {
+        if (a &gt; 0 &amp;&amp; a &lt;= balance) balance -= a;
+        else System.out.println(&quot;Invalid or insufficient&quot;);
+    }
+    public double getBalance() { return balance; }
+}
+// Account acc = new Account();
+// acc.balance = -500;  // compile error: balance has private access
+</code></pre></div>
+
+</div></details></div>
+<h2 id="q9">Question 9: Association, aggregation and composition <span class="marks-pill">[25 marks]</span></h2>
+<div class="model-q" id="mq9">
+
+<p><strong>(i)</strong> Distinguish association, aggregation and composition with one example each. <em>(9 marks)</em></p>
+<p><strong>(ii)</strong> Why is Library–Book usually aggregation but Book–Chapter composition? <em>(6 marks)</em></p>
+<p><strong>(iii)</strong> Write Java snippets showing aggregation (Department has Teachers added from outside) and composition (Car creates its Engine inside the constructor). <em>(10 marks)</em></p>
+<figure class="fig"><svg viewBox="0 0 720 160" role="img" aria-label="UML idea: plain line / hollow diamond / filled diamond" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:700px;background:#f8fafc;border-radius:12px;border:1px solid #e2e8f0">
+<text x="120" y="40" text-anchor="middle" font-size="13" font-weight="700">Association</text>
+<circle cx="70" cy="90" r="28" fill="#e0f2fe" stroke="#0284c7"/><text x="70" y="94" text-anchor="middle" font-size="11">Teacher</text>
+<circle cx="170" cy="90" r="28" fill="#e0f2fe" stroke="#0284c7"/><text x="170" y="94" text-anchor="middle" font-size="11">Student</text>
+<line x1="98" y1="90" x2="142" y2="90" stroke="#334155" stroke-width="2"/>
+<text x="350" y="40" text-anchor="middle" font-size="13" font-weight="700">Aggregation</text>
+<rect x="280" y="65" width="90" height="50" rx="8" fill="#dcfce7" stroke="#16a34a"/><text x="325" y="95" text-anchor="middle" font-size="11">Department</text>
+<rect x="400" y="65" width="80" height="50" rx="8" fill="#fff" stroke="#16a34a"/><text x="440" y="95" text-anchor="middle" font-size="11">Teacher</text>
+<line x1="370" y1="90" x2="400" y2="90" stroke="#16a34a" stroke-width="2"/>
+<polygon points="370,90 382,84 382,96" fill="#fff" stroke="#16a34a"/>
+<text x="580" y="40" text-anchor="middle" font-size="13" font-weight="700">Composition</text>
+<rect x="520" y="65" width="70" height="50" rx="8" fill="#ffedd5" stroke="#ea580c"/><text x="555" y="95" text-anchor="middle" font-size="11">Car</text>
+<rect x="620" y="65" width="70" height="50" rx="8" fill="#fff" stroke="#ea580c"/><text x="655" y="95" text-anchor="middle" font-size="11">Engine</text>
+<line x1="590" y1="90" x2="620" y2="90" stroke="#ea580c" stroke-width="2"/>
+<polygon points="590,90 602,84 602,96" fill="#ea580c" stroke="#ea580c"/>
+</svg><figcaption>UML idea: plain line / hollow diamond / filled diamond</figcaption></figure>
+
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+
+<p><strong>(i)</strong> <strong>Association:</strong> uses/knows (Teacher–Student). <strong>Aggregation:</strong> has-a, parts can live alone (Department–Teacher). <strong>Composition:</strong> owns parts that die with the whole (Car–Engine).</p>
+<p><strong>(ii)</strong> A Book exists outside a Library and can move; a Chapter has no meaning without its Book and is created/destroyed with it.</p>
+<div class="code" id="code-11" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">// Aggregation
+class Department {
+    private java.util.List&lt;Teacher&gt; teachers = new java.util.ArrayList&lt;&gt;();
+    void addTeacher(Teacher t) { teachers.add(t); } // created outside
+}
+// Composition
+class Car {
+    private final Engine engine;
+    Car(int hp) { this.engine = new Engine(hp); } // created inside
+}</code></pre></div>
+
+</div></details></div>
+<h2 id="q10">Question 10: Abstract class versus interface with Shape example <span class="marks-pill">[25 marks]</span></h2>
+<div class="model-q" id="mq10">
+
+<p><strong>(i)</strong> Give three differences between an abstract class and an interface in Java. <em>(9 marks)</em></p>
+<p><strong>(ii)</strong> When would you choose an interface rather than an abstract class? <em>(4 marks)</em></p>
+<p><strong>(iii)</strong> Write an abstract class <code>Shape</code> with abstract <code>area()</code>, concrete <code>describe()</code>, and subclasses <code>Circle</code> and <code>Rectangle</code>. Also define interface <code>Drawable</code> with <code>draw()</code> implemented by both. Demonstrate polymorphism in <code>main</code>. <em>(12 marks)</em></p>
+
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+
+<p><strong>(i)</strong> Abstract class: <code>extends</code> one only; can have constructors and instance fields; mix of abstract and concrete methods. Interface: <code>implements</code> many; constants only (no normal instance fields); methods abstract/default/static/private; no constructors.</p>
+<p><strong>(ii)</strong> When unrelated classes share a capability (can-do), or a class already extends another class and still needs another type.</p>
+<div class="code" id="code-12" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">interface Drawable { void draw(); }
+abstract class Shape {
+    String colour;
+    Shape(String colour) { this.colour = colour; }
+    abstract double area();
+    void describe() { System.out.println(colour + &quot; area=&quot; + area()); }
+}
+class Circle extends Shape implements Drawable {
+    double r;
+    Circle(String c, double r) { super(c); this.r = r; }
+    public double area() { return Math.PI * r * r; }
+    public void draw() { System.out.println(&quot;Draw circle&quot;); }
+}
+class Rectangle extends Shape implements Drawable {
+    double w, h;
+    Rectangle(String c, double w, double h) { super(c); this.w = w; this.h = h; }
+    public double area() { return w * h; }
+    public void draw() { System.out.println(&quot;Draw rectangle&quot;); }
+}
+public class Main {
+    public static void main(String[] args) {
+        Shape[] shapes = { new Circle(&quot;red&quot;, 2), new Rectangle(&quot;blue&quot;, 3, 4) };
+        for (Shape s : shapes) { s.describe(); ((Drawable) s).draw(); }
+    }
+}</code></pre></div>
+
+</div></details></div>
+<h2 id="q11">Question 11: Stack, heap and garbage collection <span class="marks-pill">[25 marks]</span></h2>
+<div class="model-q" id="mq11">
+
+<p><strong>(i)</strong> Where are local variables stored and where are objects stored in Java? <em>(6 marks)</em></p>
+<p><strong>(ii)</strong> Explain with a short code fragment when an object becomes eligible for garbage collection. <em>(8 marks)</em></p>
+<p><strong>(iii)</strong> What is a memory leak in C++ and why is it less common in Java? Still, how can a Java program “leak”? <em>(11 marks)</em></p>
+<div class="fig"><div class="flow" style="flex-direction:column;align-items:stretch;gap:6px"><span class="flow-step"><span class="flow-n">1</span>new Student() on heap</span><span class="flow-arrow">↓</span><span class="flow-step"><span class="flow-n">2</span>reference s on stack points to it</span><span class="flow-arrow">↓</span><span class="flow-step"><span class="flow-n">3</span>s = null → object unreachable</span><span class="flow-arrow">↓</span><span class="flow-step"><span class="flow-n">4</span>GC may reclaim heap memory</span></div><figcaption>Object lifecycle sketch</figcaption></div>
+
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+
+<p><strong>(i)</strong> Local variables (including local references) live in the method’s <strong>stack</strong> frame. Objects created with <code>new</code> live on the <strong>heap</strong>.</p>
+<p><strong>(ii)</strong></p>
+<div class="code" id="code-13" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">Student a = new Student(&quot;Nimal&quot;, 80);
+Student b = new Student(&quot;Kamala&quot;, 60);
+a = b;    // Nimal object eligible (no references left)
+b = null; // Kamala still reachable through a
+a = null; // Kamala now eligible too</code></pre></div>
+<p><strong>(iii)</strong> In C++, forgetting <code>delete</code> after <code>new</code> leaks memory. Java’s GC frees unreachable objects automatically. Java can still grow forever if you keep references you no longer need (e.g. a static list that only adds).</p>
+
+</div></details></div>
+<h2 id="q12">Question 12: Trace table and conversion to Java <span class="marks-pill">[25 marks]</span></h2>
+<div class="model-q" id="mq12">
+
+<p><strong>(i)</strong> Complete a trace table for the algorithm below with <code>N = 4</code>. Show columns for <code>i</code>, <code>total</code> and the condition <code>i ≤ N</code>. State the final output. <em>(10 marks)</em></p>
+<pre class="pattern">total = 0
+i = 1
+WHILE i &lt;= N DO
+  total = total + i
+  i = i + 1
+END WHILE
+PRINT total</pre>
+<p><strong>(ii)</strong> Name the three types of programming errors and give one example of each. <em>(6 marks)</em></p>
+<p><strong>(iii)</strong> Rewrite the algorithm as a Java method <code>int sumTo(int n)</code> and call it from <code>main</code>. <em>(9 marks)</em></p>
+
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+
+<p><strong>(i)</strong></p>
+<div class="table-wrap"><table class="data"><thead><tr><th>Step</th><th>i</th><th>total</th><th>i ≤ 4</th></tr></thead>
+<tbody>
+<tr><td>Start</td><td>1</td><td>0</td><td>true</td></tr>
+<tr><td>After pass 1</td><td>2</td><td>1</td><td>true</td></tr>
+<tr><td>After pass 2</td><td>3</td><td>3</td><td>true</td></tr>
+<tr><td>After pass 3</td><td>4</td><td>6</td><td>true</td></tr>
+<tr><td>After pass 4</td><td>5</td><td>10</td><td>false → exit</td></tr>
+</tbody></table></div>
+<p>Output: <strong>10</strong>.</p>
+<p><strong>(ii)</strong> Syntax (missing <code>;</code>); runtime (divide by zero / <code>NullPointerException</code>); logic (<code>&lt;</code> instead of <code>&lt;=</code>).</p>
+<div class="code" id="code-14" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">static int sumTo(int n) {
+    int total = 0;
+    for (int i = 1; i &lt;= n; i++) total += i;
+    return total;
+}
+public static void main(String[] args) {
+    System.out.println(sumTo(4)); // 10
+}</code></pre></div>
+
+</div></details></div>
+<h2 id="q13">Question 13: Nested loops and pattern printing <span class="marks-pill">[25 marks]</span></h2>
+<div class="model-q" id="mq13">
+
+<p><strong>(i)</strong> Explain the role of the outer loop and the inner loop when printing a triangular star pattern. <em>(5 marks)</em></p>
+<p><strong>(ii)</strong> Write a Java program that prints the following for <code>n = 5</code>: <em>(10 marks)</em></p>
+<pre class="pattern">*
+**
+***
+****
+*****</pre>
+<p><strong>(iii)</strong> Modify your approach to print this hollow square of side 5. <em>(10 marks)</em></p>
+<pre class="pattern">*****
+*   *
+*   *
+*   *
+*****</pre>
+
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+
+<p><strong>(i)</strong> Outer loop selects the <strong>row</strong>; inner loop prints the required number of characters (stars/spaces) in that row, then <code>println</code> moves to the next line.</p>
+<div class="code" id="code-15" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">int n = 5;
+for (int i = 1; i &lt;= n; i++) {
+    for (int j = 1; j &lt;= i; j++) System.out.print(&quot;*&quot;);
+    System.out.println();
+}</code></pre></div>
+<div class="code" id="code-16" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">int n = 5;
+for (int i = 1; i &lt;= n; i++) {
+    for (int j = 1; j &lt;= n; j++) {
+        if (i == 1 || i == n || j == 1 || j == n) System.out.print(&quot;*&quot;);
+        else System.out.print(&quot; &quot;);
+    }
+    System.out.println();
+}</code></pre></div>
+<p><strong>Explanation:</strong> Hollow shapes use a border condition instead of printing <code>*</code> every time.</p>
+
+</div></details></div>
+<h2 id="q14">Question 14: static and final modifiers with a counter example <span class="marks-pill">[25 marks]</span></h2>
+<div class="model-q" id="mq14">
+
+<p><strong>(i)</strong> What are the three common uses of the <code>final</code> keyword? <em>(6 marks)</em></p>
+<p><strong>(ii)</strong> Why can a static method not use <code>this</code> or instance attributes directly? <em>(5 marks)</em></p>
+<p><strong>(iii)</strong> Write a <code>Student</code> class with a static counter of created objects, a final <code>id</code> assigned in the constructor, and a static method <code>getCount()</code>. Demonstrate creating two students and printing the count. <em>(14 marks)</em></p>
+
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+
+<p><strong>(i)</strong> final variable/attribute (assign once); final method (cannot override); final class (cannot extend).</p>
+<p><strong>(ii)</strong> Static members belong to the class, not an instance. There may be no object, so <code>this</code> and instance fields are unavailable.</p>
+<div class="code" id="code-17" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">class Student {
+    static int count = 0;
+    final int id;
+    String name;
+    Student(String name) {
+        this.name = name;
+        count++;
+        this.id = count;
+    }
+    static int getCount() { return count; }
+}
+public class Main {
+    public static void main(String[] args) {
+        new Student(&quot;Nimal&quot;);
+        new Student(&quot;Kamala&quot;);
+        System.out.println(Student.getCount()); // 2
+    }
+}</code></pre></div>
+
+</div></details></div>
+<h2 id="q15">Question 15: Run-time polymorphism with Shape array <span class="marks-pill">[25 marks]</span></h2>
+<div class="model-q" id="mq15">
+
+<p><strong>(i)</strong> What are the two types of polymorphism in Java and how is each achieved? <em>(6 marks)</em></p>
+<p><strong>(ii)</strong> In <code>Shape s = new Circle(3); s.area();</code> which <code>area()</code> runs and why? <em>(5 marks)</em></p>
+<p><strong>(iii)</strong> Write classes <code>Shape</code>, <code>Circle</code>, <code>Rectangle</code> with overridden <code>area()</code>. Store mixed shapes in a <code>Shape[]</code> and print each area. <em>(14 marks)</em></p>
+<figure class="fig"><svg viewBox="0 0 700 220" role="img" aria-label="Inheritance hierarchy used for polymorphism" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:700px;background:#f8fafc;border-radius:12px;border:1px solid #e2e8f0">
+<rect x="260" y="20" width="180" height="50" rx="8" fill="#ede9fe" stroke="#7c3aed"/><text x="350" y="50" text-anchor="middle" font-weight="700">Shape</text>
+<rect x="80" y="140" width="180" height="50" rx="8" fill="#dbeafe" stroke="#2563eb"/><text x="170" y="170" text-anchor="middle" font-weight="700">Circle</text>
+<rect x="440" y="140" width="180" height="50" rx="8" fill="#dcfce7" stroke="#16a34a"/><text x="530" y="170" text-anchor="middle" font-weight="700">Rectangle</text>
+<path d="M170 140 V90 H350 V70" fill="none" stroke="#334155" stroke-width="1.6"/>
+<path d="M530 140 V90 H350 V70" fill="none" stroke="#334155" stroke-width="1.6"/>
+<polygon points="350,70 342,82 358,82" fill="#fff" stroke="#334155"/>
+</svg><figcaption>Inheritance hierarchy used for polymorphism</figcaption></figure>
+
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+
+<p><strong>(i)</strong> Compile-time via overloading; run-time via overriding.</p>
+<p><strong>(ii)</strong> Circle’s <code>area()</code> — dynamic binding uses the actual object type.</p>
+<div class="code" id="code-18" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">class Shape { double area() { return 0; } }
+class Circle extends Shape {
+    double r; Circle(double r) { this.r = r; }
+    @Override double area() { return Math.PI * r * r; }
+}
+class Rectangle extends Shape {
+    double w, h; Rectangle(double w, double h) { this.w = w; this.h = h; }
+    @Override double area() { return w * h; }
+}
+public class Main {
+    public static void main(String[] args) {
+        Shape[] shapes = { new Circle(3), new Rectangle(4, 5) };
+        for (Shape s : shapes) System.out.println(s.area());
+    }
+}</code></pre></div>
+
+</div></details></div>
+<h2 id="q16">Question 16: Interfaces and multiple payment types <span class="marks-pill">[25 marks]</span></h2>
+<div class="model-q" id="mq16">
+
+<p><strong>(i)</strong> Why can an abstract class not be instantiated? Can it still have a constructor? Why? <em>(7 marks)</em></p>
+<p><strong>(ii)</strong> Define an interface <code>Payable</code> with method <code>pay(double amount)</code> and a default method <code>receipt()</code>. Implement <code>CardPayment</code> and <code>CashPayment</code>. Process both through a <code>Payable[]</code>. <em>(18 marks)</em></p>
+
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+
+<p><strong>(i)</strong> It may contain abstract methods with no body, so an instance would be incomplete. It can have a constructor — called via <code>super(...)</code> from subclasses to initialise shared fields.</p>
+<div class="code" id="code-19" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">interface Payable {
+    void pay(double amount);
+    default void receipt() { System.out.println(&quot;Payment received&quot;); }
+}
+class CardPayment implements Payable {
+    public void pay(double amount) { System.out.println(&quot;Card: &quot; + amount); }
+}
+class CashPayment implements Payable {
+    public void pay(double amount) { System.out.println(&quot;Cash: &quot; + amount); }
+}
+public class Main {
+    public static void main(String[] args) {
+        Payable[] ps = { new CardPayment(), new CashPayment() };
+        for (Payable p : ps) { p.pay(1500); p.receipt(); }
+    }
+}</code></pre></div>
+
+</div></details></div>
+<h2 id="q17">Question 17: Mini scenario: Library Book and Member <span class="marks-pill">[25 marks]</span></h2>
+<div class="model-q" id="mq17">
+
+<p>A library system needs classes <code>Book</code> and <code>Member</code>.</p>
+<ul>
+<li>Book: private <code>isbn</code>, <code>title</code>, <code>available</code>; methods borrow/return style operations.</li>
+<li>Member: private <code>memberId</code>, <code>name</code>; method to attempt borrowing a book.</li>
+</ul>
+<p><strong>(i)</strong> Draw/describe a simple class diagram and state whether Member–Book is association, aggregation or composition. <em>(7 marks)</em></p>
+<p><strong>(ii)</strong> Implement the classes in Java with encapsulation and a demo showing a successful borrow and a failed borrow when not available. <em>(18 marks)</em></p>
+<figure class="fig"><svg viewBox="0 0 700 240" role="img" aria-label="Association: Member uses Book" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:700px;background:#f8fafc;border-radius:12px;border:1px solid #e2e8f0">
+<rect x="60" y="40" width="240" height="152" rx="6" fill="#fff" stroke="#334155" stroke-width="1.6"/>
+<line x1="60" y1="68" x2="300" y2="68" stroke="#334155" stroke-width="1.2"/>
+<line x1="60" y1="122" x2="300" y2="122" stroke="#334155" stroke-width="1.2"/>
+<text x="180.0" y="59" text-anchor="middle" font-size="13" font-weight="700"  fill="#0f172a">Book</text>
+<text x="70" y="86" font-size="12" font-family="Consolas,monospace" fill="#334155">- isbn: String</text>
+<text x="70" y="104" font-size="12" font-family="Consolas,monospace" fill="#334155">- title: String</text>
+<text x="70" y="122" font-size="12" font-family="Consolas,monospace" fill="#334155">- available: boolean</text>
+<text x="70" y="138" font-size="12" font-family="Consolas,monospace" fill="#334155">+ isAvailable()</text>
+<text x="70" y="156" font-size="12" font-family="Consolas,monospace" fill="#334155">+ borrow()</text>
+<text x="70" y="174" font-size="12" font-family="Consolas,monospace" fill="#334155">+ giveBack()</text>
+<rect x="400" y="50" width="240" height="98" rx="6" fill="#fff" stroke="#334155" stroke-width="1.6"/>
+<line x1="400" y1="78" x2="640" y2="78" stroke="#334155" stroke-width="1.2"/>
+<line x1="400" y1="114" x2="640" y2="114" stroke="#334155" stroke-width="1.2"/>
+<text x="520.0" y="69" text-anchor="middle" font-size="13" font-weight="700"  fill="#0f172a">Member</text>
+<text x="410" y="96" font-size="12" font-family="Consolas,monospace" fill="#334155">- memberId: String</text>
+<text x="410" y="114" font-size="12" font-family="Consolas,monospace" fill="#334155">- name: String</text>
+<text x="410" y="130" font-size="12" font-family="Consolas,monospace" fill="#334155">+ borrowBook(b: Book)</text>
+<line x1="300" y1="100" x2="400" y2="100" stroke="#334155" stroke-width="1.8"/>
+<text x="350" y="90" text-anchor="middle" font-size="11" fill="#64748b">borrows</text>
+</svg><figcaption>Association: Member uses Book</figcaption></figure>
+
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+
+<p><strong>(i)</strong> Association (Member uses Book). Neither owns the other’s lifetime; books exist in the library independently of a member.</p>
+<div class="code" id="code-20" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">class Book {
+    private String isbn, title;
+    private boolean available = true;
+    Book(String isbn, String title) { this.isbn = isbn; this.title = title; }
+    boolean isAvailable() { return available; }
+    boolean borrow() {
+        if (!available) return false;
+        available = false; return true;
+    }
+    void giveBack() { available = true; }
+    public String toString() { return title + &quot; (&quot; + isbn + &quot;)&quot;; }
+}
+class Member {
+    private String memberId, name;
+    Member(String memberId, String name) { this.memberId = memberId; this.name = name; }
+    void borrowBook(Book b) {
+        if (b.borrow()) System.out.println(name + &quot; borrowed &quot; + b);
+        else System.out.println(b + &quot; not available&quot;);
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        Book b = new Book(&quot;111&quot;, &quot;OOP in Java&quot;);
+        Member m = new Member(&quot;M01&quot;, &quot;Nimal&quot;);
+        m.borrowBook(b);
+        m.borrowBook(b); // second attempt fails
+    }
+}</code></pre></div>
+
+</div></details></div>
+<h2 id="q18">Question 18: Procedural versus object-oriented design <span class="marks-pill">[25 marks]</span></h2>
+<div class="model-q" id="mq18">
+
+<p><strong>(i)</strong> Define a programming paradigm. <em>(3 marks)</em></p>
+<p><strong>(ii)</strong> Give four differences between procedural and object-oriented programming. <em>(8 marks)</em></p>
+<p><strong>(iii)</strong> For a simple bank account, show a procedural-style fragment (data separate from functions) and an OOP class that encapsulates balance with <code>deposit</code>/<code>withdraw</code>. Explain why the OOP version is safer. <em>(14 marks)</em></p>
+
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+
+<p><strong>(i)</strong> A style or way of organising a program (e.g. procedural, object-oriented).</p>
+<p><strong>(ii)</strong> Unit of design (function vs object); data/functions separate vs bundled; weak vs strong data hiding; reuse by calling/copying vs inheritance/composition; step-focus vs thing-focus; maintenance difficulty vs localised change.</p>
+<div class="code" id="code-21" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">// Procedural style
+static double balance = 1000;
+static void deposit(double a) { balance += a; }
+
+// OOP style
+class BankAccount {
+    private double balance;
+    void deposit(double a) { if (a &gt; 0) balance += a; }
+    void withdraw(double a) {
+        if (a &gt; 0 &amp;&amp; a &lt;= balance) balance -= a;
+    }
+}</code></pre></div>
+<p><strong>Explanation:</strong> Private balance can only change through checked methods, so invalid updates are harder.</p>
+
+</div></details></div>
+<h2 id="q19">Question 19: Testing, errors and a validated setter <span class="marks-pill">[25 marks]</span></h2>
+<div class="model-q" id="mq19">
+
+<p><strong>(i)</strong> Explain normal, boundary and invalid test data with examples for marks in the range 0–100. <em>(9 marks)</em></p>
+<p><strong>(ii)</strong> Differentiate syntax, runtime and logic errors with examples. <em>(6 marks)</em></p>
+<p><strong>(iii)</strong> Write a <code>Product</code> class with private <code>price</code>. Setter must reject negative prices (print a message or throw <code>IllegalArgumentException</code>). Show three test calls: normal, boundary 0, invalid −5. <em>(10 marks)</em></p>
+
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+
+<p><strong>(i)</strong> Normal: typical mid-range (e.g. 72). Boundary: edges 0 and 100 (and 49/50 if grade bands). Invalid: −1, 101, letters.</p>
+<p><strong>(ii)</strong> Syntax — compiler rejects (missing <code>;</code>). Runtime — crashes while running (<code>n/0</code>). Logic — runs but wrong answer (<code>&lt;</code> vs <code>&lt;=</code>).</p>
+<div class="code" id="code-22" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">class Product {
+    private double price;
+    public void setPrice(double price) {
+        if (price &lt; 0) throw new IllegalArgumentException(&quot;price &gt;= 0 required&quot;);
+        this.price = price;
+    }
+    public double getPrice() { return price; }
+}
+public class Main {
+    public static void main(String[] args) {
+        Product p = new Product();
+        p.setPrice(49.90);   // normal
+        p.setPrice(0);       // boundary
+        try { p.setPrice(-5); } catch (IllegalArgumentException ex) {
+            System.out.println(ex.getMessage());
+        }
+    }
+}</code></pre></div>
+
+</div></details></div>
+<h2 id="q20">Question 20: Integrated OOP design: Vehicle hierarchy <span class="marks-pill">[25 marks]</span></h2>
+<div class="model-q" id="mq20">
+
+<p>Design and implement a small system:</p>
+<ul>
+<li>Abstract superclass <code>Vehicle</code> with protected <code>regNo</code>, constructor, abstract <code>tax()</code>, concrete <code>display()</code>.</li>
+<li>Subclasses <code>Car</code> (tax = 5000) and <code>Bike</code> (tax = 1500).</li>
+<li>Interface <code>Insurable</code> with <code>premium()</code>; both subclasses implement it (Car 12000, Bike 3000).</li>
+</ul>
+<p><strong>(i)</strong> Sketch the class diagram relationships (inheritance and realisation). <em>(5 marks)</em></p>
+<p><strong>(ii)</strong> Write the complete Java code and a <code>main</code> that stores both in a <code>Vehicle[]</code>, printing registration, tax and premium for each. <em>(20 marks)</em></p>
+<figure class="fig"><svg viewBox="0 0 720 320" role="img" aria-label="Vehicle hierarchy with Insurable interface" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:700px;background:#f8fafc;border-radius:12px;border:1px solid #e2e8f0">
+<rect x="250" y="10" width="200" height="98" rx="6" fill="#fff" stroke="#334155" stroke-width="1.6"/>
+<line x1="250" y1="38" x2="450" y2="38" stroke="#334155" stroke-width="1.2"/>
+<line x1="250" y1="56" x2="450" y2="56" stroke="#334155" stroke-width="1.2"/>
+<text x="350.0" y="29" text-anchor="middle" font-size="13" font-weight="700" font-style="italic" fill="#0f172a">Vehicle</text>
+<text x="260" y="56" font-size="12" font-family="Consolas,monospace" fill="#334155"># regNo: String</text>
+<text x="260" y="72" font-size="12" font-family="Consolas,monospace" fill="#334155">+ tax(): double</text>
+<text x="260" y="90" font-size="12" font-family="Consolas,monospace" fill="#334155">+ display(): void</text>
+<rect x="520" y="20" width="160" height="80" rx="6" fill="#fff" stroke="#334155" stroke-width="1.6"/>
+<line x1="520" y1="48" x2="680" y2="48" stroke="#334155" stroke-width="1.2"/>
+<line x1="520" y1="66" x2="680" y2="66" stroke="#334155" stroke-width="1.2"/>
+<text x="600.0" y="39" text-anchor="middle" font-size="13" font-weight="700" font-style="italic" fill="#0f172a">«interface» Insurable</text>
+<text x="530" y="66" font-size="12" font-family="Consolas,monospace" fill="#334155">—</text>
+<text x="530" y="82" font-size="12" font-family="Consolas,monospace" fill="#334155">+ premium(): double</text>
+<rect x="80" y="160" width="180" height="98" rx="6" fill="#fff" stroke="#334155" stroke-width="1.6"/>
+<line x1="80" y1="188" x2="260" y2="188" stroke="#334155" stroke-width="1.2"/>
+<line x1="80" y1="206" x2="260" y2="206" stroke="#334155" stroke-width="1.2"/>
+<text x="170.0" y="179" text-anchor="middle" font-size="13" font-weight="700"  fill="#0f172a">Car</text>
+<text x="90" y="206" font-size="12" font-family="Consolas,monospace" fill="#334155">—</text>
+<text x="90" y="222" font-size="12" font-family="Consolas,monospace" fill="#334155">+ tax()</text>
+<text x="90" y="240" font-size="12" font-family="Consolas,monospace" fill="#334155">+ premium()</text>
+<rect x="380" y="160" width="180" height="98" rx="6" fill="#fff" stroke="#334155" stroke-width="1.6"/>
+<line x1="380" y1="188" x2="560" y2="188" stroke="#334155" stroke-width="1.2"/>
+<line x1="380" y1="206" x2="560" y2="206" stroke="#334155" stroke-width="1.2"/>
+<text x="470.0" y="179" text-anchor="middle" font-size="13" font-weight="700"  fill="#0f172a">Bike</text>
+<text x="390" y="206" font-size="12" font-family="Consolas,monospace" fill="#334155">—</text>
+<text x="390" y="222" font-size="12" font-family="Consolas,monospace" fill="#334155">+ tax()</text>
+<text x="390" y="240" font-size="12" font-family="Consolas,monospace" fill="#334155">+ premium()</text>
+<path d="M170 160 V100 H350 V78" fill="none" stroke="#334155"/><polygon points="350,78 342,90 358,90" fill="#fff" stroke="#334155"/>
+<path d="M470 160 V100 H350 V78" fill="none" stroke="#334155"/>
+<path d="M170 160 L520 70" fill="none" stroke="#64748b" stroke-dasharray="4 3"/>
+<path d="M470 160 L520 70" fill="none" stroke="#64748b" stroke-dasharray="4 3"/>
+</svg><figcaption>Vehicle hierarchy with Insurable interface</figcaption></figure>
+
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+
+<p><strong>(i)</strong> Solid triangle arrowheads from Car/Bike to Vehicle (inheritance). Dashed arrowheads to Insurable (realisation/implements).</p>
+<div class="code" id="code-23" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">interface Insurable { double premium(); }
+abstract class Vehicle {
+    protected String regNo;
+    Vehicle(String regNo) { this.regNo = regNo; }
+    abstract double tax();
+    void display() {
+        System.out.println(regNo + &quot; tax=&quot; + tax());
+    }
+}
+class Car extends Vehicle implements Insurable {
+    Car(String r) { super(r); }
+    public double tax() { return 5000; }
+    public double premium() { return 12000; }
+}
+class Bike extends Vehicle implements Insurable {
+    Bike(String r) { super(r); }
+    public double tax() { return 1500; }
+    public double premium() { return 3000; }
+}
+public class Main {
+    public static void main(String[] args) {
+        Vehicle[] vs = { new Car(&quot;CAR-01&quot;), new Bike(&quot;BIKE-02&quot;) };
+        for (Vehicle v : vs) {
+            v.display();
+            System.out.println(&quot;premium=&quot; + ((Insurable) v).premium());
+        }
+    }
+}</code></pre></div>
+<p><strong>Explanation:</strong> This single question tests abstract classes, inheritance, interfaces, overriding and polymorphism — typical of a full 25-mark paper question.</p>
+
+</div></details></div>
+<h2 id="q21">Question 21: Exception handling with a safe Divider class <span class="marks-pill">[25 marks]</span></h2>
+<div class="model-q" id="mq21">
+
+<p><strong>(i)</strong> Explain the purpose of <code>try</code>, <code>catch</code> and <code>finally</code> in Java. Give one example of when each runs. <em>(6 marks)</em></p>
+<p><strong>(ii)</strong> Differentiate checked and unchecked exceptions with one example of each. <em>(4 marks)</em></p>
+<p><strong>(iii)</strong> Write a class <code>Divider</code> with method <code>double divide(int a, int b)</code> that throws <code>ArithmeticException</code> if <code>b == 0</code>.
+In <code>main</code>, read two integers (hard-code sample values), call <code>divide</code> inside try-catch-finally, print the result or an error message, and always print <code>"Done"</code> from <code>finally</code>. <em>(15 marks)</em></p>
+
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+
+<p><strong>(i)</strong></p>
+<ul>
+<li><code>try</code> — wraps code that may throw; body runs first.</li>
+<li><code>catch</code> — runs only if a matching exception is thrown.</li>
+<li><code>finally</code> — runs after try/catch whether or not an exception occurred (cleanup).</li>
+</ul>
+<p><strong>Explanation:</strong> Exceptions separate normal flow from error handling so methods can signal failure without cryptic return codes.</p>
+<p><strong>(ii)</strong> Checked (e.g. <code>IOException</code>) must be declared or caught at compile time. Unchecked (e.g. <code>NullPointerException</code>, <code>ArithmeticException</code>) extend <code>RuntimeException</code> and need not be declared.</p>
+<div class="code" id="code-24" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">public class Divider {
+    public double divide(int a, int b) {
+        if (b == 0) throw new ArithmeticException(&quot;Division by zero&quot;);
+        return (double) a / b;
+    }
+    public static void main(String[] args) {
+        Divider d = new Divider();
+        try {
+            System.out.println(d.divide(10, 2));
+            System.out.println(d.divide(10, 0));
+        } catch (ArithmeticException ex) {
+            System.out.println(&quot;Error: &quot; + ex.getMessage());
+        } finally {
+            System.out.println(&quot;Done&quot;);
+        }
+    }
+}</code></pre></div>
+<p><strong>Explanation:</strong> Throwing from the class keeps validation with the behaviour; <code>main</code> only decides how to report the error.</p>
+
+</div></details></div>
+<h2 id="q22">Question 22: Array of objects: Product inventory totals <span class="marks-pill">[25 marks]</span></h2>
+<div class="model-q" id="mq22">
+
+<p><strong>(i)</strong> What is an array of objects? How does it differ from an array of primitive values? <em>(4 marks)</em></p>
+<p><strong>(ii)</strong> Design class <code>Product</code> with private fields <code>id</code>, <code>name</code>, <code>price</code>, <code>qty</code>, a constructor, getters, and <code>lineTotal()</code> returning <code>price * qty</code>. <em>(8 marks)</em></p>
+<p><strong>(iii)</strong> In <code>main</code>, create a <code>Product[3]</code>, fill three products, print each line total and the grand total of the inventory. <em>(13 marks)</em></p>
+
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+
+<p><strong>(i)</strong> An array of objects stores references to instances (or <code>null</code>). A primitive array stores the values themselves (e.g. <code>int[]</code>). Objects need construction; primitives do not.</p>
+<div class="code" id="code-25" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">public class Product {
+    private int id;
+    private String name;
+    private double price;
+    private int qty;
+    public Product(int id, String name, double price, int qty) {
+        this.id = id; this.name = name; this.price = price; this.qty = qty;
+    }
+    public double lineTotal() { return price * qty; }
+    public String getName() { return name; }
+}
+public class Inventory {
+    public static void main(String[] args) {
+        Product[] stock = {
+            new Product(1, &quot;USB Cable&quot;, 450, 10),
+            new Product(2, &quot;Mouse&quot;, 1200, 5),
+            new Product(3, &quot;Keyboard&quot;, 2500, 3)
+        };
+        double grand = 0;
+        for (Product p : stock) {
+            System.out.println(p.getName() + &quot; = &quot; + p.lineTotal());
+            grand += p.lineTotal();
+        }
+        System.out.println(&quot;Grand total = &quot; + grand);
+    }
+}</code></pre></div>
+<p><strong>Explanation:</strong> Encapsulating product data keeps the loop simple: each object knows how to compute its own line total.</p>
+
+</div></details></div>
+<h2 id="q23">Question 23: super keyword, constructor chaining and method override <span class="marks-pill">[25 marks]</span></h2>
+<div class="model-q" id="mq23">
+
+<p><strong>(i)</strong> State three uses of the <code>super</code> keyword in Java. <em>(6 marks)</em></p>
+<p><strong>(ii)</strong> Class <code>Person</code> has <code>name</code> and a constructor. Class <code>Student</code> extends <code>Person</code>, adds <code>indexNo</code>, and overrides <code>display()</code>.
+Write both classes so <code>Student</code> calls the superclass constructor and <code>display()</code>, then prints the index number. Include a short <code>main</code>. <em>(19 marks)</em></p>
+
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+
+<p><strong>(i)</strong> (1) Call a superclass constructor: <code>super(...)</code>. (2) Call an overridden superclass method: <code>super.method()</code>. (3) Access a hidden superclass field: <code>super.field</code>.</p>
+<div class="code" id="code-26" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">class Person {
+    protected String name;
+    Person(String name) { this.name = name; }
+    void display() { System.out.println(&quot;Name: &quot; + name); }
+}
+class Student extends Person {
+    private String indexNo;
+    Student(String name, String indexNo) {
+        super(name);
+        this.indexNo = indexNo;
+    }
+    @Override
+    void display() {
+        super.display();
+        System.out.println(&quot;Index: &quot; + indexNo);
+    }
+}
+public class Demo {
+    public static void main(String[] args) {
+        new Student(&quot;Asha&quot;, &quot;IT/2024/01&quot;).display();
+    }
+}</code></pre></div>
+<p><strong>Explanation:</strong> Constructor chaining with <code>super</code> initialises inherited state first; calling <code>super.display()</code> avoids duplicating the name-print logic.</p>
+
+</div></details></div>
+<h2 id="q24">Question 24: Multilevel inheritance: Person → Employee → Manager <span class="marks-pill">[25 marks]</span></h2>
+<div class="model-q" id="mq24">
+
+<p><strong>(i)</strong> Define multilevel inheritance and draw a simple hierarchy for Person → Employee → Manager. <em>(5 marks)</em></p>
+<figure class="fig"><svg viewBox="0 0 680 340" role="img" aria-label="Multilevel inheritance chain" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:700px;background:#f8fafc;border-radius:12px;border:1px solid #e2e8f0">
+<rect x="260" y="8" width="160" height="80" rx="6" fill="#fff" stroke="#334155" stroke-width="1.6"/>
+<line x1="260" y1="36" x2="420" y2="36" stroke="#334155" stroke-width="1.2"/>
+<line x1="260" y1="54" x2="420" y2="54" stroke="#334155" stroke-width="1.2"/>
+<text x="340.0" y="27" text-anchor="middle" font-size="13" font-weight="700"  fill="#0f172a">Person</text>
+<text x="270" y="54" font-size="12" font-family="Consolas,monospace" fill="#334155"># name</text>
+<text x="270" y="70" font-size="12" font-family="Consolas,monospace" fill="#334155">+ show()</text>
+<rect x="260" y="110" width="160" height="98" rx="6" fill="#fff" stroke="#334155" stroke-width="1.6"/>
+<line x1="260" y1="138" x2="420" y2="138" stroke="#334155" stroke-width="1.2"/>
+<line x1="260" y1="174" x2="420" y2="174" stroke="#334155" stroke-width="1.2"/>
+<text x="340.0" y="129" text-anchor="middle" font-size="13" font-weight="700"  fill="#0f172a">Employee</text>
+<text x="270" y="156" font-size="12" font-family="Consolas,monospace" fill="#334155"># empId</text>
+<text x="270" y="174" font-size="12" font-family="Consolas,monospace" fill="#334155"># salary</text>
+<text x="270" y="190" font-size="12" font-family="Consolas,monospace" fill="#334155">+ show()</text>
+<rect x="260" y="220" width="160" height="80" rx="6" fill="#fff" stroke="#334155" stroke-width="1.6"/>
+<line x1="260" y1="248" x2="420" y2="248" stroke="#334155" stroke-width="1.2"/>
+<line x1="260" y1="266" x2="420" y2="266" stroke="#334155" stroke-width="1.2"/>
+<text x="340.0" y="239" text-anchor="middle" font-size="13" font-weight="700"  fill="#0f172a">Manager</text>
+<text x="270" y="266" font-size="12" font-family="Consolas,monospace" fill="#334155"># dept</text>
+<text x="270" y="282" font-size="12" font-family="Consolas,monospace" fill="#334155">+ show()</text>
+<path d="M340 110 V76" fill="none" stroke="#334155"/><polygon points="340,76 332,88 348,88" fill="#fff" stroke="#334155"/>
+<path d="M340 220 V186" fill="none" stroke="#334155"/><polygon points="340,186 332,198 348,198" fill="#fff" stroke="#334155"/>
+</svg><figcaption>Multilevel inheritance chain</figcaption></figure>
+<p><strong>(ii)</strong> Implement the three classes. Each level adds fields and overrides <code>show()</code> using <code>super.show()</code>. Demonstrate with one <code>Manager</code> object. <em>(20 marks)</em></p>
+
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+
+<p><strong>(i)</strong> Multilevel inheritance: a class inherits from a child that already inherits from another class (A → B → C).</p>
+<div class="code" id="code-27" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">class Person {
+    protected String name;
+    Person(String name) { this.name = name; }
+    void show() { System.out.println(&quot;Name: &quot; + name); }
+}
+class Employee extends Person {
+    protected int empId;
+    protected double salary;
+    Employee(String name, int empId, double salary) {
+        super(name); this.empId = empId; this.salary = salary;
+    }
+    void show() {
+        super.show();
+        System.out.println(&quot;Id: &quot; + empId + &quot; Salary: &quot; + salary);
+    }
+}
+class Manager extends Employee {
+    private String dept;
+    Manager(String name, int empId, double salary, String dept) {
+        super(name, empId, salary); this.dept = dept;
+    }
+    void show() {
+        super.show();
+        System.out.println(&quot;Dept: &quot; + dept);
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        new Manager(&quot;Nimal&quot;, 101, 95000, &quot;IT&quot;).show();
+    }
+}</code></pre></div>
+<p><strong>Explanation:</strong> Each level reuses the previous display and only adds its own details — typical exam multilevel inheritance coding.</p>
+
+</div></details></div>
+<h2 id="q25">Question 25: String processing: WordStats class <span class="marks-pill">[25 marks]</span></h2>
+<div class="model-q" id="mq25">
+
+<p><strong>(i)</strong> List four useful methods of the <code>String</code> class and state what each does. <em>(4 marks)</em></p>
+<p><strong>(ii)</strong> Write class <code>WordStats</code> that stores a sentence and provides:</p>
+<ul>
+<li><code>int wordCount()</code></li>
+<li><code>int vowelCount()</code> (a,e,i,o,u case-insensitive)</li>
+<li><code>String reverseWords()</code> — reverse the order of words</li>
+</ul>
+<p>Demonstrate with the sentence <code>"Object Oriented Programming"</code>. <em>(21 marks)</em></p>
+
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+
+<p><strong>(i)</strong> Examples: <code>length()</code>, <code>charAt(i)</code>, <code>toLowerCase()</code>, <code>split(" ")</code>, <code>equals()</code>, <code>substring()</code> (any four).</p>
+<div class="code" id="code-28" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">public class WordStats {
+    private String sentence;
+    public WordStats(String sentence) { this.sentence = sentence.trim(); }
+    public int wordCount() {
+        if (sentence.isEmpty()) return 0;
+        return sentence.split(&quot;\\s+&quot;).length;
+    }
+    public int vowelCount() {
+        int c = 0;
+        String s = sentence.toLowerCase();
+        for (int i = 0; i &lt; s.length(); i++) {
+            char ch = s.charAt(i);
+            if (&quot;aeiou&quot;.indexOf(ch) &gt;= 0) c++;
+        }
+        return c;
+    }
+    public String reverseWords() {
+        String[] w = sentence.split(&quot;\\s+&quot;);
+        StringBuilder sb = new StringBuilder();
+        for (int i = w.length - 1; i &gt;= 0; i--) {
+            sb.append(w[i]);
+            if (i &gt; 0) sb.append(&#x27; &#x27;);
+        }
+        return sb.toString();
+    }
+    public static void main(String[] args) {
+        WordStats ws = new WordStats(&quot;Object Oriented Programming&quot;);
+        System.out.println(ws.wordCount());
+        System.out.println(ws.vowelCount());
+        System.out.println(ws.reverseWords());
+    }
+}</code></pre></div>
+<p><strong>Explanation:</strong> Wrapping string logic in a class keeps related operations together and matches OOP exam style better than scattered static helpers.</p>
+
+</div></details></div>
+<h2 id="q26">Question 26: Recursion versus iteration: FactorialHelper <span class="marks-pill">[25 marks]</span></h2>
+<div class="model-q" id="mq26">
+
+<p><strong>(i)</strong> Define recursion. State two advantages and two disadvantages compared with iteration. <em>(6 marks)</em></p>
+<p><strong>(ii)</strong> Write class <code>FactorialHelper</code> with:</p>
+<ul>
+<li><code>long factorialIter(int n)</code></li>
+<li><code>long factorialRec(int n)</code></li>
+</ul>
+<p>Validate <code>n &gt;= 0</code>. Show both results for <code>n = 5</code> in <code>main</code>. <em>(19 marks)</em></p>
+
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+
+<p><strong>(i)</strong> Recursion: a method calls itself to solve a smaller instance of the same problem.
+Advantages: elegant for trees/divide-and-conquer; mirrors mathematical definitions.
+Disadvantages: stack overflow risk; often slower/more memory than a simple loop.</p>
+<div class="code" id="code-29" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">public class FactorialHelper {
+    public long factorialIter(int n) {
+        if (n &lt; 0) throw new IllegalArgumentException(&quot;n &lt; 0&quot;);
+        long f = 1;
+        for (int i = 2; i &lt;= n; i++) f *= i;
+        return f;
+    }
+    public long factorialRec(int n) {
+        if (n &lt; 0) throw new IllegalArgumentException(&quot;n &lt; 0&quot;);
+        if (n &lt;= 1) return 1;
+        return n * factorialRec(n - 1);
+    }
+    public static void main(String[] args) {
+        FactorialHelper h = new FactorialHelper();
+        System.out.println(h.factorialIter(5));
+        System.out.println(h.factorialRec(5));
+    }
+}</code></pre></div>
+<p><strong>Explanation:</strong> Both return 120 for n=5; recursion stops at the base case <code>n &lt;= 1</code>.</p>
+
+</div></details></div>
+<h2 id="q27">Question 27: Flowchart to OOP: electricity bill calculator <span class="marks-pill">[25 marks]</span></h2>
+<div class="model-q" id="mq27">
+
+<p>A utility company bills as follows: first 30 units at Rs. 10, next 70 units at Rs. 15, remaining at Rs. 20. Fixed charge Rs. 150 is always added.</p>
+<div class="fig"><div class="flow" style="flex-direction:column;align-items:stretch;gap:6px"><span class="flow-step"><span class="flow-n">1</span>Start</span><span class="flow-arrow">↓</span><span class="flow-step"><span class="flow-n">2</span>Read units</span><span class="flow-arrow">↓</span><span class="flow-step"><span class="flow-n">3</span>If units ≤ 30: energy = units × 10</span><span class="flow-arrow">↓</span><span class="flow-step"><span class="flow-n">4</span>Else if units ≤ 100: energy = 30×10 + (units−30)×15</span><span class="flow-arrow">↓</span><span class="flow-step"><span class="flow-n">5</span>Else: energy = 30×10 + 70×15 + (units−100)×20</span><span class="flow-arrow">↓</span><span class="flow-step"><span class="flow-n">6</span>bill = energy + 150</span><span class="flow-arrow">↓</span><span class="flow-step"><span class="flow-n">7</span>Display bill</span><span class="flow-arrow">↓</span><span class="flow-step"><span class="flow-n">8</span>Stop</span></div><figcaption>Electricity bill calculation</figcaption></div>
+<p><strong>(i)</strong> Write pseudocode for the process. <em>(7 marks)</em></p>
+<p><strong>(ii)</strong> Implement class <code>BillCalculator</code> with private <code>units</code>, constructor, <code>compute()</code> returning the bill, and a demo <code>main</code> for 120 units. <em>(18 marks)</em></p>
+
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+
+<div class="code" id="code-30" data-lang="pseudo"><div class="code-head"><span class="lang lang-pseudo">Pseudocode</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-pseudo">BEGIN
+  READ units
+  IF units &lt;= 30 THEN
+    energy = units * 10
+  ELSE IF units &lt;= 100 THEN
+    energy = 30*10 + (units-30)*15
+  ELSE
+    energy = 30*10 + 70*15 + (units-100)*20
+  END IF
+  bill = energy + 150
+  PRINT bill
+END</code></pre></div>
+<div class="code" id="code-31" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">public class BillCalculator {
+    private int units;
+    public BillCalculator(int units) { this.units = units; }
+    public double compute() {
+        double energy;
+        if (units &lt;= 30) energy = units * 10;
+        else if (units &lt;= 100) energy = 30*10 + (units-30)*15;
+        else energy = 30*10 + 70*15 + (units-100)*20;
+        return energy + 150;
+    }
+    public static void main(String[] args) {
+        System.out.println(new BillCalculator(120).compute()); // 1900.0
+    }
+}</code></pre></div>
+<p><strong>Explanation:</strong> For 120 units: 30×10 + 70×15 + 20×20 = 1750 energy, plus fixed 150 → <strong>1900</strong>.</p>
+
+</div></details></div>
+<h2 id="q28">Question 28: equals, == and object identity <span class="marks-pill">[25 marks]</span></h2>
+<div class="model-q" id="mq28">
+
+<p><strong>(i)</strong> Explain the difference between <code>==</code> and <code>equals()</code> for reference types in Java. <em>(5 marks)</em></p>
+<p><strong>(ii)</strong> Why should you override <code>equals()</code> when two objects may represent the same business key (e.g. same student ID)? <em>(4 marks)</em></p>
+<p><strong>(iii)</strong> Write class <code>Book</code> with <code>isbn</code> and <code>title</code>. Override <code>equals</code> so two books with the same ISBN are equal. Demonstrate with three objects in <code>main</code> (two sharing an ISBN). <em>(16 marks)</em></p>
+
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+
+<p><strong>(i)</strong> <code>==</code> compares references (same object in memory). <code>equals()</code> can compare meaningful content when overridden; default <code>Object.equals</code> is also reference equality.</p>
+<p><strong>(ii)</strong> Business logic often cares about logical equality (same ID/ISBN), not whether two variables point to one instance. Collections like searching a list also rely on <code>equals</code>.</p>
+<div class="code" id="code-32" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">public class Book {
+    private String isbn;
+    private String title;
+    public Book(String isbn, String title) {
+        this.isbn = isbn; this.title = title;
+    }
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Book)) return false;
+        Book b = (Book) o;
+        return isbn != null &amp;&amp; isbn.equals(b.isbn);
+    }
+    public static void main(String[] args) {
+        Book a = new Book(&quot;978-1&quot;, &quot;Java Basics&quot;);
+        Book b = new Book(&quot;978-1&quot;, &quot;Java Basics (2nd)&quot;);
+        Book c = new Book(&quot;978-2&quot;, &quot;Networks&quot;);
+        System.out.println(a == b);       // false
+        System.out.println(a.equals(b));  // true
+        System.out.println(a.equals(c));  // false
+    }
+}</code></pre></div>
+<p><strong>Explanation:</strong> Same ISBN ⇒ logically the same book even if titles differ slightly or objects are distinct.</p>
+
+</div></details></div>
+<h2 id="q29">Question 29: static nested design: Counter and AppConfig <span class="marks-pill">[25 marks]</span></h2>
+<div class="model-q" id="mq29">
+
+<p><strong>(i)</strong> Explain <code>static</code> variables and <code>static</code> methods. When is a static method appropriate? <em>(6 marks)</em></p>
+<p><strong>(ii)</strong> Implement class <code>Counter</code> with a private static <code>created</code> count, incremented in every constructor, and a static <code>getCreated()</code>.
+Also implement a simple <code>AppConfig</code> with a private constructor and static <code>getInstance()</code> returning one shared instance (lazy singleton) holding a <code>appName</code>. Demo both in <code>main</code>. <em>(19 marks)</em></p>
+
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+
+<p><strong>(i)</strong> Static members belong to the class, not an instance. Static methods are suitable for utilities that need no object state (e.g. <code>Math.max</code>) or factory/singleton accessors.</p>
+<div class="code" id="code-33" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">class Counter {
+    private static int created = 0;
+    private int id;
+    Counter() { id = ++created; }
+    static int getCreated() { return created; }
+}
+class AppConfig {
+    private static AppConfig instance;
+    private String appName = &quot;OOP Lab&quot;;
+    private AppConfig() {}
+    public static AppConfig getInstance() {
+        if (instance == null) instance = new AppConfig();
+        return instance;
+    }
+    public String getAppName() { return appName; }
+}
+public class Demo {
+    public static void main(String[] args) {
+        new Counter(); new Counter();
+        System.out.println(Counter.getCreated()); // 2
+        System.out.println(AppConfig.getInstance().getAppName());
+    }
+}</code></pre></div>
+<p><strong>Explanation:</strong> The counter tracks how many objects exist; the singleton ensures one shared configuration object.</p>
+
+</div></details></div>
+<h2 id="q30">Question 30: Interface segregation: Printable and Exportable <span class="marks-pill">[25 marks]</span></h2>
+<div class="model-q" id="mq30">
+
+<p><strong>(i)</strong> Why might a class implement more than one interface? Contrast this with single class inheritance in Java. <em>(5 marks)</em></p>
+<p><strong>(ii)</strong> Define interfaces <code>Printable</code> (<code>print()</code>) and <code>Exportable</code> (<code>export(String path)</code>).
+Class <code>Report</code> has a <code>title</code> and implements both. Show polymorphic use via interface references in <code>main</code>. <em>(20 marks)</em></p>
+
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+
+<p><strong>(i)</strong> Multiple interfaces let a class play several roles without the diamond problem of multiple class inheritance. Java allows one superclass but many interfaces.</p>
+<div class="code" id="code-34" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">interface Printable { void print(); }
+interface Exportable { void export(String path); }
+class Report implements Printable, Exportable {
+    private String title;
+    Report(String title) { this.title = title; }
+    public void print() { System.out.println(&quot;PRINT: &quot; + title); }
+    public void export(String path) {
+        System.out.println(&quot;EXPORT &quot; + title + &quot; -&gt; &quot; + path);
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        Report r = new Report(&quot;Monthly Sales&quot;);
+        Printable p = r;
+        Exportable e = r;
+        p.print();
+        e.export(&quot;sales.txt&quot;);
+    }
+}</code></pre></div>
+<p><strong>Explanation:</strong> Callers that only need printing depend on <code>Printable</code>, not the full <code>Report</code> — a key OOP design idea.</p>
+
+</div></details></div>
+<h2 id="q31">Question 31: 2D arrays: Classroom seat map marks <span class="marks-pill">[25 marks]</span></h2>
+<div class="model-q" id="mq31">
+
+<p><strong>(i)</strong> Explain how a 2D array is organised in Java (rows and columns). <em>(3 marks)</em></p>
+<p><strong>(ii)</strong> Write class <code>SeatMap</code> that stores a <code>int[rows][cols]</code> of marks.
+Provide <code>set(r,c,v)</code>, <code>rowAverage(r)</code>, and <code>maxMark()</code>. Demo a 2×3 grid in <code>main</code>. <em>(22 marks)</em></p>
+
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+
+<p><strong>(i)</strong> A 2D array is an array of rows; each row is an <code>int[]</code>. Element at row <code>i</code>, column <code>j</code> is <code>a[i][j]</code>.</p>
+<div class="code" id="code-35" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">public class SeatMap {
+    private int[][] marks;
+    public SeatMap(int rows, int cols) { marks = new int[rows][cols]; }
+    public void set(int r, int c, int v) { marks[r][c] = v; }
+    public double rowAverage(int r) {
+        int sum = 0;
+        for (int v : marks[r]) sum += v;
+        return (double) sum / marks[r].length;
+    }
+    public int maxMark() {
+        int max = marks[0][0];
+        for (int[] row : marks)
+            for (int v : row) if (v &gt; max) max = v;
+        return max;
+    }
+    public static void main(String[] args) {
+        SeatMap m = new SeatMap(2, 3);
+        m.set(0,0,70); m.set(0,1,80); m.set(0,2,90);
+        m.set(1,0,60); m.set(1,1,75); m.set(1,2,85);
+        System.out.println(m.rowAverage(0));
+        System.out.println(m.maxMark());
+    }
+}</code></pre></div>
+<p><strong>Explanation:</strong> Encapsulating the grid prevents callers from mismanaging indices and keeps average/max logic reusable.</p>
+
+</div></details></div>
+<h2 id="q32">Question 32: Menu-driven console OOP: BankMenu <span class="marks-pill">[25 marks]</span></h2>
+<div class="model-q" id="mq32">
+
+<p>Using the flowchart below, implement a small menu-driven banking demo.</p>
+<div class="fig"><div class="flow" style="flex-direction:column;align-items:stretch;gap:6px"><span class="flow-step"><span class="flow-n">1</span>Start</span><span class="flow-arrow">↓</span><span class="flow-step"><span class="flow-n">2</span>Create Account(balance=0)</span><span class="flow-arrow">↓</span><span class="flow-step"><span class="flow-n">3</span>Show menu: 1 Deposit 2 Withdraw 3 Balance 4 Exit</span><span class="flow-arrow">↓</span><span class="flow-step"><span class="flow-n">4</span>Read choice</span><span class="flow-arrow">↓</span><span class="flow-step"><span class="flow-n">5</span>If 1: deposit amount</span><span class="flow-arrow">↓</span><span class="flow-step"><span class="flow-n">6</span>If 2: withdraw if funds allow</span><span class="flow-arrow">↓</span><span class="flow-step"><span class="flow-n">7</span>If 3: display balance</span><span class="flow-arrow">↓</span><span class="flow-step"><span class="flow-n">8</span>If 4: stop else loop to menu</span></div><figcaption>Menu-driven account operations</figcaption></div>
+<p><strong>(i)</strong> Write class <code>Account</code> with deposit, withdraw (reject overdraft), and getBalance. <em>(10 marks)</em></p>
+<p><strong>(ii)</strong> Write <code>BankMenu</code> with a loop simulating choices 1,2,3,4 using hard-coded sample operations (or comments showing Scanner use). <em>(15 marks)</em></p>
+
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+
+<div class="code" id="code-36" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">class Account {
+    private double balance;
+    public void deposit(double a) {
+        if (a &gt; 0) balance += a;
+    }
+    public boolean withdraw(double a) {
+        if (a &gt; 0 &amp;&amp; a &lt;= balance) { balance -= a; return true; }
+        return false;
+    }
+    public double getBalance() { return balance; }
+}
+public class BankMenu {
+    public static void main(String[] args) {
+        Account acc = new Account();
+        // Simulated choices: deposit 1000, withdraw 300, show balance, exit
+        int[] choices = {1, 2, 3, 4};
+        double[] amounts = {1000, 300, 0, 0};
+        for (int i = 0; i &lt; choices.length; i++) {
+            int ch = choices[i];
+            if (ch == 1) acc.deposit(amounts[i]);
+            else if (ch == 2) {
+                if (!acc.withdraw(amounts[i])) System.out.println(&quot;Insufficient&quot;);
+            } else if (ch == 3) System.out.println(&quot;Balance=&quot; + acc.getBalance());
+            else if (ch == 4) break;
+        }
+    }
+}</code></pre></div>
+<p><strong>Explanation:</strong> The <code>Account</code> class owns the rules; the menu only maps choices to method calls — separation of concerns.</p>
+
+</div></details></div>
+<h2 id="q33">Question 33: Aggregation: University Department and Lecturers <span class="marks-pill">[25 marks]</span></h2>
+<div class="model-q" id="mq33">
+
+<p><strong>(i)</strong> Define aggregation. How does it differ from composition? <em>(5 marks)</em></p>
+<figure class="fig"><svg viewBox="0 0 640 220" role="img" aria-label="Department aggregates Lecturers" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:700px;background:#f8fafc;border-radius:12px;border:1px solid #e2e8f0">
+<rect x="40" y="40" width="220" height="116" rx="6" fill="#fff" stroke="#334155" stroke-width="1.6"/>
+<line x1="40" y1="68" x2="260" y2="68" stroke="#334155" stroke-width="1.2"/>
+<line x1="40" y1="104" x2="260" y2="104" stroke="#334155" stroke-width="1.2"/>
+<text x="150.0" y="59" text-anchor="middle" font-size="13" font-weight="700"  fill="#0f172a">Department</text>
+<text x="50" y="86" font-size="12" font-family="Consolas,monospace" fill="#334155">- name</text>
+<text x="50" y="104" font-size="12" font-family="Consolas,monospace" fill="#334155">- lecturers: List</text>
+<text x="50" y="120" font-size="12" font-family="Consolas,monospace" fill="#334155">+ add(Lecturer)</text>
+<text x="50" y="138" font-size="12" font-family="Consolas,monospace" fill="#334155">+ list()</text>
+<rect x="400" y="60" width="180" height="98" rx="6" fill="#fff" stroke="#334155" stroke-width="1.6"/>
+<line x1="400" y1="88" x2="580" y2="88" stroke="#334155" stroke-width="1.2"/>
+<line x1="400" y1="124" x2="580" y2="124" stroke="#334155" stroke-width="1.2"/>
+<text x="490.0" y="79" text-anchor="middle" font-size="13" font-weight="700"  fill="#0f172a">Lecturer</text>
+<text x="410" y="106" font-size="12" font-family="Consolas,monospace" fill="#334155">- id</text>
+<text x="410" y="124" font-size="12" font-family="Consolas,monospace" fill="#334155">- name</text>
+<text x="410" y="140" font-size="12" font-family="Consolas,monospace" fill="#334155">+ getName()</text>
+<path d="M260 100 H400" fill="none" stroke="#334155" stroke-width="1.6"/>
+<text x="310" y="90" font-size="12" fill="#475569">◇ aggregation</text>
+</svg><figcaption>Department aggregates Lecturers</figcaption></figure>
+<p><strong>(ii)</strong> Implement <code>Lecturer</code> and <code>Department</code> (array or list of lecturers). Adding a lecturer must not create the lecturer inside Department’s constructor for every case — pass existing objects. Print all lecturer names for a department. <em>(20 marks)</em></p>
+
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+
+<p><strong>(i)</strong> Aggregation: “has-a” where parts can exist independently (hollow diamond). Composition: parts’ lifetime is bound to the whole (filled diamond).</p>
+<div class="code" id="code-37" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">import java.util.*;
+class Lecturer {
+    private int id; private String name;
+    Lecturer(int id, String name) { this.id = id; this.name = name; }
+    String getName() { return name; }
+}
+class Department {
+    private String name;
+    private List&lt;Lecturer&gt; lecturers = new ArrayList&lt;&gt;();
+    Department(String name) { this.name = name; }
+    void add(Lecturer l) { lecturers.add(l); }
+    void list() {
+        System.out.println(name + &quot;:&quot;);
+        for (Lecturer l : lecturers) System.out.println(&quot; - &quot; + l.getName());
+    }
+}
+public class Uni {
+    public static void main(String[] args) {
+        Lecturer a = new Lecturer(1, &quot;Dr Silva&quot;);
+        Lecturer b = new Lecturer(2, &quot;Ms Perera&quot;);
+        Department it = new Department(&quot;IT&quot;);
+        it.add(a); it.add(b);
+        it.list();
+    }
+}</code></pre></div>
+<p><strong>Explanation:</strong> Lecturers exist before being added; destroying a department conceptually need not destroy the people — aggregation.</p>
+
+</div></details></div>
+<h2 id="q34">Question 34: Method overloading for measurement conversion <span class="marks-pill">[25 marks]</span></h2>
+<div class="model-q" id="mq34">
+
+<p><strong>(i)</strong> Define method overloading. State the rules the compiler uses to choose an overload. <em>(5 marks)</em></p>
+<p><strong>(ii)</strong> Write class <code>Converter</code> with overloaded <code>toMetres</code>:</p>
+<ul>
+<li><code>toMetres(int cm)</code></li>
+<li><code>toMetres(double feet)</code></li>
+<li><code>toMetres(int yards, int feet)</code></li>
+</ul>
+<p>Document formulas and demo all three in <code>main</code>. <em>(20 marks)</em></p>
+
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+
+<p><strong>(i)</strong> Same method name, different parameter lists (number/type/order). The compiler picks the best match by signature at compile time (static polymorphism).</p>
+<div class="code" id="code-38" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">public class Converter {
+    // cm → m
+    public double toMetres(int cm) { return cm / 100.0; }
+    // feet → m
+    public double toMetres(double feet) { return feet * 0.3048; }
+    // yards + feet → m
+    public double toMetres(int yards, int feet) {
+        return yards * 0.9144 + feet * 0.3048;
+    }
+    public static void main(String[] args) {
+        Converter c = new Converter();
+        System.out.println(c.toMetres(250));
+        System.out.println(c.toMetres(6.0));
+        System.out.println(c.toMetres(2, 3));
+    }
+}</code></pre></div>
+<p><strong>Explanation:</strong> Overloads share a clear verb (<code>toMetres</code>) while accepting different input units — cleaner than differently named methods.</p>
+
+</div></details></div>
+<h2 id="q35">Question 35: Trace table for OOP method calls <span class="marks-pill">[25 marks]</span></h2>
+<div class="model-q" id="mq35">
+
+<p>Consider:</p>
+<div class="code" id="code-39" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">class Box {
+    int w, h;
+    Box(int w, int h) { this.w = w; this.h = h; }
+    int area() { return w * h; }
+    void grow(int k) { w += k; h += k; }
+}
+// main:
+Box b = new Box(3, 4);
+int a1 = b.area();
+b.grow(2);
+int a2 = b.area();</code></pre></div>
+<p><strong>(i)</strong> Complete a dry-run / trace table for variables <code>w</code>, <code>h</code>, <code>a1</code>, <code>a2</code> after each statement. <em>(10 marks)</em></p>
+<p><strong>(ii)</strong> Extend <code>Box</code> with subclass <code>CubeLike</code> that overrides <code>area()</code> to return <code>w * h * h</code> (treat depth = h). Show polymorphic call via <code>Box ref = new CubeLike(3,4); ref.area();</code> and state the result. <em>(15 marks)</em></p>
+
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+
+<p><strong>(i) Trace</strong></p>
+<table class="simple">
+<thead><tr><th>After</th><th>w</th><th>h</th><th>a1</th><th>a2</th></tr></thead>
+<tbody>
+<tr><td>new Box(3,4)</td><td>3</td><td>4</td><td>—</td><td>—</td></tr>
+<tr><td>a1 = area()</td><td>3</td><td>4</td><td>12</td><td>—</td></tr>
+<tr><td>grow(2)</td><td>5</td><td>6</td><td>12</td><td>—</td></tr>
+<tr><td>a2 = area()</td><td>5</td><td>6</td><td>12</td><td>30</td></tr>
+</tbody></table>
+<div class="code" id="code-40" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">class CubeLike extends Box {
+    CubeLike(int w, int h) { super(w, h); }
+    @Override int area() { return w * h * h; }
+}
+// Box ref = new CubeLike(3, 4); → ref.area() == 48
+</code></pre></div>
+<p><strong>Explanation:</strong> Runtime type is <code>CubeLike</code>, so overriding binds dynamically: 3×4×4 = 48, not 12.</p>
+
+</div></details></div>
+<h2 id="q36">Question 36: final classes, methods and constants <span class="marks-pill">[25 marks]</span></h2>
+<div class="model-q" id="mq36">
+
+<p><strong>(i)</strong> Explain <code>final</code> applied to a variable, a method and a class. Give one reason for each use. <em>(9 marks)</em></p>
+<p><strong>(ii)</strong> Write class <code>TaxRates</code> with public static final constants for VAT (0.18) and NBT (0.02).
+Write class <code>Price</code> with a final <code>base</code> set in the constructor and method <code>totalWithTax()</code>.
+Explain why <code>Price</code> should not be subclassed to alter tax calculation — mark a critical method or the class <code>final</code> as you judge fit. <em>(16 marks)</em></p>
+
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+
+<p><strong>(i)</strong></p>
+<ul>
+<li>final variable — constant; cannot reassign (e.g. tax rate).</li>
+<li>final method — cannot override; locks critical behaviour.</li>
+<li>final class — cannot extend; locks the whole API (e.g. <code>String</code>).</li>
+</ul>
+<div class="code" id="code-41" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">final class TaxRates {
+    public static final double VAT = 0.18;
+    public static final double NBT = 0.02;
+    private TaxRates() {}
+}
+final class Price {
+    private final double base;
+    Price(double base) { this.base = base; }
+    public final double totalWithTax() {
+        return base * (1 + TaxRates.VAT + TaxRates.NBT);
+    }
+}
+public class Demo {
+    public static void main(String[] args) {
+        System.out.println(new Price(1000).totalWithTax()); // 1200.0
+    }
+}</code></pre></div>
+<p><strong>Explanation:</strong> Making <code>Price</code> final prevents a subclass from weakening tax rules; constants live in one place.</p>
+
+</div></details></div>
+<h2 id="q37">Question 37: ArrayList of custom objects and search <span class="marks-pill">[25 marks]</span></h2>
+<div class="model-q" id="mq37">
+
+<p><strong>(i)</strong> Compare a fixed array with <code>ArrayList</code> for storing a growing list of students. <em>(5 marks)</em></p>
+<p><strong>(ii)</strong> Write <code>Student</code> (id, name) and class <code>Registry</code> that holds an <code>ArrayList&lt;Student&gt;</code>, with <code>add</code>, <code>findById</code>, and <code>printAll</code>. Demo adding three students and finding one. <em>(20 marks)</em></p>
+
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+
+<p><strong>(i)</strong> Arrays have fixed length; inserting beyond capacity needs a new array. <code>ArrayList</code> grows automatically and provides size/search helpers, at a small overhead cost.</p>
+<div class="code" id="code-42" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">import java.util.*;
+class Student {
+    private int id; private String name;
+    Student(int id, String name) { this.id = id; this.name = name; }
+    int getId() { return id; }
+    String getName() { return name; }
+}
+class Registry {
+    private List&lt;Student&gt; list = new ArrayList&lt;&gt;();
+    void add(Student s) { list.add(s); }
+    Student findById(int id) {
+        for (Student s : list) if (s.getId() == id) return s;
+        return null;
+    }
+    void printAll() {
+        for (Student s : list) System.out.println(s.getId() + &quot; &quot; + s.getName());
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        Registry r = new Registry();
+        r.add(new Student(1, &quot;Amal&quot;));
+        r.add(new Student(2, &quot;Bimal&quot;));
+        r.add(new Student(3, &quot;Cham&quot;));
+        Student s = r.findById(2);
+        System.out.println(s != null ? s.getName() : &quot;not found&quot;);
+        r.printAll();
+    }
+}</code></pre></div>
+<p><strong>Explanation:</strong> Registry encapsulates the collection so callers do not manage list details directly.</p>
+
+</div></details></div>
+<h2 id="q38">Question 38: Procedural flowchart rewritten as OOP services <span class="marks-pill">[25 marks]</span></h2>
+<div class="model-q" id="mq38">
+
+<p>A procedural design for a library loan is shown below.</p>
+<div class="fig"><div class="flow" style="flex-direction:column;align-items:stretch;gap:6px"><span class="flow-step"><span class="flow-n">1</span>Start</span><span class="flow-arrow">↓</span><span class="flow-step"><span class="flow-n">2</span>Read memberId, bookId</span><span class="flow-arrow">↓</span><span class="flow-step"><span class="flow-n">3</span>If member valid AND book available</span><span class="flow-arrow">↓</span><span class="flow-step"><span class="flow-n">4</span>Then mark book on loan; save record</span><span class="flow-arrow">↓</span><span class="flow-step"><span class="flow-n">5</span>Else show error</span><span class="flow-arrow">↓</span><span class="flow-step"><span class="flow-n">6</span>Stop</span></div><figcaption>Procedural loan process</figcaption></div>
+<p><strong>(i)</strong> Identify three distinct objects/classes you would introduce for an OOP redesign and state each responsibility. <em>(6 marks)</em></p>
+<p><strong>(ii)</strong> Sketch (UML text or diagram) relationships among those classes. <em>(5 marks)</em></p>
+<p><strong>(iii)</strong> Write a minimal Java sketch: <code>Member</code>, <code>Book</code> (with <code>available</code>), and <code>LoanService.loan(Member, Book)</code> returning boolean. <em>(14 marks)</em></p>
+
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+
+<p><strong>(i)</strong> <code>Member</code> — identity/validity; <code>Book</code> — availability and title; <code>LoanService</code> (or <code>Library</code>) — coordinates the loan rules.</p>
+<p><strong>(ii)</strong> LoanService depends on Member and Book (association/uses). Library may aggregate many Books and Members.</p>
+<div class="code" id="code-43" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">class Member {
+    private String id; private boolean active;
+    Member(String id, boolean active) { this.id = id; this.active = active; }
+    boolean isActive() { return active; }
+}
+class Book {
+    private String id; private boolean available = true;
+    Book(String id) { this.id = id; }
+    boolean isAvailable() { return available; }
+    void setAvailable(boolean v) { available = v; }
+}
+class LoanService {
+    boolean loan(Member m, Book b) {
+        if (m.isActive() &amp;&amp; b.isAvailable()) {
+            b.setAvailable(false);
+            return true;
+        }
+        return false;
+    }
+}
+public class Demo {
+    public static void main(String[] args) {
+        System.out.println(new LoanService().loan(
+            new Member(&quot;M1&quot;, true), new Book(&quot;B9&quot;)));
+    }
+}</code></pre></div>
+<p><strong>Explanation:</strong> OOP assigns each rule to the object that owns the data, instead of one long procedural script.</p>
+
+</div></details></div>
+<h2 id="q39">Question 39: Package structure and access across packages <span class="marks-pill">[25 marks]</span></h2>
+<div class="model-q" id="mq39">
+
+<p><strong>(i)</strong> What is a Java package? State three benefits of packaging classes. <em>(5 marks)</em></p>
+<p><strong>(ii)</strong> Explain which access modifiers allow a class in package <code>campus.util</code> to use members of a class in <code>campus.model</code>. <em>(6 marks)</em></p>
+<p><strong>(iii)</strong> Write two short class listings as they would appear in different packages: <code>campus.model.Course</code> (public class, public getter) and <code>campus.app.Main</code> that imports and uses <code>Course</code>. <em>(14 marks)</em></p>
+
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+
+<p><strong>(i)</strong> A package is a namespace grouping related classes. Benefits: organisation, name-conflict avoidance, access control, clearer module boundaries.</p>
+<p><strong>(ii)</strong> Only <code>public</code> types/members are accessible from another package (unless via inheritance for <code>protected</code>). Default (package-private) and <code>private</code> are not visible across packages.</p>
+<div class="code" id="code-44" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">// file campus/model/Course.java
+package campus.model;
+public class Course {
+    private String code;
+    public Course(String code) { this.code = code; }
+    public String getCode() { return code; }
+}
+
+// file campus/app/Main.java
+package campus.app;
+import campus.model.Course;
+public class Main {
+    public static void main(String[] args) {
+        Course c = new Course(&quot;OOP501&quot;);
+        System.out.println(c.getCode());
+    }
+}</code></pre></div>
+<p><strong>Explanation:</strong> Public API + private fields is the usual cross-package encapsulation pattern examiners expect.</p>
+
+</div></details></div>
+<h2 id="q40">Question 40: Integrated design: Online shop Cart and Order <span class="marks-pill">[25 marks]</span></h2>
+<div class="model-q" id="mq40">
+
+<p>Design a mini online shop:</p>
+<ul>
+<li><code>Item</code> — code, name, unitPrice</li>
+<li><code>Cart</code> — holds items (array/list), <code>add</code>, <code>subtotal()</code></li>
+<li><code>Order</code> — wraps a cart, applies delivery fee (500 if subtotal &lt; 5000 else 0), <code>grandTotal()</code></li>
+</ul>
+<figure class="fig"><svg viewBox="0 0 760 200" role="img" aria-label="Shop: Item, Cart, Order" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:700px;background:#f8fafc;border-radius:12px;border:1px solid #e2e8f0">
+<rect x="40" y="30" width="200" height="116" rx="6" fill="#fff" stroke="#334155" stroke-width="1.6"/>
+<line x1="40" y1="58" x2="240" y2="58" stroke="#334155" stroke-width="1.2"/>
+<line x1="40" y1="112" x2="240" y2="112" stroke="#334155" stroke-width="1.2"/>
+<text x="140.0" y="49" text-anchor="middle" font-size="13" font-weight="700"  fill="#0f172a">Item</text>
+<text x="50" y="76" font-size="12" font-family="Consolas,monospace" fill="#334155">- code</text>
+<text x="50" y="94" font-size="12" font-family="Consolas,monospace" fill="#334155">- name</text>
+<text x="50" y="112" font-size="12" font-family="Consolas,monospace" fill="#334155">- unitPrice</text>
+<text x="50" y="128" font-size="12" font-family="Consolas,monospace" fill="#334155">+ getUnitPrice()</text>
+<rect x="300" y="30" width="200" height="98" rx="6" fill="#fff" stroke="#334155" stroke-width="1.6"/>
+<line x1="300" y1="58" x2="500" y2="58" stroke="#334155" stroke-width="1.2"/>
+<line x1="300" y1="76" x2="500" y2="76" stroke="#334155" stroke-width="1.2"/>
+<text x="400.0" y="49" text-anchor="middle" font-size="13" font-weight="700"  fill="#0f172a">Cart</text>
+<text x="310" y="76" font-size="12" font-family="Consolas,monospace" fill="#334155">- items</text>
+<text x="310" y="92" font-size="12" font-family="Consolas,monospace" fill="#334155">+ add(Item)</text>
+<text x="310" y="110" font-size="12" font-family="Consolas,monospace" fill="#334155">+ subtotal()</text>
+<rect x="560" y="30" width="160" height="98" rx="6" fill="#fff" stroke="#334155" stroke-width="1.6"/>
+<line x1="560" y1="58" x2="720" y2="58" stroke="#334155" stroke-width="1.2"/>
+<line x1="560" y1="94" x2="720" y2="94" stroke="#334155" stroke-width="1.2"/>
+<text x="640.0" y="49" text-anchor="middle" font-size="13" font-weight="700"  fill="#0f172a">Order</text>
+<text x="570" y="76" font-size="12" font-family="Consolas,monospace" fill="#334155">- cart</text>
+<text x="570" y="94" font-size="12" font-family="Consolas,monospace" fill="#334155">- delivery</text>
+<text x="570" y="110" font-size="12" font-family="Consolas,monospace" fill="#334155">+ grandTotal()</text>
+<path d="M240 80 H300" stroke="#334155"/><path d="M500 80 H560" stroke="#334155"/>
+</svg><figcaption>Shop: Item, Cart, Order</figcaption></figure>
+<p><strong>(i)</strong> State the relationships (association/aggregation) among the three classes. <em>(5 marks)</em></p>
+<p><strong>(ii)</strong> Implement all three classes and a <code>main</code> that adds two items and prints the grand total. <em>(20 marks)</em></p>
+
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+
+<p><strong>(i)</strong> Cart aggregates Items; Order has-a Cart (association/aggregation). Order uses Cart’s subtotal to decide delivery.</p>
+<div class="code" id="code-45" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">import java.util.*;
+class Item {
+    private String code, name;
+    private double unitPrice;
+    Item(String code, String name, double unitPrice) {
+        this.code = code; this.name = name; this.unitPrice = unitPrice;
+    }
+    double getUnitPrice() { return unitPrice; }
+}
+class Cart {
+    private List&lt;Item&gt; items = new ArrayList&lt;&gt;();
+    void add(Item i) { items.add(i); }
+    double subtotal() {
+        double s = 0;
+        for (Item i : items) s += i.getUnitPrice();
+        return s;
+    }
+}
+class Order {
+    private Cart cart;
+    Order(Cart cart) { this.cart = cart; }
+    double grandTotal() {
+        double sub = cart.subtotal();
+        double delivery = sub &lt; 5000 ? 500 : 0;
+        return sub + delivery;
+    }
+}
+public class ShopDemo {
+    public static void main(String[] args) {
+        Cart c = new Cart();
+        c.add(new Item(&quot;A1&quot;, &quot;Book&quot;, 2000));
+        c.add(new Item(&quot;A2&quot;, &quot;Pen Set&quot;, 800));
+        System.out.println(new Order(c).grandTotal()); // 3300
+    }
+}</code></pre></div>
+<p><strong>Explanation:</strong> Subtotal 2800 &lt; 5000 ⇒ delivery 500 ⇒ grand total 3300. Each class has one clear job.</p>
+
+</div></details></div>
+<h2 id="q41">Question 41: Switch statements and grade classification OOP <span class="marks-pill">[25 marks]</span></h2>
+<div class="model-q" id="mq41">
+
+<p><strong>(i)</strong> Compare <code>if-else</code> chains with a <code>switch</code> (or enhanced switch) for multi-way selection. When is each clearer? <em>(5 marks)</em></p>
+<p><strong>(ii)</strong> Write class <code>GradeBook</code> with method <code>String grade(int mark)</code> using switch on mark/10 (0–10 bands):
+A (90–100), B (80–89), C (70–79), D (60–69), F (below 60). Invalid marks throw <code>IllegalArgumentException</code>.
+Demo marks 95, 72, 55 in <code>main</code>. <em>(20 marks)</em></p>
+
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+
+<p><strong>(i)</strong> <code>if-else</code> suits ranges and complex conditions. <code>switch</code> is clearer for discrete labels/values (enums, small integers). Enhanced switch can return values compactly.</p>
+<div class="code" id="code-46" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">public class GradeBook {
+    public String grade(int mark) {
+        if (mark &lt; 0 || mark &gt; 100) throw new IllegalArgumentException(&quot;bad mark&quot;);
+        switch (mark / 10) {
+            case 10: case 9: return &quot;A&quot;;
+            case 8: return &quot;B&quot;;
+            case 7: return &quot;C&quot;;
+            case 6: return &quot;D&quot;;
+            default: return &quot;F&quot;;
+        }
+    }
+    public static void main(String[] args) {
+        GradeBook g = new GradeBook();
+        System.out.println(g.grade(95));
+        System.out.println(g.grade(72));
+        System.out.println(g.grade(55));
+    }
+}</code></pre></div>
+<p><strong>Explanation:</strong> Integer division maps 90–99 → 9 and 100 → 10, both treated as A.</p>
+
+</div></details></div>
+<h2 id="q42">Question 42: Enum types for order status workflow <span class="marks-pill">[25 marks]</span></h2>
+<div class="model-q" id="mq42">
+
+<p><strong>(i)</strong> What is an <code>enum</code>? Give two advantages over using raw String constants for status values. <em>(5 marks)</em></p>
+<p><strong>(ii)</strong> Define <code>enum OrderStatus { NEW, PAID, SHIPPED, CANCELLED }</code>.
+Write class <code>Order</code> with id, status, and <code>advance()</code> that moves NEW→PAID→SHIPPED (ignore further advances; CANCELLED stays).
+Show a short demo. <em>(20 marks)</em></p>
+
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+
+<p><strong>(i)</strong> An enum is a fixed set of named constants. Advantages: type-safety (cannot assign arbitrary strings); readable switch; IDE autocomplete; central list of allowed values.</p>
+<div class="code" id="code-47" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">enum OrderStatus { NEW, PAID, SHIPPED, CANCELLED }
+class Order {
+    private String id;
+    private OrderStatus status = OrderStatus.NEW;
+    Order(String id) { this.id = id; }
+    void advance() {
+        if (status == OrderStatus.NEW) status = OrderStatus.PAID;
+        else if (status == OrderStatus.PAID) status = OrderStatus.SHIPPED;
+    }
+    OrderStatus getStatus() { return status; }
+}
+public class Demo {
+    public static void main(String[] args) {
+        Order o = new Order(&quot;O-1&quot;);
+        o.advance(); o.advance();
+        System.out.println(o.getStatus()); // SHIPPED
+    }
+}</code></pre></div>
+<p><strong>Explanation:</strong> Encapsulating transitions in <code>advance()</code> prevents illegal jumps from outside the class.</p>
+
+</div></details></div>
+<h2 id="q43">Question 43: Copying objects: shallow copy pitfalls <span class="marks-pill">[25 marks]</span></h2>
+<div class="model-q" id="mq43">
+
+<p><strong>(i)</strong> Explain shallow copy versus deep copy for an object that holds an array field. <em>(6 marks)</em></p>
+<p><strong>(ii)</strong> Class <code>Marks</code> stores <code>int[] scores</code>. Implement a constructor and a copy constructor that performs a <strong>deep</strong> copy of the array. Demonstrate that changing the original array does not change the copy. <em>(19 marks)</em></p>
+
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+
+<p><strong>(i)</strong> Shallow copy duplicates the reference, so both objects share the same array. Deep copy allocates a new array and copies element values, so later changes are independent.</p>
+<div class="code" id="code-48" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">import java.util.Arrays;
+public class Marks {
+    private int[] scores;
+    public Marks(int[] scores) {
+        this.scores = Arrays.copyOf(scores, scores.length);
+    }
+    public Marks(Marks other) {
+        this.scores = Arrays.copyOf(other.scores, other.scores.length);
+    }
+    public void set(int i, int v) { scores[i] = v; }
+    public int get(int i) { return scores[i]; }
+    public static void main(String[] args) {
+        int[] raw = {70, 80, 90};
+        Marks a = new Marks(raw);
+        Marks b = new Marks(a);
+        a.set(0, 10);
+        System.out.println(a.get(0) + &quot; &quot; + b.get(0)); // 10 70
+    }
+}</code></pre></div>
+<p><strong>Explanation:</strong> Without deep copy, <code>b</code> would also show 10 after <code>a.set</code>.</p>
+
+</div></details></div>
+<h2 id="q44">Question 44: this keyword and constructor chaining in one class <span class="marks-pill">[25 marks]</span></h2>
+<div class="model-q" id="mq44">
+
+<p><strong>(i)</strong> List three uses of <code>this</code> in Java. <em>(6 marks)</em></p>
+<p><strong>(ii)</strong> Write class <code>Rectangle</code> with fields <code>width</code>, <code>height</code>. Provide:
+a constructor <code>(w, h)</code>, a constructor <code>(side)</code> that chains to create a square, and <code>area()</code>.
+Demo both constructors. <em>(19 marks)</em></p>
+
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+
+<p><strong>(i)</strong> (1) Disambiguate fields from parameters. (2) Call another constructor in the same class (<code>this(...)</code>). (3) Pass the current object to another method/constructor.</p>
+<div class="code" id="code-49" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">public class Rectangle {
+    private double width, height;
+    public Rectangle(double width, double height) {
+        this.width = width;
+        this.height = height;
+    }
+    public Rectangle(double side) {
+        this(side, side);
+    }
+    public double area() { return width * height; }
+    public static void main(String[] args) {
+        System.out.println(new Rectangle(4, 5).area());
+        System.out.println(new Rectangle(3).area());
+    }
+}</code></pre></div>
+<p><strong>Explanation:</strong> Chaining with <code>this(side, side)</code> avoids duplicating assignment logic for squares.</p>
+
+</div></details></div>
+<h2 id="q45">Question 45: Protected members across a package boundary <span class="marks-pill">[25 marks]</span></h2>
+<div class="model-q" id="mq45">
+
+<p><strong>(i)</strong> Explain who can access a <code>protected</code> member. How does this differ from package-private (default) access? <em>(6 marks)</em></p>
+<p><strong>(ii)</strong> Sketch two classes: <code>vehicle.Engine</code> with protected <code>horsepower</code>, and subclass <code>app.Car</code> in another package that reads horsepower in a method. Show the required package/import lines and constructors. <em>(19 marks)</em></p>
+
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+
+<p><strong>(i)</strong> <code>protected</code>: same package <em>or</em> subclasses (including other packages). Default: same package only — subclasses outside the package cannot access default members.</p>
+<div class="code" id="code-50" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">// vehicle/Engine.java
+package vehicle;
+public class Engine {
+    protected int horsepower;
+    public Engine(int horsepower) { this.horsepower = horsepower; }
+}
+
+// app/Car.java
+package app;
+import vehicle.Engine;
+public class Car extends Engine {
+    public Car(int hp) { super(hp); }
+    public void show() { System.out.println(horsepower); }
+}
+public class Main {
+    public static void main(String[] args) {
+        new Car(120).show();
+    }
+}</code></pre></div>
+<p><strong>Explanation:</strong> Subclass <code>Car</code> may read <code>horsepower</code> even though it lives in package <code>app</code>.</p>
+
+</div></details></div>
+<h2 id="q46">Question 46: Flowchart to code: prime number checker class <span class="marks-pill">[25 marks]</span></h2>
+<div class="model-q" id="mq46">
+
+<div class="fig"><div class="flow" style="flex-direction:column;align-items:stretch;gap:6px"><span class="flow-step"><span class="flow-n">1</span>Start</span><span class="flow-arrow">↓</span><span class="flow-step"><span class="flow-n">2</span>Read n</span><span class="flow-arrow">↓</span><span class="flow-step"><span class="flow-n">3</span>If n ≤ 1 → not prime; stop</span><span class="flow-arrow">↓</span><span class="flow-step"><span class="flow-n">4</span>i = 2</span><span class="flow-arrow">↓</span><span class="flow-step"><span class="flow-n">5</span>While i*i ≤ n: if n % i == 0 → not prime; stop else i++</span><span class="flow-arrow">↓</span><span class="flow-step"><span class="flow-n">6</span>Display prime</span><span class="flow-arrow">↓</span><span class="flow-step"><span class="flow-n">7</span>Stop</span></div><figcaption>Prime test algorithm</figcaption></div>
+<p><strong>(i)</strong> Write pseudocode matching the flowchart. <em>(7 marks)</em></p>
+<p><strong>(ii)</strong> Implement class <code>PrimeChecker</code> with <code>boolean isPrime(int n)</code> and test 17, 15, 1 in <code>main</code>. <em>(18 marks)</em></p>
+
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+
+<div class="code" id="code-51" data-lang="pseudo"><div class="code-head"><span class="lang lang-pseudo">Pseudocode</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-pseudo">BEGIN
+  READ n
+  IF n &lt;= 1 THEN PRINT &quot;not prime&quot;; STOP
+  i = 2
+  WHILE i*i &lt;= n DO
+    IF n MOD i = 0 THEN PRINT &quot;not prime&quot;; STOP
+    i = i + 1
+  END WHILE
+  PRINT &quot;prime&quot;
+END</code></pre></div>
+<div class="code" id="code-52" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">public class PrimeChecker {
+    public boolean isPrime(int n) {
+        if (n &lt;= 1) return false;
+        for (int i = 2; i * i &lt;= n; i++)
+            if (n % i == 0) return false;
+        return true;
+    }
+    public static void main(String[] args) {
+        PrimeChecker p = new PrimeChecker();
+        System.out.println(p.isPrime(17));
+        System.out.println(p.isPrime(15));
+        System.out.println(p.isPrime(1));
+    }
+}</code></pre></div>
+<p><strong>Explanation:</strong> Checking up to √n is enough; any larger factor would pair with a smaller one already tested.</p>
+
+</div></details></div>
+<h2 id="q47">Question 47: Abstract class template: PaymentProcessor <span class="marks-pill">[25 marks]</span></h2>
+<div class="model-q" id="mq47">
+
+<p><strong>(i)</strong> When should you prefer an abstract class over an interface? Give two reasons. <em>(5 marks)</em></p>
+<figure class="fig"><svg viewBox="0 0 700 320" role="img" aria-label="Abstract PaymentProcessor hierarchy" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:700px;background:#f8fafc;border-radius:12px;border:1px solid #e2e8f0">
+<rect x="240" y="20" width="220" height="116" rx="6" fill="#fff" stroke="#334155" stroke-width="1.6"/>
+<line x1="240" y1="48" x2="460" y2="48" stroke="#334155" stroke-width="1.2"/>
+<line x1="240" y1="66" x2="460" y2="66" stroke="#334155" stroke-width="1.2"/>
+<text x="350.0" y="39" text-anchor="middle" font-size="13" font-weight="700" font-style="italic" fill="#0f172a">PaymentProcessor</text>
+<text x="250" y="66" font-size="12" font-family="Consolas,monospace" fill="#334155"># amount</text>
+<text x="250" y="82" font-size="12" font-family="Consolas,monospace" fill="#334155">+ validate()</text>
+<text x="250" y="100" font-size="12" font-family="Consolas,monospace" fill="#334155">+ pay()</text>
+<text x="250" y="118" font-size="12" font-family="Consolas,monospace" fill="#334155">+ receipt()</text>
+<rect x="80" y="180" width="180" height="80" rx="6" fill="#fff" stroke="#334155" stroke-width="1.6"/>
+<line x1="80" y1="208" x2="260" y2="208" stroke="#334155" stroke-width="1.2"/>
+<line x1="80" y1="226" x2="260" y2="226" stroke="#334155" stroke-width="1.2"/>
+<text x="170.0" y="199" text-anchor="middle" font-size="13" font-weight="700"  fill="#0f172a">CardPayment</text>
+<text x="90" y="226" font-size="12" font-family="Consolas,monospace" fill="#334155">—</text>
+<text x="90" y="242" font-size="12" font-family="Consolas,monospace" fill="#334155">+ pay()</text>
+<rect x="400" y="180" width="180" height="80" rx="6" fill="#fff" stroke="#334155" stroke-width="1.6"/>
+<line x1="400" y1="208" x2="580" y2="208" stroke="#334155" stroke-width="1.2"/>
+<line x1="400" y1="226" x2="580" y2="226" stroke="#334155" stroke-width="1.2"/>
+<text x="490.0" y="199" text-anchor="middle" font-size="13" font-weight="700"  fill="#0f172a">CashPayment</text>
+<text x="410" y="226" font-size="12" font-family="Consolas,monospace" fill="#334155">—</text>
+<text x="410" y="242" font-size="12" font-family="Consolas,monospace" fill="#334155">+ pay()</text>
+<path d="M170 180 V120 H350 V98" fill="none" stroke="#334155"/><polygon points="350,98 342,110 358,110" fill="#fff" stroke="#334155"/>
+<path d="M490 180 V120 H350 V98" fill="none" stroke="#334155"/>
+</svg><figcaption>Abstract PaymentProcessor hierarchy</figcaption></figure>
+<p><strong>(ii)</strong> Implement abstract <code>PaymentProcessor</code> with stored <code>amount</code>, concrete <code>validate()</code> (amount &gt; 0), abstract <code>pay()</code>, and concrete <code>receipt()</code>.
+Subclasses <code>CardPayment</code> and <code>CashPayment</code> implement <code>pay()</code> with different messages. Demo both via an array of the abstract type. <em>(20 marks)</em></p>
+
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+
+<p><strong>(i)</strong> Prefer abstract class when you need shared fields/constructors and partial default behaviour, or a single “is-a” family. Interfaces suit pure capabilities shared across unrelated types.</p>
+<div class="code" id="code-53" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">abstract class PaymentProcessor {
+    protected double amount;
+    PaymentProcessor(double amount) { this.amount = amount; }
+    boolean validate() { return amount &gt; 0; }
+    abstract void pay();
+    void receipt() { System.out.println(&quot;Paid: &quot; + amount); }
+}
+class CardPayment extends PaymentProcessor {
+    CardPayment(double a) { super(a); }
+    void pay() { System.out.println(&quot;Charging card...&quot;); }
+}
+class CashPayment extends PaymentProcessor {
+    CashPayment(double a) { super(a); }
+    void pay() { System.out.println(&quot;Accepting cash...&quot;); }
+}
+public class Main {
+    public static void main(String[] args) {
+        PaymentProcessor[] ps = { new CardPayment(500), new CashPayment(200) };
+        for (PaymentProcessor p : ps) {
+            if (p.validate()) { p.pay(); p.receipt(); }
+        }
+    }
+}</code></pre></div>
+<p><strong>Explanation:</strong> Shared validation/receipt stay in the superclass; only the payment channel varies.</p>
+
+</div></details></div>
+<h2 id="q48">Question 48: Varargs and overloaded helpers <span class="marks-pill">[25 marks]</span></h2>
+<div class="model-q" id="mq48">
+
+<p><strong>(i)</strong> Explain Java varargs (<code>type...</code>). State one rule when combining varargs with overloading. <em>(5 marks)</em></p>
+<p><strong>(ii)</strong> Write class <code>Stats</code> with:</p>
+<ul>
+<li><code>int sum(int... nums)</code></li>
+<li><code>double average(int... nums)</code> (throw if empty)</li>
+</ul>
+<p>Demo with 3 and 5 arguments. <em>(20 marks)</em></p>
+
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+
+<p><strong>(i)</strong> Varargs packs zero or more arguments into an array. Rule: the varargs parameter must be last; ambiguous overloads with similar arrays should be avoided.</p>
+<div class="code" id="code-54" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">public class Stats {
+    public int sum(int... nums) {
+        int s = 0;
+        for (int n : nums) s += n;
+        return s;
+    }
+    public double average(int... nums) {
+        if (nums.length == 0) throw new IllegalArgumentException(&quot;empty&quot;);
+        return (double) sum(nums) / nums.length;
+    }
+    public static void main(String[] args) {
+        Stats st = new Stats();
+        System.out.println(st.sum(1, 2, 3));
+        System.out.println(st.average(2, 4, 6, 8, 10));
+    }
+}</code></pre></div>
+<p><strong>Explanation:</strong> Callers can pass any count of marks without building an array manually.</p>
+
+</div></details></div>
+<h2 id="q49">Question 49: Immutable class design: Money <span class="marks-pill">[25 marks]</span></h2>
+<div class="model-q" id="mq49">
+
+<p><strong>(i)</strong> What is an immutable object? List four design steps to make a Java class immutable. <em>(8 marks)</em></p>
+<p><strong>(ii)</strong> Implement immutable class <code>Money</code> with <code>currency</code> and <code>amount</code>, getters only, and <code>Money add(Money other)</code> returning a <strong>new</strong> instance (same currency required). Demo in <code>main</code>. <em>(17 marks)</em></p>
+
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+
+<p><strong>(i)</strong> Immutable: state cannot change after construction. Steps: final class (optional but common), private final fields, no setters, defensive copies of mutable inputs, methods return new objects instead of mutating.</p>
+<div class="code" id="code-55" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">public final class Money {
+    private final String currency;
+    private final double amount;
+    public Money(String currency, double amount) {
+        this.currency = currency;
+        this.amount = amount;
+    }
+    public String getCurrency() { return currency; }
+    public double getAmount() { return amount; }
+    public Money add(Money other) {
+        if (!currency.equals(other.currency))
+            throw new IllegalArgumentException(&quot;currency mismatch&quot;);
+        return new Money(currency, amount + other.amount);
+    }
+    public static void main(String[] args) {
+        Money a = new Money(&quot;LKR&quot;, 1000);
+        Money b = a.add(new Money(&quot;LKR&quot;, 250));
+        System.out.println(a.getAmount() + &quot; -&gt; &quot; + b.getAmount());
+    }
+}</code></pre></div>
+<p><strong>Explanation:</strong> <code>a</code> stays 1000; <code>b</code> is a new object holding 1250.</p>
+
+</div></details></div>
+<h2 id="q50">Question 50: Composition: Computer has CPU and Memory <span class="marks-pill">[25 marks]</span></h2>
+<div class="model-q" id="mq50">
+
+<p><strong>(i)</strong> Define composition. Why might Computer–CPU be modelled as composition rather than aggregation? <em>(5 marks)</em></p>
+<figure class="fig"><svg viewBox="0 0 680 280" role="img" aria-label="Computer composed of CPU and Memory" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:700px;background:#f8fafc;border-radius:12px;border:1px solid #e2e8f0">
+<rect x="260" y="20" width="180" height="98" rx="6" fill="#fff" stroke="#334155" stroke-width="1.6"/>
+<line x1="260" y1="48" x2="440" y2="48" stroke="#334155" stroke-width="1.2"/>
+<line x1="260" y1="84" x2="440" y2="84" stroke="#334155" stroke-width="1.2"/>
+<text x="350.0" y="39" text-anchor="middle" font-size="13" font-weight="700"  fill="#0f172a">Computer</text>
+<text x="270" y="66" font-size="12" font-family="Consolas,monospace" fill="#334155">- cpu</text>
+<text x="270" y="84" font-size="12" font-family="Consolas,monospace" fill="#334155">- memory</text>
+<text x="270" y="100" font-size="12" font-family="Consolas,monospace" fill="#334155">+ specs()</text>
+<rect x="60" y="160" width="160" height="80" rx="6" fill="#fff" stroke="#334155" stroke-width="1.6"/>
+<line x1="60" y1="188" x2="220" y2="188" stroke="#334155" stroke-width="1.2"/>
+<line x1="60" y1="206" x2="220" y2="206" stroke="#334155" stroke-width="1.2"/>
+<text x="140.0" y="179" text-anchor="middle" font-size="13" font-weight="700"  fill="#0f172a">CPU</text>
+<text x="70" y="206" font-size="12" font-family="Consolas,monospace" fill="#334155">- cores</text>
+<text x="70" y="222" font-size="12" font-family="Consolas,monospace" fill="#334155">+ info()</text>
+<rect x="420" y="160" width="160" height="80" rx="6" fill="#fff" stroke="#334155" stroke-width="1.6"/>
+<line x1="420" y1="188" x2="580" y2="188" stroke="#334155" stroke-width="1.2"/>
+<line x1="420" y1="206" x2="580" y2="206" stroke="#334155" stroke-width="1.2"/>
+<text x="500.0" y="179" text-anchor="middle" font-size="13" font-weight="700"  fill="#0f172a">Memory</text>
+<text x="430" y="206" font-size="12" font-family="Consolas,monospace" fill="#334155">- gb</text>
+<text x="430" y="222" font-size="12" font-family="Consolas,monospace" fill="#334155">+ info()</text>
+<path d="M300 98 V160 H140" fill="none" stroke="#334155"/><polygon points="140,160 148,152 148,168" fill="#334155"/>
+<path d="M350 98 V160 H500" fill="none" stroke="#334155"/>
+<text x="220" y="130" font-size="12" fill="#475569">◆ composition</text>
+</svg><figcaption>Computer composed of CPU and Memory</figcaption></figure>
+<p><strong>(ii)</strong> Implement <code>CPU</code>, <code>Memory</code>, and <code>Computer</code> that creates its parts in the constructor and prints a combined specs string. <em>(20 marks)</em></p>
+
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+
+<p><strong>(i)</strong> Composition: strong ownership; parts’ lifetime is tied to the whole (filled diamond). A built-in CPU/Memory typically do not outlive that Computer instance in the model.</p>
+<div class="code" id="code-56" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">class CPU {
+    private int cores;
+    CPU(int cores) { this.cores = cores; }
+    String info() { return cores + &quot;-core CPU&quot;; }
+}
+class Memory {
+    private int gb;
+    Memory(int gb) { this.gb = gb; }
+    String info() { return gb + &quot;GB RAM&quot;; }
+}
+class Computer {
+    private CPU cpu;
+    private Memory memory;
+    Computer(int cores, int gb) {
+        this.cpu = new CPU(cores);
+        this.memory = new Memory(gb);
+    }
+    String specs() { return cpu.info() + &quot; / &quot; + memory.info(); }
+}
+public class Demo {
+    public static void main(String[] args) {
+        System.out.println(new Computer(8, 16).specs());
+    }
+}</code></pre></div>
+<p><strong>Explanation:</strong> Parts are created inside <code>Computer</code>, matching composition ownership.</p>
+
+</div></details></div>
+<h2 id="q51">Question 51: Scanner input wrapped in an OOP service <span class="marks-pill">[25 marks]</span></h2>
+<div class="model-q" id="mq51">
+
+<p><strong>(i)</strong> Why is it good practice to separate input reading from business logic in classes? <em>(4 marks)</em></p>
+<p><strong>(ii)</strong> Write <code>DiscountService</code> with <code>double apply(double price, double percent)</code> (validate ranges).
+Write <code>CheckoutApp</code> that uses hard-coded sample inputs (comment where <code>Scanner</code> would read price and percent) and prints the discounted price. <em>(21 marks)</em></p>
+
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+
+<p><strong>(i)</strong> Business rules stay testable without consoles; UI/input can change (Scanner, GUI, web) without rewriting calculations.</p>
+<div class="code" id="code-57" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">class DiscountService {
+    double apply(double price, double percent) {
+        if (price &lt; 0 || percent &lt; 0 || percent &gt; 100)
+            throw new IllegalArgumentException(&quot;invalid&quot;);
+        return price * (1 - percent / 100.0);
+    }
+}
+public class CheckoutApp {
+    public static void main(String[] args) {
+        // Scanner sc = new Scanner(System.in);
+        // double price = sc.nextDouble();
+        // double percent = sc.nextDouble();
+        double price = 2000;
+        double percent = 15;
+        System.out.println(new DiscountService().apply(price, percent));
+    }
+}</code></pre></div>
+<p><strong>Explanation:</strong> 15% off 2000 → 1700. Validation lives in the service, not the input loop.</p>
+
+</div></details></div>
+<h2 id="q52">Question 52: Polymorphic sorting strategy (interface) <span class="marks-pill">[25 marks]</span></h2>
+<div class="model-q" id="mq52">
+
+<p><strong>(i)</strong> Explain the Strategy idea: why inject behaviour via an interface instead of hard-coding if/else sort modes? <em>(5 marks)</em></p>
+<p><strong>(ii)</strong> Interface <code>IntSort</code> with <code>void sort(int[] a)</code>. Implement <code>BubbleSort</code> and use class <code>Sorter</code> that holds an <code>IntSort</code> strategy.
+Demo sorting <code>{5,2,9,1}</code>. <em>(20 marks)</em></p>
+
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+
+<p><strong>(i)</strong> New algorithms can be added without changing the client; each strategy is a small class; testing swaps fakes easily — Open/Closed principle in simple form.</p>
+<div class="code" id="code-58" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">interface IntSort { void sort(int[] a); }
+class BubbleSort implements IntSort {
+    public void sort(int[] a) {
+        for (int i = 0; i &lt; a.length - 1; i++)
+            for (int j = 0; j &lt; a.length - 1 - i; j++)
+                if (a[j] &gt; a[j + 1]) {
+                    int t = a[j]; a[j] = a[j + 1]; a[j + 1] = t;
+                }
+    }
+}
+class Sorter {
+    private IntSort strategy;
+    Sorter(IntSort strategy) { this.strategy = strategy; }
+    void sort(int[] a) { strategy.sort(a); }
+}
+public class Demo {
+    public static void main(String[] args) {
+        int[] data = {5, 2, 9, 1};
+        new Sorter(new BubbleSort()).sort(data);
+        for (int n : data) System.out.print(n + &quot; &quot;);
+    }
+}</code></pre></div>
+<p><strong>Explanation:</strong> <code>Sorter</code> does not know bubble-sort details — only the <code>IntSort</code> contract.</p>
+
+</div></details></div>
+<h2 id="q53">Question 53: Nested loops pattern: number triangle class <span class="marks-pill">[25 marks]</span></h2>
+<div class="model-q" id="mq53">
+
+<p><strong>(i)</strong> Explain the role of the outer and inner loops when printing a left-aligned number triangle of height <code>n</code>. <em>(5 marks)</em></p>
+<p><strong>(ii)</strong> Write class <code>PatternPrinter</code> with <code>void triangle(int n)</code> that prints:</p>
+<pre>1
+1 2
+1 2 3
+...</pre>
+<p>for height n. Demo n = 4. <em>(20 marks)</em></p>
+
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+
+<p><strong>(i)</strong> Outer loop selects the row (1..n). Inner loop prints values from 1 to the current row number, then a newline.</p>
+<div class="code" id="code-59" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">public class PatternPrinter {
+    public void triangle(int n) {
+        for (int i = 1; i &lt;= n; i++) {
+            for (int j = 1; j &lt;= i; j++) System.out.print(j + &quot; &quot;);
+            System.out.println();
+        }
+    }
+    public static void main(String[] args) {
+        new PatternPrinter().triangle(4);
+    }
+}</code></pre></div>
+<p><strong>Explanation:</strong> Row i always contains i numbers — classic nested-loop exam task wrapped in a class.</p>
+
+</div></details></div>
+<h2 id="q54">Question 54: Custom checked exception: InsufficientStockException <span class="marks-pill">[25 marks]</span></h2>
+<div class="model-q" id="mq54">
+
+<p><strong>(i)</strong> How do you create a custom checked exception in Java? When is a custom exception useful? <em>(6 marks)</em></p>
+<p><strong>(ii)</strong> Write <code>InsufficientStockException</code> and class <code>Warehouse</code> with <code>void issue(String item, int qty)</code> that throws when requested qty exceeds stock.
+Catch it in <code>main</code> and print a clear message. <em>(19 marks)</em></p>
+
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+
+<p><strong>(i)</strong> Extend <code>Exception</code> (checked) or <code>RuntimeException</code> (unchecked), add constructors. Custom types document domain failures and allow specific catch blocks.</p>
+<div class="code" id="code-60" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">class InsufficientStockException extends Exception {
+    InsufficientStockException(String msg) { super(msg); }
+}
+class Warehouse {
+    private int stock;
+    Warehouse(int stock) { this.stock = stock; }
+    void issue(String item, int qty) throws InsufficientStockException {
+        if (qty &gt; stock)
+            throw new InsufficientStockException(&quot;Only &quot; + stock + &quot; left for &quot; + item);
+        stock -= qty;
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        Warehouse w = new Warehouse(5);
+        try {
+            w.issue(&quot;Cable&quot;, 8);
+        } catch (InsufficientStockException ex) {
+            System.out.println(ex.getMessage());
+        }
+    }
+}</code></pre></div>
+<p><strong>Explanation:</strong> Callers must handle or declare the checked exception, forcing attention to stock failures.</p>
+
+</div></details></div>
+<h2 id="q55">Question 55: toString and debugging-friendly classes <span class="marks-pill">[25 marks]</span></h2>
+<div class="model-q" id="mq55">
+
+<p><strong>(i)</strong> Why override <code>toString()</code>? What should a good <code>toString</code> include? <em>(5 marks)</em></p>
+<p><strong>(ii)</strong> Write class <code>Employee</code> with id, name, salary. Override <code>toString</code>. Store three employees in an array and print the array elements in a loop. <em>(20 marks)</em></p>
+
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+
+<p><strong>(i)</strong> Default <code>toString</code> shows type@hash, which is poor for logs/debugging. A good override includes class identity and key field values in a readable form.</p>
+<div class="code" id="code-61" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">public class Employee {
+    private int id;
+    private String name;
+    private double salary;
+    public Employee(int id, String name, double salary) {
+        this.id = id; this.name = name; this.salary = salary;
+    }
+    @Override
+    public String toString() {
+        return &quot;Employee{id=&quot; + id + &quot;, name=&quot; + name + &quot;, salary=&quot; + salary + &quot;}&quot;;
+    }
+    public static void main(String[] args) {
+        Employee[] staff = {
+            new Employee(1, &quot;Amal&quot;, 50000),
+            new Employee(2, &quot;Bimal&quot;, 62000),
+            new Employee(3, &quot;Cham&quot;, 48000)
+        };
+        for (Employee e : staff) System.out.println(e);
+    }
+}</code></pre></div>
+<p><strong>Explanation:</strong> <code>println(e)</code> calls <code>toString</code> automatically — useful in exams and debugging.</p>
+
+</div></details></div>
+<h2 id="q56">Question 56: Dry-run polymorphism with overridden display <span class="marks-pill">[25 marks]</span></h2>
+<div class="model-q" id="mq56">
+
+<p>Given:</p>
+<div class="code" id="code-62" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">class Animal {
+    void speak() { System.out.print(&quot;...&quot;); }
+}
+class Dog extends Animal {
+    void speak() { System.out.print(&quot;woof &quot;); }
+}
+class Cat extends Animal {
+    void speak() { System.out.print(&quot;meow &quot;); }
+}
+// Animal[] a = { new Dog(), new Cat(), new Animal() };
+// for (Animal x : a) x.speak();</code></pre></div>
+<p><strong>(i)</strong> State the exact console output and explain binding. <em>(8 marks)</em></p>
+<p><strong>(ii)</strong> Add abstract class redesign: make <code>Animal</code> abstract with abstract <code>speak()</code>, remove the raw <code>Animal</code> instance from the array, and show the revised code. <em>(17 marks)</em></p>
+
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+
+<p><strong>(i)</strong> Output: <code>woof meow ...</code> — runtime (dynamic) binding uses the actual object type for overridden methods.</p>
+<div class="code" id="code-63" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">abstract class Animal {
+    abstract void speak();
+}
+class Dog extends Animal {
+    void speak() { System.out.print(&quot;woof &quot;); }
+}
+class Cat extends Animal {
+    void speak() { System.out.print(&quot;meow &quot;); }
+}
+public class Main {
+    public static void main(String[] args) {
+        Animal[] a = { new Dog(), new Cat() };
+        for (Animal x : a) x.speak();
+    }
+}</code></pre></div>
+<p><strong>Explanation:</strong> Abstract <code>Animal</code> prevents meaningless default animals while keeping a polymorphic array.</p>
+
+</div></details></div>
+<h2 id="q57">Question 57: File path modeller without real I/O: Document class <span class="marks-pill">[25 marks]</span></h2>
+<div class="model-q" id="mq57">
+
+<p><strong>(i)</strong> In exam conditions you may model file handling without touching disk. State what responsibilities belong in a <code>Document</code> class versus a <code>Storage</code> interface. <em>(6 marks)</em></p>
+<p><strong>(ii)</strong> Interface <code>Storage</code> with <code>void save(String name, String content)</code> and <code>String load(String name)</code>.
+Implement <code>MemoryStorage</code> using a <code>Map</code>. Write <code>Document</code> that edits content and saves/loads via injected <code>Storage</code>. Demo round-trip. <em>(19 marks)</em></p>
+
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+
+<p><strong>(i)</strong> <code>Document</code> holds content and edit operations. <code>Storage</code> abstracts persistence (memory, disk, cloud) so Document stays free of I/O details.</p>
+<div class="code" id="code-64" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">import java.util.*;
+interface Storage {
+    void save(String name, String content);
+    String load(String name);
+}
+class MemoryStorage implements Storage {
+    private Map&lt;String, String&gt; data = new HashMap&lt;&gt;();
+    public void save(String name, String content) { data.put(name, content); }
+    public String load(String name) { return data.get(name); }
+}
+class Document {
+    private String content = &quot;&quot;;
+    private Storage storage;
+    Document(Storage storage) { this.storage = storage; }
+    void write(String text) { content = text; }
+    void saveAs(String name) { storage.save(name, content); }
+    void open(String name) { content = storage.load(name); }
+    String getContent() { return content; }
+}
+public class Demo {
+    public static void main(String[] args) {
+        MemoryStorage mem = new MemoryStorage();
+        Document a = new Document(mem);
+        a.write(&quot;Hello OOP&quot;);
+        a.saveAs(&quot;note.txt&quot;);
+        Document b = new Document(mem);
+        b.open(&quot;note.txt&quot;);
+        System.out.println(b.getContent());
+    }
+}</code></pre></div>
+<p><strong>Explanation:</strong> Dependency injection of <code>Storage</code> lets you test without files — strong OOP exam answer.</p>
+
+</div></details></div>
+<h2 id="q58">Question 58: Salary flowchart converted to PayrollEmployee hierarchy <span class="marks-pill">[25 marks]</span></h2>
+<div class="model-q" id="mq58">
+
+<p>Basic salary rules: allowance = 10% of basic; tax = 5% of (basic + allowance); net = basic + allowance − tax.</p>
+<div class="fig"><div class="flow" style="flex-direction:column;align-items:stretch;gap:6px"><span class="flow-step"><span class="flow-n">1</span>Start</span><span class="flow-arrow">↓</span><span class="flow-step"><span class="flow-n">2</span>Read basic</span><span class="flow-arrow">↓</span><span class="flow-step"><span class="flow-n">3</span>allowance = 0.10 * basic</span><span class="flow-arrow">↓</span><span class="flow-step"><span class="flow-n">4</span>tax = 0.05 * (basic + allowance)</span><span class="flow-arrow">↓</span><span class="flow-step"><span class="flow-n">5</span>net = basic + allowance − tax</span><span class="flow-arrow">↓</span><span class="flow-step"><span class="flow-n">6</span>Display net</span><span class="flow-arrow">↓</span><span class="flow-step"><span class="flow-n">7</span>Stop</span></div><figcaption>Net salary calculation</figcaption></div>
+<p><strong>(i)</strong> Write pseudocode. <em>(5 marks)</em></p>
+<p><strong>(ii)</strong> Implement class <code>PayrollEmployee</code> with basic salary and <code>netPay()</code>. Subclass <code>ManagerStaff</code> overrides allowance to 20%. Demo both. <em>(20 marks)</em></p>
+
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+
+<div class="code" id="code-65" data-lang="pseudo"><div class="code-head"><span class="lang lang-pseudo">Pseudocode</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-pseudo">BEGIN
+  READ basic
+  allowance = 0.10 * basic
+  tax = 0.05 * (basic + allowance)
+  net = basic + allowance - tax
+  PRINT net
+END</code></pre></div>
+<div class="code" id="code-66" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">class PayrollEmployee {
+    protected double basic;
+    PayrollEmployee(double basic) { this.basic = basic; }
+    protected double allowance() { return 0.10 * basic; }
+    public double netPay() {
+        double all = allowance();
+        double tax = 0.05 * (basic + all);
+        return basic + all - tax;
+    }
+}
+class ManagerStaff extends PayrollEmployee {
+    ManagerStaff(double basic) { super(basic); }
+    @Override protected double allowance() { return 0.20 * basic; }
+}
+public class Demo {
+    public static void main(String[] args) {
+        System.out.println(new PayrollEmployee(50000).netPay());
+        System.out.println(new ManagerStaff(50000).netPay());
+    }
+}</code></pre></div>
+<p><strong>Explanation:</strong> Hook method <code>allowance()</code> lets subclasses vary policy without rewriting tax/net formulas.</p>
+
+</div></details></div>
+<h2 id="q59">Question 59: Comparable employees and simple selection sort <span class="marks-pill">[25 marks]</span></h2>
+<div class="model-q" id="mq59">
+
+<p><strong>(i)</strong> What does the <code>Comparable&lt;T&gt;</code> interface require? How does it support sorting? <em>(5 marks)</em></p>
+<p><strong>(ii)</strong> Make <code>Staff</code> comparable by salary ascending. Write a static selection-sort helper for <code>Staff[]</code> using <code>compareTo</code>. Demo three staff members. <em>(20 marks)</em></p>
+
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+
+<p><strong>(i)</strong> Implement <code>int compareTo(T o)</code> returning negative/zero/positive. Sort algorithms/libraries use it to order elements consistently.</p>
+<div class="code" id="code-67" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">class Staff implements Comparable&lt;Staff&gt; {
+    String name; double salary;
+    Staff(String name, double salary) { this.name = name; this.salary = salary; }
+    public int compareTo(Staff o) { return Double.compare(this.salary, o.salary); }
+    public String toString() { return name + &quot;:&quot; + salary; }
+}
+public class SortDemo {
+    static void selectionSort(Staff[] a) {
+        for (int i = 0; i &lt; a.length - 1; i++) {
+            int min = i;
+            for (int j = i + 1; j &lt; a.length; j++)
+                if (a[j].compareTo(a[min]) &lt; 0) min = j;
+            Staff t = a[i]; a[i] = a[min]; a[min] = t;
+        }
+    }
+    public static void main(String[] args) {
+        Staff[] s = { new Staff(&quot;A&quot;, 60), new Staff(&quot;B&quot;, 40), new Staff(&quot;C&quot;, 55) };
+        selectionSort(s);
+        for (Staff x : s) System.out.println(x);
+    }
+}</code></pre></div>
+<p><strong>Explanation:</strong> After sort: B 40, C 55, A 60 — ordering driven by <code>compareTo</code>, not hard-coded field access in every algorithm.</p>
+
+</div></details></div>
+<h2 id="q60">Question 60: Integrated clinic system: Patient, Doctor, Appointment <span class="marks-pill">[25 marks]</span></h2>
+<div class="model-q" id="mq60">
+
+<p>Design a mini clinic booking model:</p>
+<ul>
+<li><code>Patient</code> — id, name</li>
+<li><code>Doctor</code> — id, specialty</li>
+<li><code>Appointment</code> — patient, doctor, time slot string; method <code>summary()</code></li>
+</ul>
+<figure class="fig"><svg viewBox="0 0 760 200" role="img" aria-label="Clinic appointment associations" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:700px;background:#f8fafc;border-radius:12px;border:1px solid #e2e8f0">
+<rect x="40" y="40" width="160" height="98" rx="6" fill="#fff" stroke="#334155" stroke-width="1.6"/>
+<line x1="40" y1="68" x2="200" y2="68" stroke="#334155" stroke-width="1.2"/>
+<line x1="40" y1="104" x2="200" y2="104" stroke="#334155" stroke-width="1.2"/>
+<text x="120.0" y="59" text-anchor="middle" font-size="13" font-weight="700"  fill="#0f172a">Patient</text>
+<text x="50" y="86" font-size="12" font-family="Consolas,monospace" fill="#334155">- id</text>
+<text x="50" y="104" font-size="12" font-family="Consolas,monospace" fill="#334155">- name</text>
+<text x="50" y="120" font-size="12" font-family="Consolas,monospace" fill="#334155">+ getName()</text>
+<rect x="280" y="40" width="180" height="98" rx="6" fill="#fff" stroke="#334155" stroke-width="1.6"/>
+<line x1="280" y1="68" x2="460" y2="68" stroke="#334155" stroke-width="1.2"/>
+<line x1="280" y1="104" x2="460" y2="104" stroke="#334155" stroke-width="1.2"/>
+<text x="370.0" y="59" text-anchor="middle" font-size="13" font-weight="700"  fill="#0f172a">Doctor</text>
+<text x="290" y="86" font-size="12" font-family="Consolas,monospace" fill="#334155">- id</text>
+<text x="290" y="104" font-size="12" font-family="Consolas,monospace" fill="#334155">- specialty</text>
+<text x="290" y="120" font-size="12" font-family="Consolas,monospace" fill="#334155">+ getSpecialty()</text>
+<rect x="520" y="40" width="200" height="116" rx="6" fill="#fff" stroke="#334155" stroke-width="1.6"/>
+<line x1="520" y1="68" x2="720" y2="68" stroke="#334155" stroke-width="1.2"/>
+<line x1="520" y1="122" x2="720" y2="122" stroke="#334155" stroke-width="1.2"/>
+<text x="620.0" y="59" text-anchor="middle" font-size="13" font-weight="700"  fill="#0f172a">Appointment</text>
+<text x="530" y="86" font-size="12" font-family="Consolas,monospace" fill="#334155">- patient</text>
+<text x="530" y="104" font-size="12" font-family="Consolas,monospace" fill="#334155">- doctor</text>
+<text x="530" y="122" font-size="12" font-family="Consolas,monospace" fill="#334155">- slot</text>
+<text x="530" y="138" font-size="12" font-family="Consolas,monospace" fill="#334155">+ summary()</text>
+<path d="M200 80 H280" stroke="#334155"/><path d="M460 80 H520" stroke="#334155"/>
+</svg><figcaption>Clinic appointment associations</figcaption></figure>
+<p><strong>(i)</strong> Name the relationships and cardinalities you would expect. <em>(5 marks)</em></p>
+<p><strong>(ii)</strong> Implement the three classes and a <code>main</code> that books one appointment and prints <code>summary()</code>. <em>(20 marks)</em></p>
+
+<details class="answers"><summary>Show model answer</summary><div class="answers-body">
+
+<p><strong>(i)</strong> Appointment associates one Patient and one Doctor (many appointments per patient/doctor over time). Association/uses; not inheritance.</p>
+<div class="code" id="code-68" data-lang="java"><div class="code-head"><span class="lang lang-java">Java</span><span class="code-actions"><button class="copy" type="button">Copy</button></span></div><pre><code class="lang-java">class Patient {
+    private String id, name;
+    Patient(String id, String name) { this.id = id; this.name = name; }
+    String getName() { return name; }
+}
+class Doctor {
+    private String id, specialty;
+    Doctor(String id, String specialty) { this.id = id; this.specialty = specialty; }
+    String getSpecialty() { return specialty; }
+}
+class Appointment {
+    private Patient patient;
+    private Doctor doctor;
+    private String slot;
+    Appointment(Patient p, Doctor d, String slot) {
+        this.patient = p; this.doctor = d; this.slot = slot;
+    }
+    String summary() {
+        return patient.getName() + &quot; with &quot; + doctor.getSpecialty() + &quot; at &quot; + slot;
+    }
+}
+public class Clinic {
+    public static void main(String[] args) {
+        Appointment a = new Appointment(
+            new Patient(&quot;P1&quot;, &quot;Nimal&quot;),
+            new Doctor(&quot;D1&quot;, &quot;GP&quot;),
+            &quot;10:30&quot;);
+        System.out.println(a.summary());
+    }
+}</code></pre></div>
+<p><strong>Explanation:</strong> Appointment coordinates two independent entities — classic association exam design.</p>
+
+</div></details></div>
+</article>
+</main>
+<noscript><p class="noscript">This site needs JavaScript for its menu, search and quizzes. <a href="../index.html">Home page</a></p></noscript>
+<script src="../assets/site-data.js"></script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -429,6 +429,16 @@ window.SITE = {
           "num": "R.3",
           "title": "Topic Checklist",
           "file": "revision-checklist.html"
+        },
+        {
+          "num": "R.4",
+          "title": "Programming Challenges",
+          "file": "revision-challenges.html"
+        },
+        {
+          "num": "R.5",
+          "title": "Model Paper Questions",
+          "file": "revision-model-paper.html"
         }
       ],
       "badge": "R"
